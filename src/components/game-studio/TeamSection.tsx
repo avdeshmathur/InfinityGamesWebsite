@@ -67,31 +67,30 @@ export const TeamSection = () => {
                 whileHover={{
                   scale: 1.03,
                   y: -8,
-                  boxShadow: "0 20px 40px rgba(212, 195, 125, 0.2)"
+                  boxShadow: "0 20px 40px rgba(212, 195, 125, 0.2)",
                 }}
                 transition={{ duration: 0.3 }}
                 className="group cursor-pointer"
               >
-                <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/80 transition-all duration-500 h-full hover:border-[#D4C37D]/50 relative"
+                <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/80 transition-all duration-500 h-full hover:border-[#D4C37D]/50 relative">
                   <CardContent className="p-0">
                     {/* Animated background glow effect */}
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    />
+                    <motion.div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" />
 
                     {/* Floating sparkle effect */}
                     <motion.div
-                      className="absolute top-4 right-4 w-2 h-2 bg-[#D4C37D]/50 rounded-full opacity-0 group-hover:opacity-100"
+                      className="absolute top-4 right-4 w-2 h-2 bg-[#D4C37D]/50 rounded-full opacity-0 group-hover:opacity-100 z-10"
                       animate={{
                         scale: [0, 1, 0],
-                        y: [0, -10, 0]
+                        y: [0, -10, 0],
                       }}
                       transition={{
                         duration: 2,
                         repeat: Infinity,
-                        delay: index * 0.3
+                        delay: index * 0.3,
                       }}
                     />
+
                     {/* Avatar section */}
                     <div className="relative">
                       <motion.img
@@ -100,7 +99,7 @@ export const TeamSection = () => {
                         className="w-full h-64 object-cover"
                         whileHover={{
                           scale: 1.08,
-                          filter: "brightness(1.1) contrast(1.1)"
+                          filter: "brightness(1.1) contrast(1.1)",
                         }}
                         transition={{ duration: 0.6 }}
                       />
@@ -112,7 +111,7 @@ export const TeamSection = () => {
                       <div className="absolute bottom-4 left-4">
                         <Badge
                           variant="outline"
-                          className="bg-slate-900/80 text-[#D4C37D] border-[#D4C37D]/50 backdrop-blur-sm"
+                          className="bg-slate-900/80 text-[#D4C37D] border-[#D4C37D]/50 backdrop-blur-sm group-hover:bg-[#D4C37D]/10 transition-colors duration-300"
                         >
                           {member.role}
                         </Badge>
@@ -133,8 +132,8 @@ export const TeamSection = () => {
                             return (
                               <motion.button
                                 key={platform}
-                                className="w-8 h-8 bg-slate-900/80 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-400 hover:text-[#D4C37D] transition-colors"
-                                whileHover={{ scale: 1.1 }}
+                                className="w-8 h-8 bg-slate-900/80 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-400 hover:text-[#D4C37D] transition-colors duration-300"
+                                whileHover={{ scale: 1.2, rotate: 10 }}
                                 whileTap={{ scale: 0.95 }}
                               >
                                 <Icon className="w-4 h-4" />
@@ -143,10 +142,18 @@ export const TeamSection = () => {
                           },
                         )}
                       </motion.div>
+
+                      {/* Animated border effect on hover */}
+                      <motion.div
+                        className="absolute inset-0 border-2 border-transparent group-hover:border-[#D4C37D]/30 transition-colors duration-500"
+                        whileHover={{
+                          boxShadow: "inset 0 0 20px rgba(212, 195, 125, 0.1)",
+                        }}
+                      />
                     </div>
 
                     {/* Content section */}
-                    <div className="p-6 space-y-4">
+                    <div className="p-6 space-y-4 relative z-10">
                       <div className="space-y-2">
                         <motion.h3
                           className="text-xl font-bold text-white group-hover:text-[#D4C37D] transition-colors duration-300"
@@ -165,27 +172,32 @@ export const TeamSection = () => {
 
                       {/* Specialties */}
                       <div className="flex flex-wrap gap-2">
-                        {member.specialties.map((specialty) => (
-                          <Badge
+                        {member.specialties.map((specialty, specIndex) => (
+                          <motion.div
                             key={specialty}
-                            variant="outline"
-                            className="text-xs border-slate-600 text-gray-400 hover:border-[#D4C37D]/50 hover:text-[#D4C37D] transition-colors"
+                            whileHover={{ scale: 1.05 }}
+                            transition={{ delay: specIndex * 0.1 }}
                           >
-                            {specialty}
-                          </Badge>
+                            <Badge
+                              variant="outline"
+                              className="text-xs border-slate-600 text-gray-400 hover:border-[#D4C37D]/50 hover:text-[#D4C37D] transition-colors duration-300 group-hover:border-[#D4C37D]/30"
+                            >
+                              {specialty}
+                            </Badge>
+                          </motion.div>
                         ))}
                       </div>
 
                       {/* Connect button */}
                       <motion.div
-                        whileHover={hoverScale}
+                        whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.95 }}
                         className="pt-2"
                       >
                         <Button
                           variant="outline"
                           size="sm"
-                          className="w-full border-slate-600 text-gray-400 hover:border-[#D4C37D]/50 hover:text-[#D4C37D] hover:bg-[#D4C37D]/10"
+                          className="w-full border-slate-600 text-gray-400 hover:border-[#D4C37D]/50 hover:text-[#D4C37D] hover:bg-[#D4C37D]/10 transition-all duration-300 group-hover:border-[#D4C37D]/30"
                         >
                           <ExternalLink className="w-4 h-4 mr-2" />
                           Connect
