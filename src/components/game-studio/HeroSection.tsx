@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Gamepad2, Sparkles, Zap, Star, Crown } from "lucide-react";
+import { ArrowRight, Sparkles, Zap, Star, Crown } from "lucide-react";
 import {
   fadeInUp,
   textReveal,
@@ -9,6 +9,7 @@ import {
   staggerItem,
 } from "@/lib/animations";
 import { ParticleSystem } from "./ParticleSystem";
+import { AnimatedCounter } from "./AnimatedCounter";
 
 export const HeroSection = () => {
   return (
@@ -134,21 +135,36 @@ export const HeroSection = () => {
           animate="visible"
           className="space-y-8"
         >
-          {/* Premium studio logo/icon */}
+          {/* Premium studio logo with infinity symbol */}
           <motion.div
             variants={staggerItem}
             className="flex justify-center mb-6"
           >
             <div className="relative">
               <motion.div
-                className="w-28 h-28 bg-gradient-to-br from-[#D4C37D] via-[#F5E6A3] to-[#B8A65C] rounded-3xl flex items-center justify-center shadow-2xl shadow-[#D4C37D]/25"
+                className="w-32 h-32 bg-gradient-to-br from-[#D4C37D] via-[#F5E6A3] to-[#B8A65C] rounded-3xl flex items-center justify-center shadow-2xl shadow-[#D4C37D]/25 relative overflow-hidden"
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 transition={{ duration: 0.3 }}
               >
-                <Gamepad2 className="w-14 h-14 text-slate-900" />
+                {/* Infinity symbol from your image */}
+                <div className="text-6xl font-bold text-slate-900">∞</div>
+
+                {/* Additional styling to match your image */}
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-br from-transparent via-white/10 to-transparent"
+                  animate={{
+                    rotate: [0, 360],
+                  }}
+                  transition={{
+                    duration: 20,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                />
               </motion.div>
+
               <motion.div
-                className="absolute -inset-6 bg-gradient-to-r from-[#D4C37D]/50 to-[#F5E6A3]/50 rounded-3xl blur-xl opacity-50"
+                className="absolute -inset-8 bg-gradient-to-r from-[#D4C37D]/50 to-[#F5E6A3]/50 rounded-3xl blur-xl opacity-50"
                 animate={{
                   scale: [1, 1.3, 1],
                   opacity: [0.3, 0.7, 0.3],
@@ -160,17 +176,18 @@ export const HeroSection = () => {
                   ease: "easeInOut",
                 }}
               />
+
               {/* Orbiting elements */}
               <motion.div
-                className="absolute -inset-8"
+                className="absolute -inset-12"
                 animate={{ rotate: [0, 360] }}
                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
               >
                 <div className="relative w-full h-full">
-                  <div className="absolute top-0 left-1/2 w-2 h-2 bg-[#D4C37D] rounded-full -translate-x-1/2" />
-                  <div className="absolute bottom-0 left-1/2 w-2 h-2 bg-[#D4C37D] rounded-full -translate-x-1/2" />
-                  <div className="absolute left-0 top-1/2 w-2 h-2 bg-[#D4C37D] rounded-full -translate-y-1/2" />
-                  <div className="absolute right-0 top-1/2 w-2 h-2 bg-[#D4C37D] rounded-full -translate-y-1/2" />
+                  <div className="absolute top-0 left-1/2 w-3 h-3 bg-[#D4C37D] rounded-full -translate-x-1/2" />
+                  <div className="absolute bottom-0 left-1/2 w-3 h-3 bg-[#D4C37D] rounded-full -translate-x-1/2" />
+                  <div className="absolute left-0 top-1/2 w-3 h-3 bg-[#D4C37D] rounded-full -translate-y-1/2" />
+                  <div className="absolute right-0 top-1/2 w-3 h-3 bg-[#D4C37D] rounded-full -translate-y-1/2" />
                 </div>
               </motion.div>
             </div>
@@ -183,7 +200,7 @@ export const HeroSection = () => {
               className="text-5xl sm:text-6xl lg:text-8xl font-bold text-white leading-tight"
             >
               <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent relative">
-                We Build
+                Infinity Games
                 <motion.div
                   className="absolute -inset-2 bg-gradient-to-r from-[#D4C37D]/20 to-[#F5E6A3]/20 blur-2xl"
                   animate={{
@@ -198,7 +215,7 @@ export const HeroSection = () => {
                 />
               </span>
               <br />
-              <span className="text-white">Great Games</span>
+              <span className="text-white">Studio</span>
             </motion.h1>
 
             <motion.p
@@ -247,7 +264,7 @@ export const HeroSection = () => {
             </motion.div>
           </motion.div>
 
-          {/* Enhanced stats with premium styling */}
+          {/* Enhanced stats with animated counters */}
           <motion.div
             variants={staggerItem}
             className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-16 max-w-4xl mx-auto"
@@ -258,8 +275,8 @@ export const HeroSection = () => {
             >
               <div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/10 to-[#F5E6A3]/10 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="relative z-10 p-6 rounded-xl border border-[#D4C37D]/20 backdrop-blur-sm">
-                <div className="text-4xl font-bold text-[#D4C37D] mb-2">
-                  50M+
+                <div className="mb-2">
+                  <AnimatedCounter endValue={50} suffix="M+" duration={2.5} />
                 </div>
                 <div className="text-gray-400">Players Worldwide</div>
               </div>
@@ -271,8 +288,8 @@ export const HeroSection = () => {
             >
               <div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/10 to-[#F5E6A3]/10 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="relative z-10 p-6 rounded-xl border border-[#D4C37D]/20 backdrop-blur-sm">
-                <div className="text-4xl font-bold text-[#D4C37D] mb-2">
-                  25+
+                <div className="mb-2">
+                  <AnimatedCounter endValue={25} suffix="+" duration={2} />
                 </div>
                 <div className="text-gray-400">Award-Winning Games</div>
               </div>
@@ -284,7 +301,9 @@ export const HeroSection = () => {
             >
               <div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/10 to-[#F5E6A3]/10 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="relative z-10 p-6 rounded-xl border border-[#D4C37D]/20 backdrop-blur-sm">
-                <div className="text-4xl font-bold text-[#D4C37D] mb-2">8</div>
+                <div className="mb-2">
+                  <AnimatedCounter endValue={8} suffix="" duration={1.5} />
+                </div>
                 <div className="text-gray-400">Years of Excellence</div>
               </div>
             </motion.div>

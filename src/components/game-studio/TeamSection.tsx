@@ -55,7 +55,7 @@ export const TeamSection = () => {
             </p>
           </motion.div>
 
-          {/* Team grid */}
+          {/* Team grid with pick-up effects */}
           <motion.div
             variants={staggerContainer}
             className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto"
@@ -65,29 +65,53 @@ export const TeamSection = () => {
                 key={member.id}
                 variants={staggerItem}
                 whileHover={{
-                  scale: 1.03,
-                  y: -8,
-                  boxShadow: "0 20px 40px rgba(212, 195, 125, 0.2)",
+                  y: -25,
+                  scale: 1.02,
+                  rotateX: 8,
+                  rotateY: 3,
+                  boxShadow:
+                    "0 30px 60px rgba(212, 195, 125, 0.25), 0 0 0 1px rgba(212, 195, 125, 0.1)",
                 }}
-                transition={{ duration: 0.3 }}
-                className="group cursor-pointer"
+                transition={{
+                  duration: 0.5,
+                  ease: "easeOut",
+                }}
+                className="group cursor-pointer perspective-1000"
+                style={{
+                  transformStyle: "preserve-3d",
+                }}
               >
-                <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/80 transition-all duration-500 h-full hover:border-[#D4C37D]/50 relative">
-                  <CardContent className="p-0">
-                    {/* Animated background glow effect */}
+                <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/80 transition-all duration-500 hover:border-[#D4C37D]/50 relative h-full">
+                  <CardContent className="p-0 relative">
+                    {/* Enhanced animated background glow effect */}
                     <motion.div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" />
 
-                    {/* Floating sparkle effect */}
+                    {/* Multiple floating sparkle effects */}
                     <motion.div
                       className="absolute top-4 right-4 w-2 h-2 bg-[#D4C37D]/50 rounded-full opacity-0 group-hover:opacity-100 z-10"
                       animate={{
                         scale: [0, 1, 0],
-                        y: [0, -10, 0],
+                        y: [0, -15, 0],
+                        rotate: [0, 180, 360],
                       }}
                       transition={{
-                        duration: 2,
+                        duration: 2.5,
                         repeat: Infinity,
                         delay: index * 0.3,
+                      }}
+                    />
+
+                    <motion.div
+                      className="absolute top-8 right-12 w-1 h-1 bg-[#F5E6A3]/60 rounded-full opacity-0 group-hover:opacity-100 z-10"
+                      animate={{
+                        scale: [0, 1.5, 0],
+                        y: [0, -20, 0],
+                        x: [0, -10, 0],
+                      }}
+                      transition={{
+                        duration: 3,
+                        repeat: Infinity,
+                        delay: index * 0.4 + 0.5,
                       }}
                     />
 
@@ -100,31 +124,37 @@ export const TeamSection = () => {
                         whileHover={{
                           scale: 1.08,
                           filter: "brightness(1.1) contrast(1.1)",
+                          rotateZ: 1,
                         }}
                         transition={{ duration: 0.6 }}
                       />
 
-                      {/* Gradient overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
+                      {/* Enhanced gradient overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent" />
 
-                      {/* Role badge */}
+                      {/* Role badge with enhanced animation */}
                       <div className="absolute bottom-4 left-4">
-                        <Badge
-                          variant="outline"
-                          className="bg-slate-900/80 text-[#D4C37D] border-[#D4C37D]/50 backdrop-blur-sm group-hover:bg-[#D4C37D]/10 transition-colors duration-300"
+                        <motion.div
+                          whileHover={{ scale: 1.1, y: -2 }}
+                          transition={{ duration: 0.2 }}
                         >
-                          {member.role}
-                        </Badge>
+                          <Badge
+                            variant="outline"
+                            className="bg-slate-900/80 text-[#D4C37D] border-[#D4C37D]/50 backdrop-blur-sm group-hover:bg-[#D4C37D]/10 transition-colors duration-300"
+                          >
+                            {member.role}
+                          </Badge>
+                        </motion.div>
                       </div>
 
-                      {/* Social links overlay */}
+                      {/* Enhanced social links overlay */}
                       <motion.div
                         className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                         initial={{ opacity: 0, y: -10 }}
                         whileHover={{ opacity: 1, y: 0 }}
                       >
                         {Object.entries(member.social).map(
-                          ([platform, username]) => {
+                          ([platform, username], socialIndex) => {
                             const Icon =
                               socialIcons[platform as keyof typeof socialIcons];
                             if (!Icon || !username) return null;
@@ -133,8 +163,15 @@ export const TeamSection = () => {
                               <motion.button
                                 key={platform}
                                 className="w-8 h-8 bg-slate-900/80 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-400 hover:text-[#D4C37D] transition-colors duration-300"
-                                whileHover={{ scale: 1.2, rotate: 10 }}
+                                whileHover={{
+                                  scale: 1.3,
+                                  rotate: 15,
+                                  y: -3,
+                                  boxShadow:
+                                    "0 5px 15px rgba(212, 195, 125, 0.3)",
+                                }}
                                 whileTap={{ scale: 0.95 }}
+                                transition={{ delay: socialIndex * 0.1 }}
                               >
                                 <Icon className="w-4 h-4" />
                               </motion.button>
@@ -143,11 +180,23 @@ export const TeamSection = () => {
                         )}
                       </motion.div>
 
-                      {/* Animated border effect on hover */}
+                      {/* Enhanced border effect on hover */}
                       <motion.div
                         className="absolute inset-0 border-2 border-transparent group-hover:border-[#D4C37D]/30 transition-colors duration-500"
                         whileHover={{
                           boxShadow: "inset 0 0 20px rgba(212, 195, 125, 0.1)",
+                        }}
+                      />
+
+                      {/* Shine effect */}
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-transparent via-[#D4C37D]/20 to-transparent opacity-0 group-hover:opacity-100 skew-x-12"
+                        animate={{
+                          x: ["-100%", "100%"],
+                        }}
+                        transition={{
+                          duration: 1.5,
+                          ease: "easeInOut",
                         }}
                       />
                     </div>
@@ -157,7 +206,7 @@ export const TeamSection = () => {
                       <div className="space-y-2">
                         <motion.h3
                           className="text-xl font-bold text-white group-hover:text-[#D4C37D] transition-colors duration-300"
-                          whileHover={{ scale: 1.05 }}
+                          whileHover={{ scale: 1.05, x: 5 }}
                         >
                           {member.name}
                         </motion.h3>
@@ -170,12 +219,16 @@ export const TeamSection = () => {
                         </motion.p>
                       </div>
 
-                      {/* Specialties */}
+                      {/* Enhanced specialties */}
                       <div className="flex flex-wrap gap-2">
                         {member.specialties.map((specialty, specIndex) => (
                           <motion.div
                             key={specialty}
-                            whileHover={{ scale: 1.05 }}
+                            whileHover={{
+                              scale: 1.1,
+                              y: -2,
+                              boxShadow: "0 4px 8px rgba(212, 195, 125, 0.2)",
+                            }}
                             transition={{ delay: specIndex * 0.1 }}
                           >
                             <Badge
@@ -188,19 +241,23 @@ export const TeamSection = () => {
                         ))}
                       </div>
 
-                      {/* Connect button */}
+                      {/* Enhanced connect button */}
                       <motion.div
-                        whileHover={{ scale: 1.02 }}
+                        whileHover={{
+                          scale: 1.02,
+                          y: -2,
+                        }}
                         whileTap={{ scale: 0.95 }}
                         className="pt-2"
                       >
                         <Button
                           variant="outline"
                           size="sm"
-                          className="w-full border-slate-600 text-gray-400 hover:border-[#D4C37D]/50 hover:text-[#D4C37D] hover:bg-[#D4C37D]/10 transition-all duration-300 group-hover:border-[#D4C37D]/30"
+                          className="w-full border-slate-600 text-gray-400 hover:border-[#D4C37D]/50 hover:text-[#D4C37D] hover:bg-[#D4C37D]/10 transition-all duration-300 group-hover:border-[#D4C37D]/30 relative overflow-hidden"
                         >
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          Connect
+                          <motion.div className="absolute inset-0 bg-gradient-to-r from-[#D4C37D]/10 to-[#F5E6A3]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                          <ExternalLink className="w-4 h-4 mr-2 relative z-10" />
+                          <span className="relative z-10">Connect</span>
                         </Button>
                       </motion.div>
                     </div>
