@@ -135,32 +135,52 @@ export const HeroSection = () => {
           animate="visible"
           className="space-y-8"
         >
-          {/* Premium studio logo with infinity symbol */}
+          {/* Premium studio logo matching your design */}
           <motion.div
             variants={staggerItem}
             className="flex justify-center mb-6"
           >
             <div className="relative">
               <motion.div
-                className="w-32 h-32 bg-gradient-to-br from-[#D4C37D] via-[#F5E6A3] to-[#B8A65C] rounded-3xl flex items-center justify-center shadow-2xl shadow-[#D4C37D]/25 relative overflow-hidden"
+                className="w-32 h-32 bg-gradient-to-br from-[#D4C37D] via-[#E6D48F] to-[#D4C37D] rounded-3xl flex items-center justify-center shadow-2xl shadow-[#D4C37D]/25 relative overflow-hidden border-2 border-[#D4C37D]/20"
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 transition={{ duration: 0.3 }}
+                style={{
+                  background:
+                    "linear-gradient(145deg, #D4C37D, #C9B86D, #D4C37D)",
+                }}
               >
-                {/* Infinity symbol from your image */}
-                <div className="text-6xl font-bold text-slate-900">∞</div>
-
-                {/* Additional styling to match your image */}
+                {/* White infinity symbol matching your logo */}
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-br from-transparent via-white/10 to-transparent"
+                  className="text-7xl font-bold text-white drop-shadow-lg"
+                  style={{
+                    fontFamily: "system-ui, -apple-system, sans-serif",
+                    fontWeight: 900,
+                    textShadow: "0 4px 8px rgba(0,0,0,0.1)",
+                  }}
+                  whileHover={{
+                    scale: 1.05,
+                    textShadow: "0 0 20px rgba(255,255,255,0.5)",
+                  }}
+                >
+                  ∞
+                </motion.div>
+
+                {/* Subtle shine effect matching the professional look */}
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent rounded-3xl"
                   animate={{
-                    rotate: [0, 360],
+                    opacity: [0.2, 0.4, 0.2],
                   }}
                   transition={{
-                    duration: 20,
+                    duration: 3,
                     repeat: Infinity,
-                    ease: "linear",
+                    ease: "easeInOut",
                   }}
                 />
+
+                {/* Inner shadow for depth */}
+                <div className="absolute inset-0 rounded-3xl shadow-inner shadow-black/10" />
               </motion.div>
 
               <motion.div
