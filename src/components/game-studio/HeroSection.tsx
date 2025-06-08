@@ -183,7 +183,7 @@ export const HeroSection = () => {
               className="text-5xl sm:text-6xl lg:text-8xl font-bold text-white leading-tight"
             >
               <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent relative">
-                Infinity Games
+                We Build
                 <motion.div
                   className="absolute -inset-2 bg-gradient-to-r from-[#D4C37D]/20 to-[#F5E6A3]/20 blur-2xl"
                   animate={{
@@ -198,7 +198,7 @@ export const HeroSection = () => {
                 />
               </span>
               <br />
-              <span className="text-white">Studio</span>
+              <span className="text-white">Great Games</span>
             </motion.h1>
 
             <motion.p

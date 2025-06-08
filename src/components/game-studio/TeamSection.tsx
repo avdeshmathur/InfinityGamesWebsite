@@ -64,18 +64,44 @@ export const TeamSection = () => {
               <motion.div
                 key={member.id}
                 variants={staggerItem}
-                whileHover="hover"
-                className="group"
+                whileHover={{
+                  scale: 1.03,
+                  y: -8,
+                  boxShadow: "0 20px 40px rgba(212, 195, 125, 0.2)"
+                }}
+                transition={{ duration: 0.3 }}
+                className="group cursor-pointer"
               >
-                <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/70 transition-all duration-300 h-full hover:border-[#D4C37D]/30">
+                <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/80 transition-all duration-500 h-full hover:border-[#D4C37D]/50 relative"
                   <CardContent className="p-0">
+                    {/* Animated background glow effect */}
+                    <motion.div
+                      className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    />
+
+                    {/* Floating sparkle effect */}
+                    <motion.div
+                      className="absolute top-4 right-4 w-2 h-2 bg-[#D4C37D]/50 rounded-full opacity-0 group-hover:opacity-100"
+                      animate={{
+                        scale: [0, 1, 0],
+                        y: [0, -10, 0]
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        delay: index * 0.3
+                      }}
+                    />
                     {/* Avatar section */}
                     <div className="relative">
                       <motion.img
                         src={member.avatar}
                         alt={member.name}
                         className="w-full h-64 object-cover"
-                        whileHover={{ scale: 1.05 }}
+                        whileHover={{
+                          scale: 1.08,
+                          filter: "brightness(1.1) contrast(1.1)"
+                        }}
                         transition={{ duration: 0.6 }}
                       />
 
@@ -122,12 +148,19 @@ export const TeamSection = () => {
                     {/* Content section */}
                     <div className="p-6 space-y-4">
                       <div className="space-y-2">
-                        <h3 className="text-xl font-bold text-white group-hover:text-[#D4C37D] transition-colors">
+                        <motion.h3
+                          className="text-xl font-bold text-white group-hover:text-[#D4C37D] transition-colors duration-300"
+                          whileHover={{ scale: 1.05 }}
+                        >
                           {member.name}
-                        </h3>
-                        <p className="text-gray-400 text-sm leading-relaxed">
+                        </motion.h3>
+                        <motion.p
+                          className="text-gray-400 text-sm leading-relaxed group-hover:text-gray-300 transition-colors duration-300"
+                          whileHover={{ x: 5 }}
+                          transition={{ duration: 0.3 }}
+                        >
                           {member.bio}
-                        </p>
+                        </motion.p>
                       </div>
 
                       {/* Specialties */}
