@@ -10,7 +10,7 @@ import {
   Twitter,
   Linkedin,
   Youtube,
-  Discord,
+  MessageCircle,
   Gamepad2,
   Send,
 } from "lucide-react";
