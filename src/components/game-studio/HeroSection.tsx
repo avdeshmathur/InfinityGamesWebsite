@@ -147,55 +147,72 @@ export const HeroSection = () => {
                 transition={{ duration: 0.3 }}
                 style={{
                   background: "#D4C37D",
-                  borderRadius: "24px",
-                  boxShadow:
-                    "0 8px 32px rgba(212, 195, 125, 0.4), inset 0 2px 4px rgba(255,255,255,0.1)",
+                  borderRadius: "28px",
+                  boxShadow: "0 12px 40px rgba(212, 195, 125, 0.4), inset 0 1px 3px rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.1)"
                 }}
               >
-                {/* White infinity symbol exactly like your logo */}
+                {/* Exact infinity symbol matching your logo */}
                 <motion.div
                   className="relative"
                   whileHover={{
                     scale: 1.05,
-                    filter: "drop-shadow(0 0 10px rgba(255,255,255,0.3))",
+                    filter: "drop-shadow(0 0 15px rgba(255,255,255,0.4))"
                   }}
                 >
                   <svg
-                    width="80"
-                    height="40"
-                    viewBox="0 0 80 40"
+                    width="90"
+                    height="45"
+                    viewBox="0 0 200 100"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    className="drop-shadow-md"
+                    className="drop-shadow-lg"
                   >
-                    <path
-                      d="M20 20c0-11.046 8.954-20 20-20s20 8.954 20 20-8.954 20-20 20-20-8.954-20-20zm40 0c0-11.046 8.954-20 20-20s20 8.954 20 20-8.954 20-20 20-20-8.954-20-20z"
+                    {/* Left circle of infinity */}
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="35"
                       fill="white"
                       style={{
-                        filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.1))",
+                        filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.15))"
                       }}
                     />
+                    {/* Right circle of infinity */}
+                    <circle
+                      cx="150"
+                      cy="50"
+                      r="35"
+                      fill="white"
+                      style={{
+                        filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.15))"
+                      }}
+                    />
+                    {/* Connection between circles */}
                     <path
-                      d="M20 20c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zm40 0c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10z"
+                      d="M85 35 Q100 35 115 50 Q100 65 85 65 Q70 50 85 35 Z"
+                      fill="white"
+                    />
+
+                    {/* Inner holes - left */}
+                    <ellipse
+                      cx="45"
+                      cy="45"
+                      rx="8"
+                      ry="12"
                       fill="#D4C37D"
+                      transform="rotate(-25 45 45)"
+                    />
+                    {/* Inner holes - right */}
+                    <ellipse
+                      cx="155"
+                      cy="55"
+                      rx="8"
+                      ry="12"
+                      fill="#D4C37D"
+                      transform="rotate(25 155 55)"
                     />
                   </svg>
-
-                  {/* Fallback text infinity symbol */}
-                  <div
-                    className="absolute inset-0 flex items-center justify-center text-5xl font-black text-white"
-                    style={{
-                      fontFamily: "system-ui, -apple-system, sans-serif",
-                      textShadow: "0 2px 4px rgba(0,0,0,0.2)",
-                      display: "none", // Hidden by default, shows if SVG fails
-                    }}
-                  >
-                    ∞
-                  </div>
                 </motion.div>
-
-                {/* Subtle highlight effect */}
-                <motion.div
                   className="absolute top-4 left-4 right-4 h-8 bg-gradient-to-r from-transparent via-white/20 to-transparent rounded-t-2xl"
                   animate={{
                     opacity: [0.3, 0.6, 0.3],
