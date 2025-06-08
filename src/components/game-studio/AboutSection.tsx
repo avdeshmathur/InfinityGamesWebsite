@@ -24,28 +24,28 @@ const values = [
     title: "Innovation First",
     description:
       "We push the boundaries of what's possible in gaming, constantly exploring new technologies and creative approaches.",
-    color: "from-purple-500 to-pink-500",
+    color: "from-[#D4C37D] to-[#F5E6A3]",
   },
   {
     icon: Users,
     title: "Player-Centric",
     description:
       "Every decision we make is guided by our commitment to creating meaningful experiences for our players.",
-    color: "from-blue-500 to-purple-500",
+    color: "from-[#D4C37D] to-[#B8A65C]",
   },
   {
     icon: Lightbulb,
     title: "Creative Excellence",
     description:
       "We believe in the power of imagination and strive to bring unique, compelling stories to life.",
-    color: "from-yellow-500 to-orange-500",
+    color: "from-[#F5E6A3] to-[#D4C37D]",
   },
   {
     icon: Award,
     title: "Quality Commitment",
     description:
       "We never compromise on quality, ensuring every game meets our highest standards before release.",
-    color: "from-green-500 to-blue-500",
+    color: "from-[#B8A65C] to-[#D4C37D]",
   },
 ];
 
@@ -58,11 +58,14 @@ const achievements = [
 
 export const AboutSection = () => {
   return (
-    <section className="py-24 bg-gradient-to-b from-slate-800 via-slate-900 to-slate-800 relative overflow-hidden">
-      {/* Enhanced background elements */}
+    <section
+      id="about"
+      className="py-24 bg-gradient-to-b from-slate-800 via-slate-900 to-slate-800 relative overflow-hidden"
+    >
+      {/* Enhanced background elements with infinity patterns */}
       <div className="absolute inset-0">
         <motion.div
-          className="absolute top-40 left-20 w-40 h-40 bg-purple-500/10 rounded-full blur-2xl"
+          className="absolute top-40 left-20 w-40 h-40 bg-[#D4C37D]/10 rounded-full blur-2xl"
           animate={{
             scale: [1, 1.5, 1],
             opacity: [0.1, 0.3, 0.1],
@@ -74,7 +77,7 @@ export const AboutSection = () => {
           }}
         />
         <motion.div
-          className="absolute bottom-20 right-20 w-32 h-32 bg-pink-500/10 rounded-full blur-2xl"
+          className="absolute bottom-20 right-20 w-32 h-32 bg-[#D4C37D]/10 rounded-full blur-2xl"
           animate={{
             scale: [1.2, 0.8, 1.2],
             opacity: [0.2, 0.4, 0.2],
@@ -86,6 +89,37 @@ export const AboutSection = () => {
             delay: 1,
           }}
         />
+
+        {/* Infinity symbols */}
+        <motion.div
+          className="absolute top-32 right-32 text-[#D4C37D]/5 text-9xl"
+          animate={{
+            rotate: [0, 360],
+            scale: [1, 1.2, 1],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        >
+          ∞
+        </motion.div>
+
+        <motion.div
+          className="absolute bottom-32 left-32 text-[#D4C37D]/5 text-7xl"
+          animate={{
+            rotate: [360, 0],
+            scale: [1.1, 1, 1.1],
+          }}
+          transition={{
+            duration: 15,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        >
+          ∞
+        </motion.div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -113,7 +147,7 @@ export const AboutSection = () => {
                   }}
                 >
                   About{" "}
-                  <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent">
                     Infinity Games
                   </span>
                 </motion.h2>
@@ -194,15 +228,15 @@ export const AboutSection = () => {
                     }}
                     whileHover={{
                       scale: 1.05,
-                      boxShadow: "0 10px 30px rgba(168, 85, 247, 0.2)",
+                      boxShadow: "0 10px 30px rgba(212, 195, 125, 0.2)",
                     }}
-                    className="text-center p-6 bg-gradient-to-br from-slate-900/80 to-slate-800/80 rounded-xl border border-slate-700/50 backdrop-blur-sm relative overflow-hidden"
+                    className="text-center p-6 bg-gradient-to-br from-slate-900/80 to-slate-800/80 rounded-xl border border-[#D4C37D]/20 backdrop-blur-sm relative overflow-hidden"
                   >
                     <motion.div
-                      className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-pink-500/5"
+                      className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5"
                       whileHover={{ opacity: 0.8 }}
                     />
-                    <achievement.icon className="w-8 h-8 text-purple-400 mx-auto mb-3" />
+                    <achievement.icon className="w-8 h-8 text-[#D4C37D] mx-auto mb-3" />
                     <div className="text-3xl font-bold text-white mb-2 relative z-10">
                       {achievement.number}
                     </div>
@@ -218,7 +252,7 @@ export const AboutSection = () => {
             <motion.div variants={fadeInRight} className="relative">
               <div className="relative">
                 <motion.div
-                  className="aspect-square bg-gradient-to-br from-purple-500/20 via-pink-500/20 to-blue-500/20 rounded-3xl border border-slate-700/50 backdrop-blur-sm relative overflow-hidden"
+                  className="aspect-square bg-gradient-to-br from-[#D4C37D]/20 via-[#F5E6A3]/20 to-[#D4C37D]/20 rounded-3xl border border-[#D4C37D]/30 backdrop-blur-sm relative overflow-hidden"
                   animate={{
                     rotate: [0, 5, 0],
                     scale: [1, 1.05, 1],
@@ -233,12 +267,12 @@ export const AboutSection = () => {
                   <div className="absolute inset-0 opacity-20">
                     <div
                       className={
-                        'absolute inset-0 bg-[url(\'data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.1"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\')] opacity-30'
+                        'absolute inset-0 bg-[url(\'data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23D4C37D" fill-opacity="0.1"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\')] opacity-30'
                       }
                     />
                   </div>
 
-                  {/* Center icon */}
+                  {/* Center infinity symbol */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <motion.div
                       animate={{ rotate: [0, 360] }}
@@ -247,15 +281,16 @@ export const AboutSection = () => {
                         repeat: Infinity,
                         ease: "linear",
                       }}
+                      className="text-[#D4C37D]/50 text-8xl"
                     >
-                      <Sparkles className="w-24 h-24 text-purple-400/50" />
+                      ∞
                     </motion.div>
                   </div>
                 </motion.div>
 
                 {/* Enhanced floating elements */}
                 <motion.div
-                  className="absolute -top-6 -right-6 w-20 h-20 bg-purple-500/30 rounded-full blur-xl"
+                  className="absolute -top-6 -right-6 w-20 h-20 bg-[#D4C37D]/30 rounded-full blur-xl"
                   animate={{
                     y: [-20, 20, -20],
                     x: [-10, 10, -10],
@@ -269,7 +304,7 @@ export const AboutSection = () => {
                 />
 
                 <motion.div
-                  className="absolute -bottom-6 -left-6 w-16 h-16 bg-pink-500/30 rounded-full blur-xl"
+                  className="absolute -bottom-6 -left-6 w-16 h-16 bg-[#F5E6A3]/30 rounded-full blur-xl"
                   animate={{
                     y: [20, -20, 20],
                     x: [10, -10, 10],
@@ -320,7 +355,7 @@ export const AboutSection = () => {
                     transition: { duration: 0.3 },
                   }}
                 >
-                  <Card className="bg-slate-900/50 border-slate-700/50 hover:bg-slate-900/70 transition-all duration-300 h-full relative overflow-hidden group">
+                  <Card className="bg-slate-900/50 border-slate-700/50 hover:bg-slate-900/70 transition-all duration-300 h-full relative overflow-hidden group hover:border-[#D4C37D]/30">
                     <motion.div
                       className={`absolute inset-0 bg-gradient-to-br ${value.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}
                     />
@@ -330,7 +365,7 @@ export const AboutSection = () => {
                         whileHover={{ scale: 1.1, rotate: 5 }}
                         transition={{ duration: 0.2 }}
                       >
-                        <value.icon className="w-6 h-6 text-white" />
+                        <value.icon className="w-6 h-6 text-slate-900" />
                         <motion.div
                           className="absolute inset-0 bg-white/20 rounded-lg"
                           initial={{ scale: 0 }}
@@ -339,7 +374,7 @@ export const AboutSection = () => {
                         />
                       </motion.div>
 
-                      <h4 className="text-xl font-semibold text-white group-hover:text-purple-300 transition-colors">
+                      <h4 className="text-xl font-semibold text-white group-hover:text-[#D4C37D] transition-colors">
                         {value.title}
                       </h4>
 

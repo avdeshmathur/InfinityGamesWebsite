@@ -29,7 +29,7 @@ const platformIcons = {
 
 const statusColors = {
   released: "bg-green-500/20 text-green-400 border-green-500/30",
-  development: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
+  development: "bg-[#D4C37D]/20 text-[#D4C37D] border-[#D4C37D]/30",
   "coming-soon": "bg-blue-500/20 text-blue-400 border-blue-500/30",
 };
 
@@ -41,8 +41,22 @@ const statusLabels = {
 
 export const FeaturedGames = () => {
   return (
-    <section className="py-24 bg-gradient-to-b from-slate-900 to-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="games"
+      className="py-24 bg-gradient-to-b from-slate-900 to-slate-800 relative"
+    >
+      {/* Infinity pattern overlay */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-20 left-20 text-[#D4C37D] text-8xl">∞</div>
+        <div className="absolute bottom-20 right-20 text-[#D4C37D] text-6xl rotate-45">
+          ∞
+        </div>
+        <div className="absolute top-1/2 left-1/2 text-[#D4C37D] text-9xl transform -translate-x-1/2 -translate-y-1/2 rotate-12">
+          ∞
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -54,7 +68,7 @@ export const FeaturedGames = () => {
           <motion.div variants={staggerItem} className="text-center space-y-4">
             <h2 className="text-4xl sm:text-5xl font-bold text-white">
               Our{" "}
-              <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
                 Games
               </span>
             </h2>
@@ -64,10 +78,10 @@ export const FeaturedGames = () => {
             </p>
           </motion.div>
 
-          {/* Games grid */}
+          {/* Compact games grid */}
           <motion.div
             variants={staggerContainer}
-            className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto"
+            className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto"
           >
             {featuredGames.map((game, index) => (
               <motion.div
@@ -76,12 +90,12 @@ export const FeaturedGames = () => {
                 whileHover="hover"
                 className="group"
               >
-                <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/70 transition-all duration-300">
-                  <div className="relative overflow-hidden">
+                <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/70 transition-all duration-300 hover:border-[#D4C37D]/30">
+                  <div className="relative overflow-hidden h-48">
                     <motion.img
                       src={game.image}
                       alt={game.title}
-                      className="w-full h-48 object-cover"
+                      className="w-full h-full object-cover"
                       whileHover={{ scale: 1.1 }}
                       transition={{ duration: 0.6 }}
                     />
@@ -90,10 +104,10 @@ export const FeaturedGames = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
 
                     {/* Status badge */}
-                    <div className="absolute top-4 left-4">
+                    <div className="absolute top-3 left-3">
                       <Badge
                         variant="outline"
-                        className={`${statusColors[game.status]} backdrop-blur-sm`}
+                        className={`${statusColors[game.status]} backdrop-blur-sm text-xs`}
                       >
                         {statusLabels[game.status]}
                       </Badge>
@@ -108,7 +122,7 @@ export const FeaturedGames = () => {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="text-white border-white/50 hover:bg-white/10"
+                        className="text-[#D4C37D] border-[#D4C37D]/50 hover:bg-[#D4C37D]/10"
                       >
                         <ExternalLink className="w-4 h-4 mr-2" />
                         Learn More
@@ -116,26 +130,26 @@ export const FeaturedGames = () => {
                     </motion.div>
                   </div>
 
-                  <CardContent className="p-6 space-y-4">
+                  <CardContent className="p-4 space-y-3">
                     <div className="space-y-2">
-                      <h3 className="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">
+                      <h3 className="text-lg font-bold text-white group-hover:text-[#D4C37D] transition-colors">
                         {game.title}
                       </h3>
                       <Badge
                         variant="secondary"
-                        className="bg-slate-700 text-gray-300"
+                        className="bg-slate-700 text-gray-300 text-xs"
                       >
                         {game.genre}
                       </Badge>
                     </div>
 
-                    <p className="text-gray-400 text-sm leading-relaxed line-clamp-3">
+                    <p className="text-gray-400 text-sm leading-relaxed line-clamp-2">
                       {game.description}
                     </p>
 
                     {/* Platform icons */}
                     <div className="flex items-center gap-2 flex-wrap">
-                      {game.platform.map((platform) => {
+                      {game.platform.slice(0, 3).map((platform) => {
                         const Icon =
                           platformIcons[
                             platform as keyof typeof platformIcons
@@ -151,33 +165,30 @@ export const FeaturedGames = () => {
                           </div>
                         );
                       })}
-                    </div>
-
-                    {/* Release date */}
-                    <div className="flex items-center gap-2 text-gray-400 text-sm">
-                      <Calendar className="w-4 h-4" />
-                      <span>{game.releaseDate}</span>
-                    </div>
-
-                    {/* Features */}
-                    <div className="flex flex-wrap gap-1">
-                      {game.features.slice(0, 3).map((feature) => (
-                        <Badge
-                          key={feature}
-                          variant="outline"
-                          className="text-xs border-slate-600 text-gray-400"
-                        >
-                          {feature}
-                        </Badge>
-                      ))}
-                      {game.features.length > 3 && (
-                        <Badge
-                          variant="outline"
-                          className="text-xs border-slate-600 text-gray-400"
-                        >
-                          +{game.features.length - 3} more
-                        </Badge>
+                      {game.platform.length > 3 && (
+                        <span className="text-gray-400 text-xs">
+                          +{game.platform.length - 3}
+                        </span>
                       )}
+                    </div>
+
+                    {/* Release date and features */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2 text-gray-400 text-xs">
+                        <Calendar className="w-3 h-3" />
+                        <span>{game.releaseDate}</span>
+                      </div>
+                      <div className="flex gap-1">
+                        {game.features.slice(0, 2).map((feature) => (
+                          <Badge
+                            key={feature}
+                            variant="outline"
+                            className="text-xs border-slate-600 text-gray-400 px-2 py-0"
+                          >
+                            {feature}
+                          </Badge>
+                        ))}
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
@@ -191,7 +202,7 @@ export const FeaturedGames = () => {
               <Button
                 variant="outline"
                 size="lg"
-                className="border-purple-500/50 text-purple-400 hover:bg-purple-500/10 px-8 py-3"
+                className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10 px-8 py-3"
               >
                 View All Games
                 <ExternalLink className="ml-2 w-5 h-5" />
