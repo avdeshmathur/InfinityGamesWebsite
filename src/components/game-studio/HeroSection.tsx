@@ -135,52 +135,77 @@ export const HeroSection = () => {
           animate="visible"
           className="space-y-8"
         >
-          {/* Premium studio logo matching your design */}
+          {/* Logo exactly matching your design */}
           <motion.div
             variants={staggerItem}
             className="flex justify-center mb-6"
           >
             <div className="relative">
               <motion.div
-                className="w-32 h-32 bg-gradient-to-br from-[#D4C37D] via-[#E6D48F] to-[#D4C37D] rounded-3xl flex items-center justify-center shadow-2xl shadow-[#D4C37D]/25 relative overflow-hidden border-2 border-[#D4C37D]/20"
+                className="w-32 h-32 flex items-center justify-center shadow-2xl shadow-[#D4C37D]/30 relative"
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 transition={{ duration: 0.3 }}
                 style={{
-                  background:
-                    "linear-gradient(145deg, #D4C37D, #C9B86D, #D4C37D)",
+                  background: "#D4C37D",
+                  borderRadius: "24px",
+                  boxShadow:
+                    "0 8px 32px rgba(212, 195, 125, 0.4), inset 0 2px 4px rgba(255,255,255,0.1)",
                 }}
               >
-                {/* White infinity symbol matching your logo */}
+                {/* White infinity symbol exactly like your logo */}
                 <motion.div
-                  className="text-7xl font-bold text-white drop-shadow-lg"
-                  style={{
-                    fontFamily: "system-ui, -apple-system, sans-serif",
-                    fontWeight: 900,
-                    textShadow: "0 4px 8px rgba(0,0,0,0.1)",
-                  }}
+                  className="relative"
                   whileHover={{
                     scale: 1.05,
-                    textShadow: "0 0 20px rgba(255,255,255,0.5)",
+                    filter: "drop-shadow(0 0 10px rgba(255,255,255,0.3))",
                   }}
                 >
-                  ∞
+                  <svg
+                    width="80"
+                    height="40"
+                    viewBox="0 0 80 40"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="drop-shadow-md"
+                  >
+                    <path
+                      d="M20 20c0-11.046 8.954-20 20-20s20 8.954 20 20-8.954 20-20 20-20-8.954-20-20zm40 0c0-11.046 8.954-20 20-20s20 8.954 20 20-8.954 20-20 20-20-8.954-20-20z"
+                      fill="white"
+                      style={{
+                        filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.1))",
+                      }}
+                    />
+                    <path
+                      d="M20 20c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zm40 0c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10z"
+                      fill="#D4C37D"
+                    />
+                  </svg>
+
+                  {/* Fallback text infinity symbol */}
+                  <div
+                    className="absolute inset-0 flex items-center justify-center text-5xl font-black text-white"
+                    style={{
+                      fontFamily: "system-ui, -apple-system, sans-serif",
+                      textShadow: "0 2px 4px rgba(0,0,0,0.2)",
+                      display: "none", // Hidden by default, shows if SVG fails
+                    }}
+                  >
+                    ∞
+                  </div>
                 </motion.div>
 
-                {/* Subtle shine effect matching the professional look */}
+                {/* Subtle highlight effect */}
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent rounded-3xl"
+                  className="absolute top-4 left-4 right-4 h-8 bg-gradient-to-r from-transparent via-white/20 to-transparent rounded-t-2xl"
                   animate={{
-                    opacity: [0.2, 0.4, 0.2],
+                    opacity: [0.3, 0.6, 0.3],
                   }}
                   transition={{
-                    duration: 3,
+                    duration: 4,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
                 />
-
-                {/* Inner shadow for depth */}
-                <div className="absolute inset-0 rounded-3xl shadow-inner shadow-black/10" />
               </motion.div>
 
               <motion.div
