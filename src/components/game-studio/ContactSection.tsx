@@ -52,7 +52,7 @@ const socialLinks = [
   },
   { icon: Youtube, label: "YouTube", href: "#", color: "hover:text-red-500" },
   {
-    icon: Discord,
+    icon: MessageCircle,
     label: "Discord",
     href: "#",
     color: "hover:text-purple-400",
