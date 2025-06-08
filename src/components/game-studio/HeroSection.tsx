@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Play, Gamepad2 } from "lucide-react";
+import { ArrowRight, Gamepad2, Sparkles, Zap } from "lucide-react";
 import {
   fadeInUp,
   textReveal,
@@ -32,6 +32,67 @@ export const HeroSection = () => {
             transition: { ...floating.transition, delay: 2 },
           }}
         />
+
+        {/* Additional dynamic elements */}
+        <motion.div
+          className="absolute top-32 right-1/4 w-20 h-20 bg-cyan-500/15 rounded-full blur-lg"
+          animate={{
+            y: [-15, 25, -15],
+            x: [10, -10, 10],
+            scale: [1, 1.2, 1],
+          }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 0.5,
+          }}
+        />
+
+        <motion.div
+          className="absolute bottom-1/3 left-1/4 w-16 h-16 bg-yellow-500/15 rounded-full blur-lg"
+          animate={{
+            rotate: [0, 360],
+            scale: [0.8, 1.3, 0.8],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
+
+        {/* Floating icons */}
+        <motion.div
+          className="absolute top-1/4 right-20 text-purple-500/20"
+          animate={{
+            y: [-20, 20, -20],
+            rotate: [0, 15, 0],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <Sparkles className="w-12 h-12" />
+        </motion.div>
+
+        <motion.div
+          className="absolute bottom-1/4 left-16 text-pink-500/20"
+          animate={{
+            y: [20, -20, 20],
+            rotate: [0, -15, 0],
+          }}
+          transition={{
+            duration: 7,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1,
+          }}
+        >
+          <Zap className="w-10 h-10" />
+        </motion.div>
       </div>
 
       {/* Grid pattern overlay */}
@@ -100,32 +161,36 @@ export const HeroSection = () => {
           </motion.div>
 
           {/* Call-to-action buttons */}
-          <motion.div
-            variants={staggerItem}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+          <motion.div variants={staggerItem} className="flex justify-center">
+            <motion.div
+              whileHover={{
+                scale: 1.05,
+                boxShadow: "0 0 50px rgba(168, 85, 247, 0.6)",
+              }}
+              whileTap={{ scale: 0.95 }}
+              className="relative"
+            >
               <Button
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0 px-8 py-6 text-lg font-semibold shadow-2xl shadow-purple-500/25"
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0 px-12 py-6 text-xl font-bold shadow-2xl shadow-purple-500/25 relative z-10"
               >
                 Explore Our Games
-                <ArrowRight className="ml-2 w-5 h-5" />
+                <ArrowRight className="ml-3 w-6 h-6" />
               </Button>
-            </motion.div>
-
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-2 border-white/20 text-white hover:bg-white/10 px-8 py-6 text-lg font-semibold backdrop-blur-sm"
-              >
-                <Play className="mr-2 w-5 h-5" />
-                Watch Trailer
-              </Button>
+              <motion.div
+                className="absolute -inset-4 bg-gradient-to-r from-purple-500/30 to-pink-500/30 rounded-2xl blur-xl"
+                animate={{
+                  scale: [1, 1.3, 1],
+                  opacity: [0.3, 0.7, 0.3],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
             </motion.div>
           </motion.div>
-
           {/* Stats or achievements */}
           <motion.div
             variants={staggerItem}

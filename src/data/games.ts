@@ -15,7 +15,7 @@ export const featuredGames: Game[] = [
     id: "1",
     title: "Cosmic Odyssey",
     description:
-      "An epic space exploration RPG where players traverse the galaxy, build alliances, and uncover ancient mysteries.",
+      "An epic space exploration RPG where players traverse the galaxy, build alliances, and uncover ancient mysteries that span across multiple star systems.",
     genre: "Action RPG",
     platform: ["PC", "PlayStation 5", "Xbox Series X"],
     status: "released",
@@ -28,7 +28,7 @@ export const featuredGames: Game[] = [
     id: "2",
     title: "Shadow Realm",
     description:
-      "A dark fantasy action game featuring intense combat, mystical powers, and a gripping storyline.",
+      "A dark fantasy action game featuring intense combat, mystical powers, and a gripping storyline that challenges players to overcome darkness.",
     genre: "Dark Fantasy",
     platform: ["PC", "PlayStation 5", "Xbox Series X", "Nintendo Switch"],
     status: "development",
@@ -46,7 +46,7 @@ export const featuredGames: Game[] = [
     id: "3",
     title: "Neon City Racers",
     description:
-      "High-speed racing through cyberpunk cityscapes with customizable vehicles and dynamic weather.",
+      "High-speed racing through cyberpunk cityscapes with customizable vehicles, dynamic weather, and an immersive futuristic world.",
     genre: "Racing",
     platform: ["PC", "PlayStation 5", "Xbox Series X"],
     status: "coming-soon",
@@ -64,7 +64,7 @@ export const featuredGames: Game[] = [
     id: "4",
     title: "Mystic Legends",
     description:
-      "A turn-based strategy game with deep lore, tactical combat, and magical creatures.",
+      "A turn-based strategy game with deep lore, tactical combat, and magical creatures in a beautifully crafted fantasy universe.",
     genre: "Strategy RPG",
     platform: ["PC", "Mobile", "Nintendo Switch"],
     status: "released",
@@ -76,42 +76,6 @@ export const featuredGames: Game[] = [
       "Creature Collection",
       "Story Campaign",
       "PvP Arena",
-    ],
-  },
-  {
-    id: "5",
-    title: "Quantum Builders",
-    description:
-      "A creative sandbox game where players manipulate quantum mechanics to build impossible structures.",
-    genre: "Sandbox",
-    platform: ["PC", "Mac"],
-    status: "development",
-    image:
-      "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=600&fit=crop",
-    releaseDate: "2025",
-    features: [
-      "Physics Simulation",
-      "Creative Tools",
-      "Community Sharing",
-      "VR Support",
-    ],
-  },
-  {
-    id: "6",
-    title: "Arctic Survival",
-    description:
-      "Survive in the harsh Arctic wilderness with realistic survival mechanics and stunning environments.",
-    genre: "Survival",
-    platform: ["PC", "PlayStation 5", "Xbox Series X"],
-    status: "coming-soon",
-    image:
-      "https://images.unsplash.com/photo-1551582045-6ec9c11d8697?w=800&h=600&fit=crop",
-    releaseDate: "2024",
-    features: [
-      "Realistic Weather",
-      "Crafting System",
-      "Wildlife AI",
-      "Day/Night Cycle",
     ],
   },
 ];
