@@ -21,7 +21,7 @@ export const TeamSection = () => {
   return (
     <section
       id="team"
-      className="py-24 bg-gradient-to-b from-slate-800 to-slate-900 relative"
+      className="py-24 bg-gradient-to-b from-slate-800 to-slate-900 relative scroll-mt-16"
     >
       {/* Infinity pattern overlay */}
       <div className="absolute inset-0 opacity-5">

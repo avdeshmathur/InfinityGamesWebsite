@@ -60,7 +60,7 @@ export const AboutSection = () => {
   return (
     <section
       id="about"
-      className="py-24 bg-gradient-to-b from-slate-800 via-slate-900 to-slate-800 relative overflow-hidden"
+      className="py-24 bg-gradient-to-b from-slate-800 via-slate-900 to-slate-800 relative overflow-hidden scroll-mt-16"
     >
       {/* Enhanced background elements with infinity patterns */}
       <div className="absolute inset-0">

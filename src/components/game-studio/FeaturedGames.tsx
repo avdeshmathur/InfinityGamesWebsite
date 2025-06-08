@@ -43,7 +43,7 @@ export const FeaturedGames = () => {
   return (
     <section
       id="games"
-      className="py-24 bg-gradient-to-b from-slate-900 to-slate-800 relative"
+      className="py-24 bg-gradient-to-b from-slate-900 to-slate-800 relative scroll-mt-16"
     >
       {/* Infinity pattern overlay */}
       <div className="absolute inset-0 opacity-5">
