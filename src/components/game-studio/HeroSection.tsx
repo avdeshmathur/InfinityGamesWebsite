@@ -148,71 +148,61 @@ export const HeroSection = () => {
                 style={{
                   background: "#D4C37D",
                   borderRadius: "28px",
-                  boxShadow: "0 12px 40px rgba(212, 195, 125, 0.4), inset 0 1px 3px rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.1)"
+                  boxShadow:
+                    "0 12px 40px rgba(212, 195, 125, 0.4), inset 0 1px 3px rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.1)",
                 }}
               >
-                {/* Exact infinity symbol matching your logo */}
+                {/* Perfect infinity symbol matching your logo */}
                 <motion.div
                   className="relative"
                   whileHover={{
                     scale: 1.05,
-                    filter: "drop-shadow(0 0 15px rgba(255,255,255,0.4))"
+                    filter: "drop-shadow(0 0 15px rgba(255,255,255,0.4))",
                   }}
                 >
-                  <svg
-                    width="90"
-                    height="45"
-                    viewBox="0 0 200 100"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="drop-shadow-lg"
-                  >
-                    {/* Left circle of infinity */}
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="35"
-                      fill="white"
+                  {/* Custom infinity shape matching your design */}
+                  <div className="relative w-20 h-10">
+                    {/* Left circle */}
+                    <div
+                      className="absolute left-0 top-0 w-10 h-10 bg-white rounded-full shadow-md"
                       style={{
-                        filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.15))"
+                        boxShadow: "0 3px 8px rgba(0,0,0,0.15)",
                       }}
-                    />
-                    {/* Right circle of infinity */}
-                    <circle
-                      cx="150"
-                      cy="50"
-                      r="35"
-                      fill="white"
-                      style={{
-                        filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.15))"
-                      }}
-                    />
-                    {/* Connection between circles */}
-                    <path
-                      d="M85 35 Q100 35 115 50 Q100 65 85 65 Q70 50 85 35 Z"
-                      fill="white"
-                    />
+                    >
+                      {/* Left inner hole */}
+                      <div
+                        className="absolute top-1/2 left-1/2 w-2 h-3 rounded-full transform -translate-x-1/2 -translate-y-1/2 rotate-[-20deg]"
+                        style={{ background: "#D4C37D" }}
+                      />
+                    </div>
 
-                    {/* Inner holes - left */}
-                    <ellipse
-                      cx="45"
-                      cy="45"
-                      rx="8"
-                      ry="12"
-                      fill="#D4C37D"
-                      transform="rotate(-25 45 45)"
+                    {/* Right circle */}
+                    <div
+                      className="absolute right-0 top-0 w-10 h-10 bg-white rounded-full shadow-md"
+                      style={{
+                        boxShadow: "0 3px 8px rgba(0,0,0,0.15)",
+                      }}
+                    >
+                      {/* Right inner hole */}
+                      <div
+                        className="absolute top-1/2 left-1/2 w-2 h-3 rounded-full transform -translate-x-1/2 -translate-y-1/2 rotate-[20deg]"
+                        style={{ background: "#D4C37D" }}
+                      />
+                    </div>
+
+                    {/* Center connection */}
+                    <div
+                      className="absolute top-1/2 left-1/2 w-2 h-4 bg-white transform -translate-x-1/2 -translate-y-1/2"
+                      style={{
+                        clipPath:
+                          "polygon(30% 0%, 70% 0%, 100% 50%, 70% 100%, 30% 100%, 0% 50%)",
+                      }}
                     />
-                    {/* Inner holes - right */}
-                    <ellipse
-                      cx="155"
-                      cy="55"
-                      rx="8"
-                      ry="12"
-                      fill="#D4C37D"
-                      transform="rotate(25 155 55)"
-                    />
-                  </svg>
+                  </div>
                 </motion.div>
+
+                {/* Subtle highlight effect */}
+                <motion.div
                   className="absolute top-4 left-4 right-4 h-8 bg-gradient-to-r from-transparent via-white/20 to-transparent rounded-t-2xl"
                   animate={{
                     opacity: [0.3, 0.6, 0.3],
