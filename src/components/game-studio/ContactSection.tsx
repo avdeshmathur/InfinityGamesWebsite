@@ -11,6 +11,7 @@ import {
   MessageCircle,
   Gamepad2,
   ExternalLink,
+  Infinity,
 } from "lucide-react";
 import {
   fadeInUp,
@@ -53,7 +54,7 @@ const socialLinks = [
     icon: MessageCircle,
     label: "Discord",
     href: "#",
-    color: "hover:text-purple-400",
+    color: "hover:text-[#D4C37D]",
   },
 ];
 
@@ -71,9 +72,20 @@ const footerLinks = {
 
 export const ContactSection = () => {
   return (
-    <section className="bg-slate-900">
+    <section id="contact" className="bg-slate-900 relative">
+      {/* Infinity pattern overlay */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-20 left-20 text-[#D4C37D] text-8xl">∞</div>
+        <div className="absolute bottom-20 right-20 text-[#D4C37D] text-6xl rotate-45">
+          ∞
+        </div>
+        <div className="absolute top-1/2 left-1/2 text-[#D4C37D] text-9xl transform -translate-x-1/2 -translate-y-1/2 rotate-12">
+          ∞
+        </div>
+      </div>
+
       {/* Contact Information Section */}
-      <div className="py-16">
+      <div className="py-16 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             variants={staggerContainer}
@@ -89,7 +101,7 @@ export const ContactSection = () => {
             >
               <h2 className="text-4xl sm:text-5xl font-bold text-white">
                 Get in{" "}
-                <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
                   Touch
                 </span>
               </h2>
@@ -111,14 +123,14 @@ export const ContactSection = () => {
                   whileHover={{ scale: 1.05, y: -5 }}
                   className="group"
                 >
-                  <Card className="bg-slate-800/50 border-slate-700/50 hover:bg-slate-800/70 transition-all duration-300 h-full">
+                  <Card className="bg-slate-800/50 border-slate-700/50 hover:bg-slate-800/70 transition-all duration-300 h-full hover:border-[#D4C37D]/30">
                     <CardContent className="p-8 text-center space-y-4">
                       <motion.div
-                        className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mx-auto"
+                        className="w-16 h-16 bg-gradient-to-br from-[#D4C37D] to-[#F5E6A3] rounded-xl flex items-center justify-center mx-auto"
                         whileHover={{ rotate: 5 }}
                         transition={{ duration: 0.2 }}
                       >
-                        <item.icon className="w-8 h-8 text-white" />
+                        <item.icon className="w-8 h-8 text-slate-900" />
                       </motion.div>
 
                       <div>
@@ -128,7 +140,7 @@ export const ContactSection = () => {
                         {item.href ? (
                           <a
                             href={item.href}
-                            className="text-gray-300 hover:text-purple-400 transition-colors"
+                            className="text-gray-300 hover:text-[#D4C37D] transition-colors"
                           >
                             {item.value}
                           </a>
@@ -155,7 +167,7 @@ export const ContactSection = () => {
                   <motion.a
                     key={index}
                     href={social.href}
-                    className={`w-14 h-14 bg-slate-800/50 border border-slate-700/50 rounded-xl flex items-center justify-center text-gray-400 transition-colors ${social.color}`}
+                    className={`w-14 h-14 bg-slate-800/50 border border-slate-700/50 rounded-xl flex items-center justify-center text-gray-400 transition-colors ${social.color} hover:border-[#D4C37D]/30`}
                     whileHover={{ scale: 1.1, y: -3 }}
                     whileTap={{ scale: 0.95 }}
                     aria-label={social.label}
@@ -171,7 +183,7 @@ export const ContactSection = () => {
               <motion.div whileHover={hoverScale} whileTap={{ scale: 0.95 }}>
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0 px-8 py-3"
+                  className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0 px-8 py-3 font-semibold"
                 >
                   <Mail className="w-5 h-5 mr-2" />
                   Send us a Message
@@ -183,14 +195,14 @@ export const ContactSection = () => {
       </div>
 
       {/* Compact Footer */}
-      <footer className="border-t border-slate-800">
+      <footer className="border-t border-slate-800 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
             {/* Logo and description */}
             <div className="lg:col-span-2 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
-                  <Gamepad2 className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-gradient-to-br from-[#D4C37D] to-[#F5E6A3] rounded-lg flex items-center justify-center">
+                  <Infinity className="w-6 h-6 text-slate-900" />
                 </div>
                 <span className="text-xl font-bold text-white">
                   Infinity Games
@@ -212,7 +224,7 @@ export const ContactSection = () => {
                     <li key={link}>
                       <a
                         href={link === "Privacy Policy" ? "/privacy" : "#"}
-                        className="text-gray-400 hover:text-white transition-colors text-sm"
+                        className="text-gray-400 hover:text-[#D4C37D] transition-colors text-sm"
                       >
                         {link}
                       </a>

@@ -19,8 +19,21 @@ const socialIcons = {
 
 export const TeamSection = () => {
   return (
-    <section className="py-24 bg-gradient-to-b from-slate-800 to-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="team"
+      className="py-24 bg-gradient-to-b from-slate-800 to-slate-900 relative"
+    >
+      {/* Infinity pattern overlay */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-40 left-40 text-[#D4C37D] text-7xl rotate-12">
+          ∞
+        </div>
+        <div className="absolute bottom-40 right-40 text-[#D4C37D] text-6xl -rotate-12">
+          ∞
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -32,7 +45,7 @@ export const TeamSection = () => {
           <motion.div variants={staggerItem} className="text-center space-y-4">
             <h2 className="text-4xl sm:text-5xl font-bold text-white">
               Meet Our{" "}
-              <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
                 Team
               </span>
             </h2>
@@ -54,7 +67,7 @@ export const TeamSection = () => {
                 whileHover="hover"
                 className="group"
               >
-                <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/70 transition-all duration-300 h-full">
+                <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/70 transition-all duration-300 h-full hover:border-[#D4C37D]/30">
                   <CardContent className="p-0">
                     {/* Avatar section */}
                     <div className="relative">
@@ -73,7 +86,7 @@ export const TeamSection = () => {
                       <div className="absolute bottom-4 left-4">
                         <Badge
                           variant="outline"
-                          className="bg-slate-900/80 text-purple-400 border-purple-500/50 backdrop-blur-sm"
+                          className="bg-slate-900/80 text-[#D4C37D] border-[#D4C37D]/50 backdrop-blur-sm"
                         >
                           {member.role}
                         </Badge>
@@ -94,7 +107,7 @@ export const TeamSection = () => {
                             return (
                               <motion.button
                                 key={platform}
-                                className="w-8 h-8 bg-slate-900/80 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-400 hover:text-white transition-colors"
+                                className="w-8 h-8 bg-slate-900/80 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-400 hover:text-[#D4C37D] transition-colors"
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.95 }}
                               >
@@ -109,7 +122,7 @@ export const TeamSection = () => {
                     {/* Content section */}
                     <div className="p-6 space-y-4">
                       <div className="space-y-2">
-                        <h3 className="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">
+                        <h3 className="text-xl font-bold text-white group-hover:text-[#D4C37D] transition-colors">
                           {member.name}
                         </h3>
                         <p className="text-gray-400 text-sm leading-relaxed">
@@ -123,7 +136,7 @@ export const TeamSection = () => {
                           <Badge
                             key={specialty}
                             variant="outline"
-                            className="text-xs border-slate-600 text-gray-400 hover:border-purple-500/50 hover:text-purple-400 transition-colors"
+                            className="text-xs border-slate-600 text-gray-400 hover:border-[#D4C37D]/50 hover:text-[#D4C37D] transition-colors"
                           >
                             {specialty}
                           </Badge>
@@ -139,7 +152,7 @@ export const TeamSection = () => {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="w-full border-slate-600 text-gray-400 hover:border-purple-500/50 hover:text-purple-400 hover:bg-purple-500/10"
+                          className="w-full border-slate-600 text-gray-400 hover:border-[#D4C37D]/50 hover:text-[#D4C37D] hover:bg-[#D4C37D]/10"
                         >
                           <ExternalLink className="w-4 h-4 mr-2" />
                           Connect
@@ -168,7 +181,7 @@ export const TeamSection = () => {
             <motion.div whileHover={hoverScale} whileTap={{ scale: 0.95 }}>
               <Button
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0 px-8 py-3"
+                className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0 px-8 py-3 font-semibold"
               >
                 View Open Positions
                 <ExternalLink className="ml-2 w-5 h-5" />
