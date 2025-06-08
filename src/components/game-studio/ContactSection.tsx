@@ -1,8 +1,6 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Mail,
   MapPin,
@@ -12,7 +10,7 @@ import {
   Youtube,
   MessageCircle,
   Gamepad2,
-  Send,
+  ExternalLink,
 } from "lucide-react";
 import {
   fadeInUp,
@@ -67,22 +65,22 @@ const footerLinks = {
     "Mystic Legends",
   ],
   Company: ["About Us", "Team", "Careers", "Press Kit"],
-  Support: ["Help Center", "Community", "Bug Reports", "Feature Requests"],
-  Legal: ["Privacy Policy", "Terms of Service", "Cookie Policy", "EULA"],
+  Support: ["Help Center", "Community", "Bug Reports"],
+  Legal: ["Privacy Policy", "Terms of Service", "Cookie Policy"],
 };
 
 export const ContactSection = () => {
   return (
     <section className="bg-slate-900">
-      {/* Contact Form Section */}
-      <div className="py-24">
+      {/* Contact Information Section */}
+      <div className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
-            className="space-y-16"
+            className="space-y-12"
           >
             {/* Section header */}
             <motion.div
@@ -101,152 +99,92 @@ export const ContactSection = () => {
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-              {/* Contact Information */}
-              <motion.div variants={staggerItem} className="space-y-8">
-                <div className="space-y-6">
-                  <h3 className="text-2xl font-bold text-white">Let's Talk</h3>
-                  <p className="text-gray-400 leading-relaxed">
-                    Whether you're a potential partner, aspiring developer, or
-                    passionate gamer, we're always excited to connect with
-                    people who share our love for gaming.
-                  </p>
-                </div>
+            {/* Contact cards */}
+            <motion.div
+              variants={staggerContainer}
+              className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto"
+            >
+              {contactInfo.map((item, index) => (
+                <motion.div
+                  key={index}
+                  variants={staggerItem}
+                  whileHover={{ scale: 1.05, y: -5 }}
+                  className="group"
+                >
+                  <Card className="bg-slate-800/50 border-slate-700/50 hover:bg-slate-800/70 transition-all duration-300 h-full">
+                    <CardContent className="p-8 text-center space-y-4">
+                      <motion.div
+                        className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mx-auto"
+                        whileHover={{ rotate: 5 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <item.icon className="w-8 h-8 text-white" />
+                      </motion.div>
 
-                <div className="space-y-4">
-                  {contactInfo.map((item, index) => (
-                    <motion.div
-                      key={index}
-                      variants={staggerItem}
-                      className="flex items-center gap-4 p-4 bg-slate-800/50 rounded-lg border border-slate-700/50"
-                    >
-                      <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
-                        <item.icon className="w-5 h-5 text-white" />
-                      </div>
                       <div>
-                        <div className="text-sm text-gray-400">
+                        <div className="text-lg font-semibold text-white mb-2">
                           {item.label}
                         </div>
                         {item.href ? (
                           <a
                             href={item.href}
-                            className="text-white hover:text-purple-400 transition-colors"
+                            className="text-gray-300 hover:text-purple-400 transition-colors"
                           >
                             {item.value}
                           </a>
                         ) : (
-                          <div className="text-white">{item.value}</div>
+                          <div className="text-gray-300">{item.value}</div>
                         )}
                       </div>
-                    </motion.div>
-                  ))}
-                </div>
-
-                {/* Social Links */}
-                <motion.div variants={staggerItem} className="space-y-4">
-                  <h4 className="text-lg font-semibold text-white">
-                    Follow Us
-                  </h4>
-                  <div className="flex gap-4">
-                    {socialLinks.map((social, index) => (
-                      <motion.a
-                        key={index}
-                        href={social.href}
-                        className={`w-12 h-12 bg-slate-800/50 border border-slate-700/50 rounded-lg flex items-center justify-center text-gray-400 transition-colors ${social.color}`}
-                        whileHover={hoverScale}
-                        whileTap={{ scale: 0.95 }}
-                        aria-label={social.label}
-                      >
-                        <social.icon className="w-5 h-5" />
-                      </motion.a>
-                    ))}
-                  </div>
+                    </CardContent>
+                  </Card>
                 </motion.div>
+              ))}
+            </motion.div>
+
+            {/* Social Links */}
+            <motion.div
+              variants={staggerItem}
+              className="text-center space-y-6"
+            >
+              <h3 className="text-2xl font-bold text-white">
+                Follow Our Journey
+              </h3>
+              <div className="flex justify-center gap-6">
+                {socialLinks.map((social, index) => (
+                  <motion.a
+                    key={index}
+                    href={social.href}
+                    className={`w-14 h-14 bg-slate-800/50 border border-slate-700/50 rounded-xl flex items-center justify-center text-gray-400 transition-colors ${social.color}`}
+                    whileHover={{ scale: 1.1, y: -3 }}
+                    whileTap={{ scale: 0.95 }}
+                    aria-label={social.label}
+                  >
+                    <social.icon className="w-6 h-6" />
+                  </motion.a>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* CTA Button */}
+            <motion.div variants={staggerItem} className="text-center">
+              <motion.div whileHover={hoverScale} whileTap={{ scale: 0.95 }}>
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0 px-8 py-3"
+                >
+                  <Mail className="w-5 h-5 mr-2" />
+                  Send us a Message
+                </Button>
               </motion.div>
-
-              {/* Contact Form */}
-              <motion.div variants={staggerItem}>
-                <Card className="bg-slate-800/50 border-slate-700/50 backdrop-blur-sm">
-                  <CardContent className="p-8">
-                    <form className="space-y-6">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-300">
-                            First Name
-                          </label>
-                          <Input
-                            placeholder="Your first name"
-                            className="bg-slate-900/50 border-slate-600 text-white placeholder:text-gray-500"
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-300">
-                            Last Name
-                          </label>
-                          <Input
-                            placeholder="Your last name"
-                            className="bg-slate-900/50 border-slate-600 text-white placeholder:text-gray-500"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-300">
-                          Email
-                        </label>
-                        <Input
-                          type="email"
-                          placeholder="your.email@example.com"
-                          className="bg-slate-900/50 border-slate-600 text-white placeholder:text-gray-500"
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-300">
-                          Subject
-                        </label>
-                        <Input
-                          placeholder="What's this about?"
-                          className="bg-slate-900/50 border-slate-600 text-white placeholder:text-gray-500"
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-300">
-                          Message
-                        </label>
-                        <Textarea
-                          placeholder="Tell us more about your inquiry..."
-                          rows={5}
-                          className="bg-slate-900/50 border-slate-600 text-white placeholder:text-gray-500 resize-none"
-                        />
-                      </div>
-
-                      <motion.div
-                        whileHover={hoverScale}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        <Button
-                          type="submit"
-                          size="lg"
-                          className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0"
-                        >
-                          <Send className="w-4 h-4 mr-2" />
-                          Send Message
-                        </Button>
-                      </motion.div>
-                    </form>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
 
-      {/* Footer */}
+      {/* Compact Footer */}
       <footer className="border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
             {/* Logo and description */}
             <div className="lg:col-span-2 space-y-4">
@@ -259,26 +197,13 @@ export const ContactSection = () => {
                 </span>
               </div>
               <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
-                Creating immersive gaming experiences that push the boundaries
-                of interactive entertainment since 2016.
+                Creating immersive gaming experiences since 2016.
               </p>
-              <div className="flex gap-3">
-                {socialLinks.map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.href}
-                    className={`w-8 h-8 bg-slate-800 rounded-lg flex items-center justify-center text-gray-400 transition-colors ${social.color}`}
-                    aria-label={social.label}
-                  >
-                    <social.icon className="w-4 h-4" />
-                  </a>
-                ))}
-              </div>
             </div>
 
             {/* Footer links */}
             {Object.entries(footerLinks).map(([category, links]) => (
-              <div key={category} className="space-y-4">
+              <div key={category} className="space-y-3">
                 <h4 className="text-sm font-semibold text-white uppercase tracking-wider">
                   {category}
                 </h4>
@@ -286,7 +211,7 @@ export const ContactSection = () => {
                   {links.map((link) => (
                     <li key={link}>
                       <a
-                        href="#"
+                        href={link === "Privacy Policy" ? "/privacy" : "#"}
                         className="text-gray-400 hover:text-white transition-colors text-sm"
                       >
                         {link}
@@ -299,24 +224,10 @@ export const ContactSection = () => {
           </div>
 
           {/* Bottom bar */}
-          <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div className="mt-8 pt-6 border-t border-slate-800 text-center">
             <p className="text-gray-400 text-sm">
               © 2024 Infinity Games Studio. All rights reserved.
             </p>
-            <div className="flex gap-6">
-              <a
-                href="#"
-                className="text-gray-400 hover:text-white transition-colors text-sm"
-              >
-                Privacy Policy
-              </a>
-              <a
-                href="#"
-                className="text-gray-400 hover:text-white transition-colors text-sm"
-              >
-                Terms of Service
-              </a>
-            </div>
           </div>
         </div>
       </footer>
