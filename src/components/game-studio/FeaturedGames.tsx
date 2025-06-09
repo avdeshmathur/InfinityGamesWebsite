@@ -116,59 +116,13 @@ export const FeaturedGames = () => {
                     }}
                   />
 
-                  <div className="relative overflow-hidden h-48">
+                  {/* Game image - always show full 800x600 */}
+                  <div className="relative overflow-hidden" style={{ width: 800, height: 600 }}>
                     <motion.img
                       src={game.image}
                       alt={game.title}
-                      className="w-full h-full object-cover"
-                      whileHover={{
-                        scale: 1.08,
-                        filter: "brightness(1.1)",
-                      }}
-                      transition={{ duration: 0.4 }}
-                    />
-
-                    {/* Enhanced overlay gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent" />
-
-                    {/* Status badge */}
-                    <div className="absolute top-3 left-3">
-                      <Badge
-                        variant="outline"
-                        className={`${statusColors[game.status]} backdrop-blur-sm text-xs group-hover:scale-105 transition-transform duration-300`}
-                      >
-                        {statusLabels[game.status]}
-                      </Badge>
-                    </div>
-
-                    {/* Enhanced hover overlay with gradient */}
-                    <motion.div 
-                      className="absolute inset-0 bg-gradient-to-t from-[#D4C37D]/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400"
-                      initial={{ opacity: 0 }}
-                      whileHover={{ opacity: 1 }}
-                    >
-                      <div className="absolute bottom-4 left-4 right-4">
-                        <motion.div
-                          className="text-[#D4C37D] font-semibold text-sm backdrop-blur-sm bg-slate-900/80 rounded-lg px-3 py-2 border border-[#D4C37D]/30"
-                          initial={{ y: 20, opacity: 0 }}
-                          whileInView={{ y: 0, opacity: 1 }}
-                          transition={{ delay: 0.1 }}
-                        >
-                          Click to explore this game
-                        </motion.div>
-                      </div>
-                    </motion.div>
-
-                    {/* Shine effect */}
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 skew-x-12"
-                      animate={{
-                        x: ["-100%", "100%"],
-                      }}
-                      transition={{
-                        duration: 1.5,
-                        ease: "easeInOut",
-                      }}
+                      className="w-full h-full object-contain"
+                      style={{ width: 800, height: 600 }}
                     />
                   </div>
 
