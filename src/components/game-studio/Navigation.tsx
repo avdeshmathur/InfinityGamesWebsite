@@ -87,26 +87,12 @@ export const Navigation = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            {/* Logo */}
+            {/* Logo (Top Left) */}
             <motion.div
               className="flex items-center gap-3"
               whileHover={{ scale: 1.05 }}
             >
-              <div className="w-10 h-10 bg-gradient-to-br from-[#D4C37D] to-[#B8A65C] rounded-lg flex items-center justify-center relative overflow-hidden">
-                <Infinity className="w-6 h-6 text-slate-900" />
-                <motion.div
-                  className="absolute inset-0 bg-white/20"
-                  animate={{
-                    rotate: [0, 360],
-                    scale: [1, 1.2, 1],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                />
-              </div>
+              <img src="/placeholder.svg" alt="Infinity Games Logo" className="w-10 h-10 rounded-lg shadow-md" />
               <span className="text-xl font-bold text-white">
                 Infinity Games
               </span>
@@ -130,6 +116,8 @@ export const Navigation = () => {
                   {item.label}
                 </motion.button>
               ))}
+              {/* Logo (Top Right) */}
+              <img src="/placeholder.svg" alt="Infinity Games Logo" className="w-8 h-8 rounded-lg shadow-md ml-6" />
             </div>
 
             {/* Mobile Menu Button */}
