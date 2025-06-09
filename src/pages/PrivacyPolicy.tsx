@@ -1,10 +1,20 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Shield, Eye, Lock, UserCheck, Mail, FileText, Clock, Globe, Key } from "lucide-react";
+import { ArrowLeft, Shield, Eye, Lock, UserCheck, Mail, FileText, Clock, Globe, Key, Gamepad2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { fadeInUp, staggerContainer, staggerItem } from "@/lib/animations";
 
 const sections = [
+  {
+    id: "live-games",
+    title: "Our Live Games",
+    icon: Gamepad2,
+    content: [
+      "Currently, the following games are live and covered by this privacy policy:",
+      "• Smash N Collect",
+      "• Hop Jam"
+    ],
+  },
   {
     id: "data-controller",
     title: "Data Controller",

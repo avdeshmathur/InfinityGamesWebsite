@@ -78,7 +78,7 @@ export const FeaturedGames = () => {
             </p>
           </motion.div>
 
-          {/* Compact games grid with pick-up effects */}
+          {/* Games grid with simplified pick-up effects */}
           <motion.div
             variants={staggerContainer}
             className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto"
@@ -88,21 +88,15 @@ export const FeaturedGames = () => {
                 key={game.id}
                 variants={staggerItem}
                 whileHover={{
-                  y: -20,
-                  scale: 1.03,
-                  rotateX: 5,
-                  rotateY: 5,
-                  boxShadow:
-                    "0 25px 50px rgba(212, 195, 125, 0.3), 0 0 0 1px rgba(212, 195, 125, 0.1)",
+                  y: -15,
+                  scale: 1.02,
+                  boxShadow: "0 20px 40px rgba(212, 195, 125, 0.3)",
                 }}
                 transition={{
-                  duration: 0.4,
+                  duration: 0.3,
                   ease: "easeOut",
                 }}
-                className="group cursor-pointer perspective-1000"
-                style={{
-                  transformStyle: "preserve-3d",
-                }}
+                className="group cursor-pointer"
               >
                 <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/70 transition-all duration-400 hover:border-[#D4C37D]/30 relative">
                   {/* Glow effect on hover */}
@@ -128,10 +122,10 @@ export const FeaturedGames = () => {
                       alt={game.title}
                       className="w-full h-full object-cover"
                       whileHover={{
-                        scale: 1.15,
-                        filter: "brightness(1.1) contrast(1.1)",
+                        scale: 1.08,
+                        filter: "brightness(1.1)",
                       }}
-                      transition={{ duration: 0.6 }}
+                      transition={{ duration: 0.4 }}
                     />
 
                     {/* Enhanced overlay gradient */}
@@ -147,25 +141,22 @@ export const FeaturedGames = () => {
                       </Badge>
                     </div>
 
-                    {/* Enhanced hover overlay */}
-                    <motion.div
-                      className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-400"
+                    {/* Enhanced hover overlay with gradient */}
+                    <motion.div 
+                      className="absolute inset-0 bg-gradient-to-t from-[#D4C37D]/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400"
                       initial={{ opacity: 0 }}
                       whileHover={{ opacity: 1 }}
                     >
-                      <motion.div
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="text-[#D4C37D] border-[#D4C37D]/50 hover:bg-[#D4C37D]/10 backdrop-blur-sm"
+                      <div className="absolute bottom-4 left-4 right-4">
+                        <motion.div
+                          className="text-[#D4C37D] font-semibold text-sm backdrop-blur-sm bg-slate-900/80 rounded-lg px-3 py-2 border border-[#D4C37D]/30"
+                          initial={{ y: 20, opacity: 0 }}
+                          whileInView={{ y: 0, opacity: 1 }}
+                          transition={{ delay: 0.1 }}
                         >
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          Learn More
-                        </Button>
-                      </motion.div>
+                          Click to explore this game
+                        </motion.div>
+                      </div>
                     </motion.div>
 
                     {/* Shine effect */}
