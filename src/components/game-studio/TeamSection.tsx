@@ -109,14 +109,7 @@ export const TeamSection = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent" />
 
                     {/* Role badge */}
-                    <div className="absolute top-3 left-3">
-                      <Badge
-                        variant="outline"
-                        className="bg-[#D4C37D]/20 text-[#D4C37D] border-[#D4C37D]/30 backdrop-blur-sm text-xs group-hover:scale-105 transition-transform duration-300"
-                      >
-                        {member.role}
-                      </Badge>
-                    </div>
+                    {/* Removed on-image role badge as requested */}
                   </div>
 
                   <CardContent className="p-4 space-y-3 relative z-10">
