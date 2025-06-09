@@ -1,30 +1,50 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Shield, Eye, Lock, UserCheck } from "lucide-react";
+import { ArrowLeft, Shield, Eye, Lock, UserCheck, Mail, FileText, Clock, Globe, Key } from "lucide-react";
 import { Link } from "react-router-dom";
 import { fadeInUp, staggerContainer, staggerItem } from "@/lib/animations";
 
 const sections = [
   {
+    id: "data-controller",
+    title: "Data Controller",
+    icon: UserCheck,
+    content: [
+      "Infinity Games Studio is the data controller responsible for your personal data.",
+      "Contact Us: contactinfinitygamesstudio@gmail.com"
+    ],
+  },
+  {
     id: "information-collection",
     title: "Information We Collect",
     icon: Eye,
     content: [
-      "Personal information you provide when creating an account or contacting us",
-      "Game play data and statistics to improve our games and services",
-      "Device information and technical data for performance optimization",
-      "Communication preferences and support interactions",
+      "Personal Identifiers (Advertising IDs, IP address, Device ID)",
+      "Device Information (make, model, OS version, settings)",
+      "Usage & Interaction Data (game activity, ad interactions, crash logs)",
+      "Location Data (approximate location, time zone, language preferences)",
+      "In-App Purchase Data (transaction details, payment history)",
+      "Cookies and Tracking Technologies"
     ],
   },
   {
-    id: "information-use",
-    title: "How We Use Your Information",
-    icon: UserCheck,
+    id: "data-collection",
+    title: "How We Collect Data",
+    icon: FileText,
     content: [
-      "Provide and maintain our gaming services and support",
-      "Improve game performance and develop new features",
-      "Communicate with you about updates, events, and promotions",
-      "Ensure security and prevent fraud or abuse",
+      "Directly from You: When you interact with our Services",
+      "Automatically: Via device sensors, SDKs, and tracking technologies",
+      "From Third Parties: Through analytics, advertising, and payment processing partners"
+    ],
+  },
+  {
+    id: "third-party",
+    title: "Third-Party Services & SDKs",
+    icon: Globe,
+    content: [
+      "Analytics Providers: YSO Corp SDK, Tenjin, GameAnalytics",
+      "Advertising Networks: AppLovin, AdColony, Chartboost, Facebook Ads, Google AdMob, Unity Ads, IronSource, and others",
+      "Payment Processors: Google Play In-App Billing"
     ],
   },
   {
@@ -32,10 +52,10 @@ const sections = [
     title: "Data Protection & Security",
     icon: Lock,
     content: [
-      "We implement industry-standard security measures to protect your data",
-      "Your personal information is encrypted both in transit and at rest",
-      "We regularly audit our security practices and update protocols",
-      "Access to your data is strictly limited to authorized personnel",
+      "We implement reasonable technical and organizational measures to protect your data",
+      "Data is encrypted and protected with access controls",
+      "Regular security audits and updates",
+      "No system is 100% secure, but we take reasonable precautions"
     ],
   },
   {
@@ -43,12 +63,34 @@ const sections = [
     title: "Your Privacy Rights",
     icon: Shield,
     content: [
-      "Access, update, or delete your personal information at any time",
-      "Opt-out of marketing communications while maintaining account access",
-      "Request a copy of your data or account deletion",
-      "Contact our privacy team with any questions or concerns",
+      "Access your personal data",
+      "Correct inaccurate data",
+      "Request deletion of your data",
+      "Restrict or object to processing",
+      "Data portability",
+      "Withdraw consent at any time"
     ],
   },
+  {
+    id: "data-retention",
+    title: "Data Retention",
+    icon: Clock,
+    content: [
+      "Personal data retained for up to 13 months after collection",
+      "Longer retention for legal compliance or legitimate business needs",
+      "Purchase-related data may be retained longer for accounting purposes",
+      "Anonymized data may be kept indefinitely for statistical purposes"
+    ],
+  },
+  {
+    id: "contact",
+    title: "Contact Us",
+    icon: Mail,
+    content: [
+      "For questions, concerns, or requests regarding this Privacy Policy:",
+      "Email: contactinfinitygamesstudio@gmail.com"
+    ],
+  }
 ];
 
 const PrivacyPolicy = () => {
@@ -79,10 +121,9 @@ const PrivacyPolicy = () => {
               </span>
             </h1>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Your privacy is important to us. This policy explains how we
-              collect, use, and protect your information.
+              Infinity Games Studio is committed to protecting your privacy. This policy explains how we collect, use, and protect your information.
             </p>
-            <p className="text-gray-400">Last updated: December 2024</p>
+            <p className="text-gray-400">Last updated: April 9, 2025</p>
           </motion.div>
         </div>
       </header>
@@ -103,11 +144,7 @@ const PrivacyPolicy = () => {
                   Our Commitment to Privacy
                 </h2>
                 <p className="text-gray-300 leading-relaxed">
-                  At Infinity Games Studio, we are committed to protecting your
-                  privacy and ensuring transparency about how we handle your
-                  personal information. This privacy policy outlines our
-                  practices regarding the collection, use, and protection of
-                  your data when you use our games and services.
+                  Infinity Games Studio ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal data when you use our mobile games and related services (collectively, "Services"), including Smash N Collect and Hop Jam. By downloading, installing, or using our Services, you agree to the practices described in this Privacy Policy. If you do not agree, please do not use our Services.
                 </p>
               </div>
             </motion.div>
@@ -150,9 +187,7 @@ const PrivacyPolicy = () => {
                   Questions About This Policy?
                 </h3>
                 <p className="text-gray-300 mb-6">
-                  If you have any questions about this privacy policy or our
-                  data practices, please don't hesitate to contact our privacy
-                  team.
+                  If you have any questions about this privacy policy or our data practices, please don't hesitate to contact our privacy team at contactinfinitygamesstudio@gmail.com
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0">
