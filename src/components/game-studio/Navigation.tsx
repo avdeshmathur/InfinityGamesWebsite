@@ -92,7 +92,7 @@ export const Navigation = () => {
               className="flex items-center gap-3"
               whileHover={{ scale: 1.05 }}
             >
-              <img src="/placeholder.svg" alt="Infinity Games Logo" className="w-10 h-10 rounded-lg shadow-md" />
+              <img src="/logo.png" alt="Infinity Games Logo" className="w-10 h-10 rounded-lg shadow-md" />
               <span className="text-xl font-bold text-white">
                 Infinity Games
               </span>
@@ -117,7 +117,7 @@ export const Navigation = () => {
                 </motion.button>
               ))}
               {/* Logo (Top Right) */}
-              <img src="/placeholder.svg" alt="Infinity Games Logo" className="w-8 h-8 rounded-lg shadow-md ml-6" />
+              <img src="/logo.png" alt="Infinity Games Logo" className="w-8 h-8 rounded-lg shadow-md ml-6" />
             </div>
 
             {/* Mobile Menu Button */}
