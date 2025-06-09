@@ -223,7 +223,7 @@ export const ContactSection = () => {
                   {links.map((link) => (
                     <li key={link}>
                       <a
-                        href={link === "Privacy Policy" ? "/privacy" : "#"}
+                        href={link === "Privacy Policy" ? "/privacy-policy" : "#"}
                         className="text-gray-400 hover:text-[#D4C37D] transition-colors text-sm"
                       >
                         {link}
