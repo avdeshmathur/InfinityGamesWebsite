@@ -19,7 +19,7 @@ export const teamMembers: TeamMember[] = [
     role: "Founder & CEO",
     bio: "Visionary leader with extensive experience in game development and business strategy, driving innovation and growth at Infinity Games Studio.",
     avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face",
+      "/Avdesh.jpg",
     social: {
       twitter: "avdesh_mathur",
       linkedin: "avdesh-mathur",
@@ -37,7 +37,7 @@ export const teamMembers: TeamMember[] = [
     role: "CFO",
     bio: "Financial expert with a strong background in gaming industry finance, ensuring sustainable growth and strategic financial planning.",
     avatar:
-      "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face",
+      "/Krishna.jpeg",
     social: {
       linkedin: "krishna-mathur",
     },
@@ -54,7 +54,7 @@ export const teamMembers: TeamMember[] = [
     role: "COO",
     bio: "Operations leader focused on optimizing game development processes and ensuring efficient delivery of high-quality gaming experiences.",
     avatar:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face",
+      "/Nitesh.jpeg",
     social: {
       linkedin: "nitesh-mathur",
     },

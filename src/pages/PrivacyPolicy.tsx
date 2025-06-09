@@ -105,7 +105,7 @@ const sections = [
 
 const PrivacyPolicy = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-[#D4C37D] to-slate-900">
       {/* Header */}
       <header className="py-8 border-b border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -126,7 +126,7 @@ const PrivacyPolicy = () => {
           >
             <h1 className="text-4xl sm:text-5xl font-bold text-white">
               Privacy{" "}
-              <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
                 Policy
               </span>
             </h1>
@@ -168,7 +168,7 @@ const PrivacyPolicy = () => {
                   className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-8 backdrop-blur-sm"
                 >
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                    <div className="w-12 h-12 bg-gradient-to-br from-[#D4C37D] to-[#F5E6A3] rounded-lg flex items-center justify-center">
                       <section.icon className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-2xl font-bold text-white">
@@ -181,7 +181,7 @@ const PrivacyPolicy = () => {
                         key={itemIndex}
                         className="flex items-start gap-3 text-gray-300"
                       >
-                        <div className="w-2 h-2 bg-purple-400 rounded-full mt-2 flex-shrink-0" />
+                        <div className="w-2 h-2 bg-[#D4C37D] rounded-full mt-2 flex-shrink-0" />
                         <span className="leading-relaxed">{item}</span>
                       </li>
                     ))}
@@ -192,7 +192,7 @@ const PrivacyPolicy = () => {
 
             {/* Contact Information */}
             <motion.div variants={staggerItem}>
-              <div className="bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-xl p-8">
+              <div className="bg-gradient-to-r from-[#D4C37D]/10 to-[#F5E6A3]/10 border border-[#D4C37D]/20 rounded-xl p-8">
                 <h3 className="text-2xl font-bold text-white mb-4">
                   Questions About This Policy?
                 </h3>
@@ -200,12 +200,12 @@ const PrivacyPolicy = () => {
                   If you have any questions about this privacy policy or our data practices, please don't hesitate to contact our privacy team at contactinfinitygamesstudio@gmail.com
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0">
+                  <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
                     Contact Privacy Team
                   </Button>
                   <Button
                     variant="outline"
-                    className="border-purple-500/50 text-purple-400 hover:bg-purple-500/10"
+                    className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10"
                   >
                     Data Request Form
                   </Button>
@@ -222,25 +222,25 @@ const PrivacyPolicy = () => {
                 <div className="flex flex-wrap gap-4">
                   <a
                     href="#"
-                    className="text-purple-400 hover:text-purple-300 transition-colors"
+                    className="text-[#D4C37D] hover:text-[#B8A65C] transition-colors"
                   >
                     Terms of Service
                   </a>
                   <a
                     href="#"
-                    className="text-purple-400 hover:text-purple-300 transition-colors"
+                    className="text-[#D4C37D] hover:text-[#B8A65C] transition-colors"
                   >
                     Cookie Policy
                   </a>
                   <a
                     href="#"
-                    className="text-purple-400 hover:text-purple-300 transition-colors"
+                    className="text-[#D4C37D] hover:text-[#B8A65C] transition-colors"
                   >
                     End User License Agreement
                   </a>
                   <a
                     href="#"
-                    className="text-purple-400 hover:text-purple-300 transition-colors"
+                    className="text-[#D4C37D] hover:text-[#B8A65C] transition-colors"
                   >
                     Community Guidelines
                   </a>

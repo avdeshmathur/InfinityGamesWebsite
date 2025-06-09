@@ -20,7 +20,7 @@ export const featuredGames: Game[] = [
     platform: ["Mobile", "Android", "iOS"],
     status: "released",
     image:
-      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800&h=600&fit=crop",
+      "/SmashNCollectGif.gif",
     releaseDate: "2024",
     features: ["Addictive Gameplay", "Power-ups", "Daily Rewards", "Leaderboards"],
   },
@@ -33,7 +33,7 @@ export const featuredGames: Game[] = [
     platform: ["Mobile", "Android", "iOS"],
     status: "released",
     image:
-      "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&h=600&fit=crop",
+      "/HopJamGif.gif",
     releaseDate: "2024",
     features: [
       "Rhythm-based Gameplay",
