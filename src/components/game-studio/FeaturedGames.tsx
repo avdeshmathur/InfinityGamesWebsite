@@ -116,12 +116,12 @@ export const FeaturedGames = () => {
                     }}
                   />
 
-                  {/* Game image - always show full 800x600 */}
-                  <div className="relative overflow-hidden" style={{ width: 800, height: 600 }}>
+                  {/* Game image - always show full 800x600, centered */}
+                  <div className="relative flex items-center justify-center overflow-hidden" style={{ width: 800, height: 600 }}>
                     <motion.img
                       src={game.image}
                       alt={game.title}
-                      className="w-full h-full object-contain"
+                      className="object-contain max-w-full max-h-full"
                       style={{ width: 800, height: 600 }}
                     />
                   </div>

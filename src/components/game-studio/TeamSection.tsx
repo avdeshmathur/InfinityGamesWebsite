@@ -93,7 +93,7 @@ export const TeamSection = () => {
                     }}
                   />
 
-                  <div className="relative overflow-hidden h-48">
+                  <div className="relative overflow-hidden aspect-square w-full max-h-64 flex items-center justify-center">
                     <motion.img
                       src={member.avatar}
                       alt={member.name}
@@ -104,11 +104,8 @@ export const TeamSection = () => {
                       }}
                       transition={{ duration: 0.4 }}
                     />
-
                     {/* Enhanced overlay gradient */}
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent" />
-
-                    {/* Role badge */}
                     {/* Removed on-image role badge as requested */}
                   </div>
 
