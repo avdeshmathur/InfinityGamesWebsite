@@ -13,32 +13,32 @@ export interface Game {
 export const featuredGames: Game[] = [
   {
     id: "1",
-    title: "Cosmic Odyssey",
+    title: "Smash N Collect",
     description:
-      "An epic space exploration RPG where players traverse the galaxy, build alliances, and uncover ancient mysteries that span across multiple star systems.",
-    genre: "Action RPG",
-    platform: ["PC", "PlayStation 5", "Xbox Series X"],
+      "An addictive arcade-style game where players smash objects and collect rewards in a fast-paced, satisfying gameplay experience.",
+    genre: "Arcade",
+    platform: ["Mobile", "Android", "iOS"],
     status: "released",
     image:
       "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800&h=600&fit=crop",
     releaseDate: "2024",
-    features: ["Open World", "Multiplayer Co-op", "4K Graphics", "Ray Tracing"],
+    features: ["Addictive Gameplay", "Power-ups", "Daily Rewards", "Leaderboards"],
   },
   {
     id: "2",
-    title: "Shadow Realm",
+    title: "Hop Jam",
     description:
-      "A dark fantasy action game featuring intense combat, mystical powers, and a gripping storyline that challenges players to overcome darkness.",
-    genre: "Dark Fantasy",
-    platform: ["PC", "PlayStation 5", "Xbox Series X", "Nintendo Switch"],
-    status: "development",
+      "A rhythmic platformer where players hop to the beat, collecting musical notes and unlocking new levels in a vibrant world.",
+    genre: "Rhythm Platformer",
+    platform: ["Mobile", "Android", "iOS"],
+    status: "released",
     image:
       "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&h=600&fit=crop",
     releaseDate: "2024",
     features: [
-      "Souls-like Combat",
-      "Magic System",
-      "Boss Battles",
+      "Rhythm-based Gameplay",
+      "Music Integration",
+      "Level Progression",
       "Character Customization",
     ],
   },
