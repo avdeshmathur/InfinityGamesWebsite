@@ -6,6 +6,10 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Game1 from "./pages/Game1";
+import Game2 from "./pages/Game2";
+import Game3 from "./pages/Game3";
+import Game4 from "./pages/Game4";
 
 const queryClient = new QueryClient();
 
@@ -18,6 +22,10 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/games/smash-n-collect" element={<Game1 />} />
+          <Route path="/games/hop-jam" element={<Game2 />} />
+          <Route path="/games/game3" element={<Game3 />} />
+          <Route path="/games/game4" element={<Game4 />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

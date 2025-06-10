@@ -21,8 +21,8 @@ export const teamMembers: TeamMember[] = [
     avatar:
       "/Avdesh.jpg",
     social: {
-      twitter: "avdesh_mathur",
-      linkedin: "avdesh-mathur",
+      twitter: "https://x.com/Devs_InfinityGS",
+      linkedin: "https://www.linkedin.com/in/avdesh-mathur-a507a2183/",
     },
     specialties: [
       "Strategic Leadership",
@@ -39,7 +39,7 @@ export const teamMembers: TeamMember[] = [
     avatar:
       "/Krishna.jpeg",
     social: {
-      linkedin: "krishna-mathur",
+      linkedin: "https://www.linkedin.com/in/krishna-mathur",
     },
     specialties: [
       "Financial Strategy",
@@ -56,7 +56,7 @@ export const teamMembers: TeamMember[] = [
     avatar:
       "/Nitesh.jpeg",
     social: {
-      linkedin: "nitesh-mathur",
+      linkedin: "https://www.linkedin.com/in/nitesh-mathur",
     },
     specialties: [
       "Operations Management",
@@ -73,8 +73,8 @@ export const teamMembers: TeamMember[] = [
     avatar:
       "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face",
     social: {
-      twitter: "emily_gamedesign",
-      linkedin: "emily-park-gamedesign",
+      twitter: "https://twitter.com/emily_gamedesign",
+      linkedin: "https://www.linkedin.com/in/emily-park-gamedesign",
     },
     specialties: [
       "Gameplay Mechanics",

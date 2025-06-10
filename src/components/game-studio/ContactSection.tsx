@@ -24,8 +24,8 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "hello@infinitygames.studio",
-    href: "mailto:hello@infinitygames.studio",
+    value: "contactinfinitygamesstudio@gmail.com",
+    href: "mailto:contactinfinitygamesstudio@gmail.com",
   },
   {
     icon: Phone,
@@ -36,20 +36,30 @@ const contactInfo = [
   {
     icon: MapPin,
     label: "Location",
-    value: "San Francisco, CA",
+    value: "Rajasthan, India",
     href: null,
   },
 ];
 
 const socialLinks = [
-  { icon: Twitter, label: "Twitter", href: "#", color: "hover:text-blue-400" },
+  { 
+    icon: Twitter, 
+    label: "Twitter", 
+    href: "https://x.com/Devs_InfinityGS", 
+    color: "hover:text-blue-400" 
+  },
   {
     icon: Linkedin,
     label: "LinkedIn",
     href: "#",
     color: "hover:text-blue-600",
   },
-  { icon: Youtube, label: "YouTube", href: "#", color: "hover:text-red-500" },
+  {
+    icon: Youtube,
+    label: "YouTube",
+    href: "https://www.youtube.com/channel/UCDgRriSefSmgnAUJSHvMfFw",
+    color: "hover:text-red-500",
+  },
   {
     icon: MessageCircle,
     label: "Discord",
@@ -60,10 +70,10 @@ const socialLinks = [
 
 const footerLinks = {
   Games: [
-    "Cosmic Odyssey",
-    "Shadow Realm",
-    "Neon City Racers",
-    "Mystic Legends",
+    "Smash N Collect",
+    "Hop Jam",
+    "Game 3",
+    "Game 4",
   ],
   Company: ["About Us", "Team", "Careers", "Press Kit"],
   Support: ["Help Center", "Community", "Bug Reports"],
