@@ -248,7 +248,7 @@ export const ContactSection = () => {
           {/* Bottom bar */}
           <div className="mt-8 pt-6 border-t border-slate-800 text-center">
             <p className="text-gray-400 text-sm">
-              © 2024 Infinity Games Studio. All rights reserved.
+              © 2025 Infinity Games Studio. All rights reserved.
             </p>
           </div>
         </div>

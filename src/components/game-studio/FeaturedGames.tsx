@@ -97,6 +97,18 @@ export const FeaturedGames = () => {
                   ease: "easeOut",
                 }}
                 className="group cursor-pointer"
+                onClick={() => {
+                  const gameRoutes = {
+                    "1": "/games/smash-n-collect",
+                    "2": "/games/hop-jam",
+                    "3": "/games/game3",
+                    "4": "/games/game4"
+                  };
+                  const route = gameRoutes[game.id as keyof typeof gameRoutes];
+                  if (route) {
+                    window.location.href = route;
+                  }
+                }}
               >
                 <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/70 transition-all duration-400 hover:border-[#D4C37D]/30 relative">
                   {/* Glow effect on hover */}
