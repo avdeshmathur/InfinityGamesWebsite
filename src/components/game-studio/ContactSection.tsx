@@ -137,10 +137,26 @@ export const ContactSection = () => {
                   className="group"
                 >
                   <Card 
-                    className="bg-slate-800/50 border-slate-700/50 hover:bg-slate-800/70 transition-all duration-300 h-full hover:border-[#D4C37D]/30 cursor-pointer"
+                    className="bg-slate-800/50 border-slate-700/50 hover:bg-slate-800/70 transition-all duration-300 h-full hover:border-[#D4C37D]/30 cursor-pointer relative overflow-hidden group"
                     onClick={() => item.href && window.open(item.href, '_blank', 'noopener,noreferrer')}
                   >
-                    <CardContent className="p-8 text-center space-y-4">
+                    {/* Glow effect on hover */}
+                    <motion.div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+
+                    {/* Floating particles effect */}
+                    <motion.div
+                      className="absolute top-2 right-2 w-2 h-2 bg-[#D4C37D]/50 rounded-full opacity-0 group-hover:opacity-100"
+                      animate={{
+                        y: [0, -20, 0],
+                        scale: [0, 1, 0],
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        delay: index * 0.2,
+                      }}
+                    />
+                    <CardContent className="p-8 text-center space-y-4 relative z-10">
                       <motion.div
                         className="w-16 h-16 bg-gradient-to-br from-[#D4C37D] to-[#F5E6A3] rounded-xl flex items-center justify-center mx-auto"
                         whileHover={{ rotate: 5 }}
@@ -185,12 +201,28 @@ export const ContactSection = () => {
                   <motion.a
                     key={index}
                     href={social.href}
-                    className={`w-14 h-14 bg-slate-800/50 border border-slate-700/50 rounded-xl flex items-center justify-center text-gray-400 transition-colors ${social.color} hover:border-[#D4C37D]/30`}
+                    className={`w-14 h-14 bg-slate-800/50 border border-slate-700/50 rounded-xl flex items-center justify-center text-gray-400 transition-colors ${social.color} hover:border-[#D4C37D]/30 relative overflow-hidden group`}
                     whileHover={{ scale: 1.1, y: -3 }}
                     whileTap={{ scale: 0.95 }}
                     aria-label={social.label}
                   >
-                    <social.icon className="w-6 h-6" />
+                    {/* Glow effect on hover */}
+                    <motion.div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+
+                    {/* Floating particles effect */}
+                    <motion.div
+                      className="absolute top-1 right-1 w-1 h-1 bg-[#D4C37D]/50 rounded-full opacity-0 group-hover:opacity-100"
+                      animate={{
+                        y: [0, -10, 0],
+                        scale: [0, 1, 0],
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        delay: index * 0.2,
+                      }}
+                    />
+                    <social.icon className="w-6 h-6 relative z-10" />
                   </motion.a>
                 ))}
               </div>
