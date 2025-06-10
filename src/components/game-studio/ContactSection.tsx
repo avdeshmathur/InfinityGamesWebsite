@@ -134,21 +134,8 @@ export const ContactSection = () => {
                   key={index}
                   variants={staggerItem}
                   whileHover={{ scale: 1.05, y: -5 }}
-                  className="group relative"
+                  className="group"
                 >
-                  {/* Background glow effect */}
-                  <motion.div 
-                    className="absolute -inset-2 bg-gradient-to-br from-[#D4C37D]/10 to-[#F5E6A3]/10 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    animate={{
-                      scale: [1, 1.1, 1],
-                      opacity: [0, 0.3, 0],
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  />
                   <Card 
                     className="bg-slate-800/50 border-slate-700/50 hover:bg-slate-800/70 transition-all duration-300 h-full hover:border-[#D4C37D]/30 cursor-pointer relative overflow-hidden group"
                     onClick={() => item.href && window.open(item.href, '_blank', 'noopener,noreferrer')}
