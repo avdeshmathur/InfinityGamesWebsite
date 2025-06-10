@@ -97,37 +97,6 @@ export const ContactSection = () => {
         </div>
       </div>
 
-      {/* Background glow effects */}
-      <motion.div
-        className="absolute top-20 left-20 w-40 h-40 bg-[#D4C37D]/15 rounded-full blur-2xl"
-        animate={{
-          scale: [1, 1.8, 1],
-          opacity: [0.15, 0.4, 0.15],
-          x: [0, 50, 0],
-          y: [0, -30, 0],
-        }}
-        transition={{
-          duration: 12,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
-      <motion.div
-        className="absolute bottom-20 right-20 w-32 h-32 bg-[#F5E6A3]/15 rounded-full blur-2xl"
-        animate={{
-          scale: [1.2, 0.8, 1.2],
-          opacity: [0.2, 0.5, 0.2],
-          x: [0, -40, 0],
-          y: [0, 40, 0],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 1,
-        }}
-      />
-
       {/* Contact Information Section */}
       <div className="py-16 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -165,8 +134,21 @@ export const ContactSection = () => {
                   key={index}
                   variants={staggerItem}
                   whileHover={{ scale: 1.05, y: -5 }}
-                  className="group"
+                  className="group relative"
                 >
+                  {/* Background glow effect */}
+                  <motion.div 
+                    className="absolute -inset-2 bg-gradient-to-br from-[#D4C37D]/10 to-[#F5E6A3]/10 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    animate={{
+                      scale: [1, 1.1, 1],
+                      opacity: [0, 0.3, 0],
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  />
                   <Card 
                     className="bg-slate-800/50 border-slate-700/50 hover:bg-slate-800/70 transition-all duration-300 h-full hover:border-[#D4C37D]/30 cursor-pointer relative overflow-hidden group"
                     onClick={() => item.href && window.open(item.href, '_blank', 'noopener,noreferrer')}
