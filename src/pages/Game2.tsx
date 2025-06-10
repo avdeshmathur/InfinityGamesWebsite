@@ -1,10 +1,14 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { FaGooglePlay, FaAppStore } from "react-icons/fa";
+import { ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const Game2 = () => {
+  const navigate = useNavigate();
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-white">
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white">
       <div className="container mx-auto px-4 py-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -12,7 +16,24 @@ const Game2 = () => {
           transition={{ duration: 0.5 }}
           className="max-w-4xl mx-auto"
         >
-          <h1 className="text-5xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
+          {/* Back button */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="mb-8"
+          >
+            <Button
+              variant="ghost"
+              className="text-[#D4C37D] hover:text-[#F5E6A3] hover:bg-[#D4C37D]/10"
+              onClick={() => navigate("/")}
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Home
+            </Button>
+          </motion.div>
+
+          <h1 className="text-5xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3]">
             Hop Jam
           </h1>
           
@@ -20,7 +41,7 @@ const Game2 = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="bg-gray-800 rounded-lg p-8 mb-8 shadow-xl"
+            className="bg-slate-800/50 rounded-lg p-8 mb-8 shadow-xl border border-slate-700/50"
           >
             <p className="text-xl mb-6 leading-relaxed">
               Hop Jam is an exciting rhythm-based platformer that combines music and gameplay in a unique way. 
@@ -55,8 +76,8 @@ const Game2 = () => {
             transition={{ delay: 0.4 }}
             className="grid grid-cols-1 md:grid-cols-2 gap-8"
           >
-            <div className="bg-gray-800 rounded-lg p-6">
-              <h2 className="text-2xl font-bold mb-4 text-purple-400">Features</h2>
+            <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700/50">
+              <h2 className="text-2xl font-bold mb-4 text-[#D4C37D]">Features</h2>
               <ul className="space-y-2">
                 <li>• Rhythm-based gameplay mechanics</li>
                 <li>• Catchy original soundtrack</li>
@@ -67,8 +88,8 @@ const Game2 = () => {
               </ul>
             </div>
             
-            <div className="bg-gray-800 rounded-lg p-6">
-              <h2 className="text-2xl font-bold mb-4 text-purple-400">Gameplay</h2>
+            <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700/50">
+              <h2 className="text-2xl font-bold mb-4 text-[#D4C37D]">Gameplay</h2>
               <ul className="space-y-2">
                 <li>• Time your jumps with the beat</li>
                 <li>• Create musical combos</li>

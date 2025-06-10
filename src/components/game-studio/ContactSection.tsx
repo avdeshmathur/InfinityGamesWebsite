@@ -24,7 +24,7 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "contactinfinitygamesstudio@gmail.com",
+    value: "contactinfinitygames\nstudio@gmail.com",
     href: "mailto:contactinfinitygamesstudio@gmail.com",
   },
   {
@@ -70,10 +70,10 @@ const socialLinks = [
 
 const footerLinks = {
   Games: [
-    "Smash N Collect",
-    "Hop Jam",
-    "Game 3",
-    "Game 4",
+    { name: "Smash N Collect", href: "/games/smash-n-collect" },
+    { name: "Hop Jam", href: "/games/hop-jam" },
+    { name: "Game 3", href: "/games/game3" },
+    { name: "Game 4", href: "/games/game4" },
   ],
   Company: ["About Us", "Team", "Careers", "Press Kit"],
   Support: ["Help Center", "Community", "Bug Reports"],
@@ -150,7 +150,7 @@ export const ContactSection = () => {
                         {item.href ? (
                           <a
                             href={item.href}
-                            className="text-gray-300 hover:text-[#D4C37D] transition-colors"
+                            className="text-gray-300 hover:text-[#D4C37D] transition-colors whitespace-pre-line"
                           >
                             {item.value}
                           </a>
@@ -212,7 +212,7 @@ export const ContactSection = () => {
             <div className="lg:col-span-2 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-gradient-to-br from-[#D4C37D] to-[#F5E6A3] rounded-lg flex items-center justify-center">
-                  <Infinity className="w-6 h-6 text-slate-900" />
+                  <img src="/logo.png" alt="Infinity Games Logo" className="w-8 h-8" />
                 </div>
                 <span className="text-xl font-bold text-white">
                   Infinity Games
@@ -231,12 +231,14 @@ export const ContactSection = () => {
                 </h4>
                 <ul className="space-y-2">
                   {links.map((link) => (
-                    <li key={link}>
+                    <li key={typeof link === 'string' ? link : link.name}>
                       <a
-                        href={link === "Privacy Policy" ? "/privacy-policy" : "#"}
+                        href={typeof link === 'string' 
+                          ? (link === "Privacy Policy" ? "/privacy-policy" : "#")
+                          : link.href}
                         className="text-gray-400 hover:text-[#D4C37D] transition-colors text-sm"
                       >
-                        {link}
+                        {typeof link === 'string' ? link : link.name}
                       </a>
                     </li>
                   ))}

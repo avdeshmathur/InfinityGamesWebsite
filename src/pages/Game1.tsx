@@ -1,10 +1,14 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { FaGooglePlay, FaAppStore, FaGlobe } from "react-icons/fa";
+import { ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const Game1 = () => {
+  const navigate = useNavigate();
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-white">
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white">
       <div className="container mx-auto px-4 py-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -12,7 +16,24 @@ const Game1 = () => {
           transition={{ duration: 0.5 }}
           className="max-w-4xl mx-auto"
         >
-          <h1 className="text-5xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
+          {/* Back button */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="mb-8"
+          >
+            <Button
+              variant="ghost"
+              className="text-[#D4C37D] hover:text-[#F5E6A3] hover:bg-[#D4C37D]/10"
+              onClick={() => navigate("/")}
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Home
+            </Button>
+          </motion.div>
+
+          <h1 className="text-5xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3]">
             Smash N Collect
           </h1>
           
@@ -20,7 +41,7 @@ const Game1 = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="bg-gray-800 rounded-lg p-8 mb-8 shadow-xl"
+            className="bg-slate-800/50 rounded-lg p-8 mb-8 shadow-xl border border-slate-700/50"
           >
             <p className="text-xl mb-6 leading-relaxed">
               Smash N Collect is a lively arcade game where your mission is to destroy and collect colourful items. 
@@ -48,7 +69,7 @@ const Game1 = () => {
               </Button>
               
               <Button
-                className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg flex items-center gap-2"
+                className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-slate-900 px-6 py-3 rounded-lg flex items-center gap-2"
                 onClick={() => window.open("https://www.crazygames.com/game/smash-n-collect-kfn", "_blank")}
               >
                 <FaGlobe className="text-xl" />
@@ -63,8 +84,8 @@ const Game1 = () => {
             transition={{ delay: 0.4 }}
             className="grid grid-cols-1 md:grid-cols-2 gap-8"
           >
-            <div className="bg-gray-800 rounded-lg p-6">
-              <h2 className="text-2xl font-bold mb-4 text-purple-400">Features</h2>
+            <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700/50">
+              <h2 className="text-2xl font-bold mb-4 text-[#D4C37D]">Features</h2>
               <ul className="space-y-2">
                 <li>• Dynamic physics-based gameplay</li>
                 <li>• Beautiful locations to explore</li>
@@ -75,8 +96,8 @@ const Game1 = () => {
               </ul>
             </div>
             
-            <div className="bg-gray-800 rounded-lg p-6">
-              <h2 className="text-2xl font-bold mb-4 text-purple-400">Gameplay</h2>
+            <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700/50">
+              <h2 className="text-2xl font-bold mb-4 text-[#D4C37D]">Gameplay</h2>
               <ul className="space-y-2">
                 <li>• Match and smash identical objects</li>
                 <li>• Create powerful combos</li>
