@@ -12,7 +12,10 @@ import {
   Gamepad2,
   ExternalLink,
   Infinity,
+  MessageSquare,
+  MessageSquareMore,
 } from "lucide-react";
+import { FaDiscord } from "react-icons/fa";
 import {
   fadeInUp,
   staggerContainer,
@@ -28,16 +31,16 @@ const contactInfo = [
     href: "mailto:contactinfinitygamesstudio@gmail.com",
   },
   {
-    icon: Phone,
-    label: "Phone",
-    value: "+1 (555) 123-4567",
-    href: "tel:+15551234567",
-  },
-  {
     icon: MapPin,
     label: "Location",
     value: "Rajasthan, India",
     href: null,
+  },
+  {
+    icon: FaDiscord,
+    label: "Discord",
+    value: "Become Member",
+    href: "https://discord.gg/CdEQ6gpmrA",
   },
 ];
 
@@ -128,38 +131,34 @@ export const ContactSection = () => {
             >
               {contactInfo.map((item, index) => (
                 <motion.div
-                  key={index}
-                  variants={staggerItem}
-                  whileHover={{ scale: 1.05, y: -5 }}
-                  className="group"
+                  key={item.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="flex items-start gap-4 p-4 rounded-lg bg-slate-800/50 border border-slate-700/50 hover:border-[#D4C37D]/50 transition-colors cursor-pointer"
+                  onClick={() => item.href && window.open(item.href, '_blank', 'noopener,noreferrer')}
                 >
-                  <Card className="bg-slate-800/50 border-slate-700/50 hover:bg-slate-800/70 transition-all duration-300 h-full hover:border-[#D4C37D]/30">
-                    <CardContent className="p-8 text-center space-y-4">
-                      <motion.div
-                        className="w-16 h-16 bg-gradient-to-br from-[#D4C37D] to-[#F5E6A3] rounded-xl flex items-center justify-center mx-auto"
-                        whileHover={{ rotate: 5 }}
-                        transition={{ duration: 0.2 }}
+                  <div className="w-10 h-10 bg-gradient-to-br from-[#D4C37D] to-[#F5E6A3] rounded-lg flex items-center justify-center">
+                    <item.icon className="w-5 h-5 text-slate-900" />
+                  </div>
+                  <div>
+                    <div className="text-lg font-semibold text-white mb-2">
+                      {item.label}
+                    </div>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-gray-300 hover:text-[#D4C37D] transition-colors whitespace-pre-line"
+                        onClick={(e) => e.stopPropagation()}
                       >
-                        <item.icon className="w-8 h-8 text-slate-900" />
-                      </motion.div>
-
-                      <div>
-                        <div className="text-lg font-semibold text-white mb-2">
-                          {item.label}
-                        </div>
-                        {item.href ? (
-                          <a
-                            href={item.href}
-                            className="text-gray-300 hover:text-[#D4C37D] transition-colors whitespace-pre-line"
-                          >
-                            {item.value}
-                          </a>
-                        ) : (
-                          <div className="text-gray-300">{item.value}</div>
-                        )}
-                      </div>
-                    </CardContent>
-                  </Card>
+                        {item.value}
+                      </a>
+                    ) : (
+                      <div className="text-gray-300">{item.value}</div>
+                    )}
+                  </div>
                 </motion.div>
               ))}
             </motion.div>
@@ -236,6 +235,8 @@ export const ContactSection = () => {
                         href={typeof link === 'string' 
                           ? (link === "Privacy Policy" ? "/privacy-policy" : "#")
                           : link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="text-gray-400 hover:text-[#D4C37D] transition-colors text-sm"
                       >
                         {typeof link === 'string' ? link : link.name}
