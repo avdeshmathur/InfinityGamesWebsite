@@ -22,6 +22,7 @@ import {
   staggerItem,
   hoverScale,
 } from "@/lib/animations";
+import { Variants } from "framer-motion";
 
 const contactInfo = [
   {
@@ -80,7 +81,11 @@ const footerLinks = {
   ],
   Company: ["About Us", "Team", "Careers", "Press Kit"],
   Support: ["Help Center", "Community", "Bug Reports"],
-  Legal: ["Privacy Policy", "Terms of Service", "Cookie Policy"],
+  Legal: [
+    { name: "Privacy Policy", href: "/privacy-policy" },
+    { name: "Terms of Service", href: "/terms-of-service" },
+    { name: "Cookie Policy", href: "/cookies" },
+  ],
 };
 
 export const ContactSection = () => {
@@ -273,11 +278,7 @@ export const ContactSection = () => {
                   {links.map((link) => (
                     <li key={typeof link === 'string' ? link : link.name}>
                       <a
-                        href={typeof link === 'string' 
-                          ? (link === "Privacy Policy" ? "/privacy-policy" : "#")
-                          : link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={typeof link === 'string' ? "#" : link.href}
                         className="text-gray-400 hover:text-[#D4C37D] transition-colors text-sm"
                       >
                         {typeof link === 'string' ? link : link.name}
