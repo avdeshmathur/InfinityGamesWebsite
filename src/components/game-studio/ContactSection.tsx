@@ -276,7 +276,7 @@ export const ContactSection = () => {
                 </span>
               </div>
               <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
-                Creating immersive gaming experiences since 2016.
+                Creating immersive gaming experiences since 2025.
               </p>
             </div>
 
