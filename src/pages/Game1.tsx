@@ -61,57 +61,54 @@ const Game1 = () => {
             </div>
           </div>
 
-          {/* Gameplay and Key Features Section */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-            {/* Gameplay */}
-            <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50">
-              <div className="space-y-6">
-                <h2 className="text-3xl font-bold text-white">
-                  Gameplay
-                </h2>
-                <p className="text-gray-300">
-                  Smash through obstacles, collect power-ups, and compete with friends in this addictive mobile game. With simple controls and engaging mechanics, Smash N Collect offers endless entertainment for players of all ages.
-                </p>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-slate-700/50 p-4 rounded-lg">
-                    <h3 className="text-[#D4C37D] font-semibold mb-2">Release</h3>
-                    <p className="text-gray-300">2023</p>
-                  </div>
-                  <div className="bg-slate-700/50 p-4 rounded-lg">
-                    <h3 className="text-[#D4C37D] font-semibold mb-2">Platforms</h3>
-                    <p className="text-gray-300">iOS & Android</p>
-                  </div>
+          {/* Gameplay Section */}
+          <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50 mb-8">
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Gameplay
+              </h2>
+              <p className="text-gray-300">
+                Smash through obstacles, collect power-ups, and compete with friends in this addictive mobile game. With simple controls and engaging mechanics, Smash N Collect offers endless entertainment for players of all ages.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-slate-700/50 p-4 rounded-lg">
+                  <h3 className="text-[#D4C37D] font-semibold mb-2">Release</h3>
+                  <p className="text-gray-300">2023</p>
+                </div>
+                <div className="bg-slate-700/50 p-4 rounded-lg">
+                  <h3 className="text-[#D4C37D] font-semibold mb-2">Platforms</h3>
+                  <p className="text-gray-300">iOS & Android</p>
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Key Features */}
-            <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50">
-              <div className="space-y-6">
-                <h2 className="text-3xl font-bold text-white">
-                  Key Features
-                </h2>
-                <ul className="space-y-4">
-                  <li className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
-                      <span className="text-slate-900 font-bold">✓</span>
-                    </div>
-                    <p className="text-gray-300">Addictive smash and collect gameplay</p>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
-                      <span className="text-slate-900 font-bold">✓</span>
-                    </div>
-                    <p className="text-gray-300">Multiple power-ups and special abilities</p>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
-                      <span className="text-slate-900 font-bold">✓</span>
-                    </div>
-                    <p className="text-gray-300">Daily challenges and rewards</p>
-                  </li>
-                </ul>
-              </div>
+          {/* Key Features Section */}
+          <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50 mb-8">
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Key Features
+              </h2>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
+                    <span className="text-slate-900 font-bold">✓</span>
+                  </div>
+                  <p className="text-gray-300">Addictive smash and collect gameplay</p>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
+                    <span className="text-slate-900 font-bold">✓</span>
+                  </div>
+                  <p className="text-gray-300">Multiple power-ups and special abilities</p>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
+                    <span className="text-slate-900 font-bold">✓</span>
+                  </div>
+                  <p className="text-gray-300">Daily challenges and rewards</p>
+                </li>
+              </ul>
             </div>
           </div>
 
