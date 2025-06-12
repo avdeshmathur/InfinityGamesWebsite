@@ -101,8 +101,9 @@ const sections = [
     content: [
       "If you have questions about our use of cookies, please contact us at:",
       "Infinity Games Studio",
-      "Email: contactinfinitygamesstudio@gmail.com",
-      "Address: Near Hindi Vidya Bhawan, Sikar, Rajasthan, India"
+      "123 Gaming Street",
+      "Gaming City, GC 12345",
+      "Email: contactinfinitygamesstudio@gmail.com"
     ],
   }
 ];

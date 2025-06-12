@@ -103,8 +103,8 @@ const sections = [
     content: [
       "If you have questions or concerns about these Terms, please contact us at:",
       "Infinity Games Studio",
-      "Email: support@infinitygamesstudio.in",
-      "Address: 123 Creative Lane, Delhi, India"
+      "Email: contactinfinitygamesstudio@gmail.com",
+      "Address: 123 Gaming Street, Gaming City, GC 12345"
     ],
   }
 ];
@@ -206,7 +206,7 @@ const TermsOfService = () => {
                   Questions About These Terms?
                 </h3>
                 <p className="text-gray-300 mb-6">
-                  If you have any questions about these Terms of Service, please don't hesitate to contact our support team at support@infinitygamesstudio.in
+                  If you have any questions about these Terms of Service, please don't hesitate to contact our support team at contactinfinitygamesstudio@gmail.com
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
