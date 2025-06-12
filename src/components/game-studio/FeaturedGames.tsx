@@ -231,7 +231,7 @@ export const FeaturedGames = () => {
               <Button
                 variant="outline"
                 size="lg"
-                className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10 px-8 py-3"
+                className="border-[#D4C37D]/50 text-slate-900 hover:text-[#D4C37D] hover:bg-[#D4C37D]/10 px-8 py-3"
               >
                 View All Games
                 <ExternalLink className="ml-2 w-5 h-5" />
