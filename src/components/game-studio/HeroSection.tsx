@@ -223,7 +223,7 @@ export const HeroSection = () => {
                   backgroundSize: "200% 200%",
                 }}
               >
-                We Build
+                Infinity Games
                 <motion.div
                   className="absolute -inset-3 bg-gradient-to-r from-[#D4C37D]/20 to-[#F5E6A3]/20 blur-2xl"
                   animate={{
@@ -253,7 +253,7 @@ export const HeroSection = () => {
                   ease: "easeInOut",
                 }}
               >
-                Great Games
+                ∞
               </motion.span>
             </motion.h1>
 
@@ -262,9 +262,10 @@ export const HeroSection = () => {
               variants={textReveal}
               className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
             >
-              Crafting{" "}
+              We Imagine. We Innovate. We Inspire.
+              <br />
               <span className="text-[#D4C37D] font-semibold relative inline-block">
-                infinite possibilities
+                Pioneering unforgettable gaming journeys that transform players into heroes.
                 <motion.span
                   className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#D4C37D] block"
                   animate={{
@@ -276,9 +277,7 @@ export const HeroSection = () => {
                     ease: "easeInOut",
                   }}
                 />
-              </span>{" "}
-              in gaming experiences that push the boundaries of interactive
-              entertainment. Where creativity meets cutting-edge technology.
+              </span>
             </motion.p>
           </motion.div>
 

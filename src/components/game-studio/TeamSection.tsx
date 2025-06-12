@@ -47,7 +47,7 @@ export const TeamSection = () => {
             <h2 className="text-4xl sm:text-5xl font-bold text-white">
               Meet Our{" "}
               <span className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
-                Team
+                Visionaries
               </span>
             </h2>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
@@ -56,126 +56,75 @@ export const TeamSection = () => {
           </motion.div>
 
           {/* Team grid */}
-          <motion.div
-            variants={staggerContainer}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto"
-          >
-            {teamMembers.map((member, index) => (
-              <motion.div
-                key={member.id}
-                variants={staggerItem}
-                whileHover={{
-                  y: -15,
-                  scale: 1.02,
-                  boxShadow: "0 20px 40px rgba(212, 195, 125, 0.3)",
-                }}
-                transition={{
-                  duration: 0.3,
-                  ease: "easeOut",
-                }}
-                className="group cursor-pointer"
-                onClick={() => {
-                  if (member.social.linkedin) {
-                    window.open(member.social.linkedin, "_blank");
-                  }
-                }}
-              >
-                <Card className="bg-slate-800/50 border-slate-700/50 overflow-hidden backdrop-blur-sm hover:bg-slate-800/70 transition-all duration-400 hover:border-[#D4C37D]/30 relative">
-                  {/* Glow effect on hover */}
-                  <motion.div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
-
-                  {/* Floating particles effect */}
-                  <motion.div
-                    className="absolute top-2 right-2 w-2 h-2 bg-[#D4C37D]/50 rounded-full opacity-0 group-hover:opacity-100"
-                    animate={{
-                      y: [0, -20, 0],
-                      scale: [0, 1, 0],
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      delay: index * 0.2,
-                    }}
-                  />
-
-                  <div className="relative overflow-hidden aspect-square w-full max-h-64 flex items-center justify-center">
-                    <motion.img
-                      src={member.avatar}
-                      alt={member.name}
-                      className="w-full h-full object-cover"
-                      whileHover={{
-                        scale: 1.08,
-                        filter: "brightness(1.1)",
-                      }}
-                      transition={{ duration: 0.4 }}
-                    />
-                    {/* Enhanced overlay gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent" />
-                    {/* Removed on-image role badge as requested */}
-                  </div>
-
-                  <CardContent className="p-4 space-y-3 relative z-10">
-                    <div className="space-y-2">
-                      <motion.h3
-                        className="text-lg font-bold text-white group-hover:text-[#D4C37D] transition-colors duration-300"
-                        whileHover={{ x: 5 }}
-                      >
-                        {member.name}
-                      </motion.h3>
-                      <Badge
-                        variant="secondary"
-                        className="bg-slate-700 text-gray-300 text-xs group-hover:bg-[#D4C37D]/10 group-hover:text-[#D4C37D] transition-colors duration-300"
-                      >
-                        {member.role}
-                      </Badge>
-                    </div>
-
-                    <motion.p
-                      className="text-gray-400 text-sm leading-relaxed line-clamp-2 group-hover:text-gray-300 transition-colors duration-300"
-                      whileHover={{ x: 3 }}
-                    >
-                      {member.bio}
-                    </motion.p>
-
-                    {/* Social links */}
-                    <div className="flex items-center gap-3">
-                      {Object.entries(member.social).map(([platform, url]) => {
-                        if (!url) return null;
-                        const Icon = socialIcons[platform as keyof typeof socialIcons];
-                        if (!Icon) return null;
-                        return (
-                          <motion.a
-                            key={platform}
-                            href={url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="text-gray-400 hover:text-[#D4C37D] transition-colors duration-300"
-                          >
-                            <Icon className="w-4 h-4" />
-                          </motion.a>
-                        );
-                      })}
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* Join team button */}
-          <motion.div variants={staggerItem} className="text-center">
-            <motion.div whileHover={hoverScale} whileTap={{ scale: 0.95 }}>
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10 px-8 py-3"
-              >
-                Join Our Team
-                <ExternalLink className="ml-2 w-5 h-5" />
-              </Button>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Avdesh Mathur */}
+            <motion.div
+              variants={staggerItem}
+              className="group relative bg-slate-800/50 rounded-2xl overflow-hidden border border-slate-700/50 hover:border-[#D4C37D]/30 transition-all duration-300"
+            >
+              <div className="p-8 space-y-4">
+                <h3 className="text-xl font-bold text-white">Avdesh Mathur</h3>
+                <p className="text-[#D4C37D]">Founder & CEO</p>
+                <p className="text-gray-400 text-sm">
+                  The visionary architect driving our boundless creativity.
+                </p>
+              </div>
             </motion.div>
+
+            {/* Krishna Mathur */}
+            <motion.div
+              variants={staggerItem}
+              className="group relative bg-slate-800/50 rounded-2xl overflow-hidden border border-slate-700/50 hover:border-[#D4C37D]/30 transition-all duration-300"
+            >
+              <div className="p-8 space-y-4">
+                <h3 className="text-xl font-bold text-white">Krishna Mathur</h3>
+                <p className="text-[#D4C37D]">CFO</p>
+                <p className="text-gray-400 text-sm">
+                  The strategic mind ensuring sustainable growth and impact.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Nitesh Mathur */}
+            <motion.div
+              variants={staggerItem}
+              className="group relative bg-slate-800/50 rounded-2xl overflow-hidden border border-slate-700/50 hover:border-[#D4C37D]/30 transition-all duration-300"
+            >
+              <div className="p-8 space-y-4">
+                <h3 className="text-xl font-bold text-white">Nitesh Mathur</h3>
+                <p className="text-[#D4C37D]">COO</p>
+                <p className="text-gray-400 text-sm">
+                  The efficiency expert delivering world-class execution.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Emily Park */}
+            <motion.div
+              variants={staggerItem}
+              className="group relative bg-slate-800/50 rounded-2xl overflow-hidden border border-slate-700/50 hover:border-[#D4C37D]/30 transition-all duration-300"
+            >
+              <div className="p-8 space-y-4">
+                <h3 className="text-xl font-bold text-white">Emily Park</h3>
+                <p className="text-[#D4C37D]">Lead Game Designer</p>
+                <p className="text-gray-400 text-sm">
+                  The gameplay guru crafting every moment with precision.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Join our team section */}
+          <motion.div
+            variants={staggerItem}
+            className="text-center pt-12"
+          >
+            <p className="text-gray-300 mb-4">
+              Want to join our league of innovators?
+            </p>
+            <p className="text-[#D4C37D]">
+              Send your story and portfolio to jobs@infinitygamesstudio.in
+            </p>
           </motion.div>
         </motion.div>
       </div>
