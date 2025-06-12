@@ -101,8 +101,8 @@ const sections = [
     content: [
       "If you have questions about our use of cookies, please contact us at:",
       "Infinity Games Studio",
-      "Email: privacy@infinitygamesstudio.in",
-      "Address: 123 Creative Lane, Delhi, India"
+      "Email: contactinfinitygamesstudio@gmail.com",
+      "Address: Near Hindi Vidya Bhawan, Sikar, Rajasthan, India"
     ],
   }
 ];
@@ -113,15 +113,18 @@ const Cookies = () => {
       {/* Header */}
       <header className="py-8 border-b border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link to="/">
-            <Button
-              variant="outline"
-              className="mb-6 border-slate-600 text-gray-300 hover:text-white"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Home
-            </Button>
-          </Link>
+          {/* Back to Home Button */}
+          <div className="fixed top-4 left-4 z-50">
+            <Link to="/">
+              <Button
+                variant="outline"
+                className="bg-white/10 hover:bg-white/20 text-white border-white/20"
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Home
+              </Button>
+            </Link>
+          </div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -254,28 +257,6 @@ const Cookies = () => {
           </motion.div>
         </div>
       </main>
-
-      {/* Back to Home Button */}
-      <section className="py-20">
-        <div className="container">
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate="show"
-            className="text-center"
-          >
-            <motion.div variants={staggerItem}>
-              <Button
-                size="lg"
-                className="bg-white hover:bg-gray-100 text-slate-900 border-0 px-8 py-3 font-semibold"
-                onClick={() => window.location.href = "/"}
-              >
-                Back to Home
-              </Button>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
     </div>
   );
 };
