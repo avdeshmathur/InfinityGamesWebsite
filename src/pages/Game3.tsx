@@ -25,28 +25,7 @@ const Game3 = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="max-w-4xl mx-auto"
         >
-          <h1 className="text-5xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3]">
-            Coming Soon
-          </h1>
-          
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="bg-slate-800/50 rounded-lg p-8 mb-8 shadow-xl border border-slate-700/50 text-center"
-          >
-            <p className="text-xl mb-6 leading-relaxed">
-              We're working on something exciting! Stay tuned for more updates.
-            </p>
-          </motion.div>
-        </motion.div>
-      </div>
-
-      {/* Game Content */}
-      <div className="py-16">
-        <div className="max-w-7xl mx-auto px-4">
           {/* Hero Section */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
             <div className="space-y-6">
@@ -67,7 +46,7 @@ const Game3 = () => {
             </div>
             <div className="relative">
               <img
-                src="/game3-hero.jpg"
+                src="/game3.jpg"
                 alt="Game 3 Gameplay"
                 className="rounded-lg shadow-2xl"
               />
@@ -76,14 +55,7 @@ const Game3 = () => {
 
           {/* Features Section */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
-            <div className="relative order-2 lg:order-1">
-              <img
-                src="/game3-features.jpg"
-                alt="Game Features"
-                className="rounded-lg shadow-2xl"
-              />
-            </div>
-            <div className="space-y-6 order-1 lg:order-2">
+            <div className="space-y-6">
               <h2 className="text-3xl font-bold text-white">
                 Key Features
               </h2>
@@ -108,13 +80,9 @@ const Game3 = () => {
                 </li>
               </ul>
             </div>
-          </div>
-
-          {/* Gameplay Section */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
             <div className="space-y-6">
               <h2 className="text-3xl font-bold text-white">
-                Epic Adventure
+                Gameplay
               </h2>
               <p className="text-gray-300">
                 Journey through diverse landscapes, encounter unique characters, and face challenging quests in this immersive RPG experience.
@@ -130,25 +98,11 @@ const Game3 = () => {
                 </div>
               </div>
             </div>
-            <div className="relative">
-              <img
-                src="/game3-gameplay.jpg"
-                alt="Gameplay Screenshot"
-                className="rounded-lg shadow-2xl"
-              />
-            </div>
           </div>
 
           {/* Community Section */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="relative order-2 lg:order-1">
-              <img
-                src="/game3-community.jpg"
-                alt="Community Features"
-                className="rounded-lg shadow-2xl"
-              />
-            </div>
-            <div className="space-y-6 order-1 lg:order-2">
+            <div className="space-y-6">
               <h2 className="text-3xl font-bold text-white">
                 Join the Community
               </h2>
@@ -164,8 +118,23 @@ const Game3 = () => {
                 </Button>
               </div>
             </div>
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Available On
+              </h2>
+              <div className="flex gap-4">
+                <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
+                  <FaGooglePlay className="mr-2" />
+                  Google Play
+                </Button>
+                <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
+                  <FaAppStore className="mr-2" />
+                  App Store
+                </Button>
+              </div>
+            </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Bottom Panel */}

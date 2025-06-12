@@ -26,132 +26,112 @@ const Game2 = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="max-w-4xl mx-auto"
         >
-          <h1 className="text-5xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3]">
-            Hop Jam
-          </h1>
-          
-          {/* Game Content */}
-          <div className="py-16">
-            <div className="max-w-7xl mx-auto px-4">
-              {/* Hero Section */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
-                <div className="space-y-6">
-                  <h2 className="text-4xl font-bold text-white">
-                    Hop Jam
-                  </h2>
-                  <p className="text-xl text-gray-300">
-                    Jump into an exciting rhythm-based platformer where music and movement combine to create an unforgettable gaming experience.
-                  </p>
-                  <div className="flex gap-4">
-                    <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
-                      Play Now
-                    </Button>
-                    <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
-                      Learn More
-                    </Button>
+          {/* Hero Section */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+            <div className="space-y-6">
+              <h2 className="text-4xl font-bold text-white">
+                Hop Jam
+              </h2>
+              <p className="text-xl text-gray-300">
+                Jump into the rhythm with Hop Jam! A fast-paced platformer where timing is everything. Master the beat and conquer challenging levels.
+              </p>
+              <div className="flex gap-4">
+                <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
+                  Play Now
+                </Button>
+                <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
+                  Learn More
+                </Button>
+              </div>
+            </div>
+            <div className="relative">
+              <img
+                src="/game2.jpg"
+                alt="Hop Jam Gameplay"
+                className="rounded-lg shadow-2xl"
+              />
+            </div>
+          </div>
+
+          {/* Features Section */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Key Features
+              </h2>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
+                    <span className="text-slate-900 font-bold">✓</span>
                   </div>
+                  <p className="text-gray-300">Rhythm-based platforming mechanics</p>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
+                    <span className="text-slate-900 font-bold">✓</span>
+                  </div>
+                  <p className="text-gray-300">Dynamic music system</p>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
+                    <span className="text-slate-900 font-bold">✓</span>
+                  </div>
+                  <p className="text-gray-300">Multiple character abilities</p>
+                </li>
+              </ul>
+            </div>
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Gameplay
+              </h2>
+              <p className="text-gray-300">
+                Time your jumps to the beat, collect power-ups, and overcome obstacles in this rhythm-based platformer. Each level features unique music and challenges.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-slate-800/50 p-4 rounded-lg">
+                  <h3 className="text-[#D4C37D] font-semibold mb-2">Tracks</h3>
+                  <p className="text-gray-300">30+ music tracks</p>
                 </div>
-                <div className="relative">
-                  <img
-                    src="/game2-hero.jpg"
-                    alt="Hop Jam Gameplay"
-                    className="rounded-lg shadow-2xl"
-                  />
+                <div className="bg-slate-800/50 p-4 rounded-lg">
+                  <h3 className="text-[#D4C37D] font-semibold mb-2">Levels</h3>
+                  <p className="text-gray-300">40+ challenges</p>
                 </div>
               </div>
+            </div>
+          </div>
 
-              {/* Features Section */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
-                <div className="relative order-2 lg:order-1">
-                  <img
-                    src="/game2-features.jpg"
-                    alt="Game Features"
-                    className="rounded-lg shadow-2xl"
-                  />
-                </div>
-                <div className="space-y-6 order-1 lg:order-2">
-                  <h2 className="text-3xl font-bold text-white">
-                    Key Features
-                  </h2>
-                  <ul className="space-y-4">
-                    <li className="flex items-start gap-3">
-                      <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
-                        <span className="text-slate-900 font-bold">✓</span>
-                      </div>
-                      <p className="text-gray-300">Rhythm-based platforming mechanics</p>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
-                        <span className="text-slate-900 font-bold">✓</span>
-                      </div>
-                      <p className="text-gray-300">Original soundtrack with multiple genres</p>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
-                        <span className="text-slate-900 font-bold">✓</span>
-                      </div>
-                      <p className="text-gray-300">Dynamic level design that syncs with music</p>
-                    </li>
-                  </ul>
-                </div>
+          {/* Community Section */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Join the Community
+              </h2>
+              <p className="text-gray-300">
+                Share your high scores, compete in weekly challenges, and connect with other rhythm game enthusiasts. Be part of our vibrant Hop Jam community.
+              </p>
+              <div className="flex gap-4">
+                <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
+                  Join Discord
+                </Button>
+                <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
+                  View Leaderboards
+                </Button>
               </div>
-
-              {/* Gameplay Section */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
-                <div className="space-y-6">
-                  <h2 className="text-3xl font-bold text-white">
-                    Rhythm & Movement
-                  </h2>
-                  <p className="text-gray-300">
-                    Feel the beat as you navigate through beautifully designed levels. Each jump, dash, and move is synchronized with the music, creating a unique gaming experience.
-                  </p>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-slate-800/50 p-4 rounded-lg">
-                      <h3 className="text-[#D4C37D] font-semibold mb-2">Tracks</h3>
-                      <p className="text-gray-300">30+ music tracks</p>
-                    </div>
-                    <div className="bg-slate-800/50 p-4 rounded-lg">
-                      <h3 className="text-[#D4C37D] font-semibold mb-2">Levels</h3>
-                      <p className="text-gray-300">40 unique stages</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="relative">
-                  <img
-                    src="/game2-gameplay.jpg"
-                    alt="Gameplay Screenshot"
-                    className="rounded-lg shadow-2xl"
-                  />
-                </div>
-              </div>
-
-              {/* Community Section */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div className="relative order-2 lg:order-1">
-                  <img
-                    src="/game2-community.jpg"
-                    alt="Community Features"
-                    className="rounded-lg shadow-2xl"
-                  />
-                </div>
-                <div className="space-y-6 order-1 lg:order-2">
-                  <h2 className="text-3xl font-bold text-white">
-                    Join the Community
-                  </h2>
-                  <p className="text-gray-300">
-                    Share your high scores, compete in weekly challenges, and connect with other rhythm game enthusiasts. Be part of our vibrant Hop Jam community.
-                  </p>
-                  <div className="flex gap-4">
-                    <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
-                      Join Discord
-                    </Button>
-                    <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
-                      View Leaderboards
-                    </Button>
-                  </div>
-                </div>
+            </div>
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Available On
+              </h2>
+              <div className="flex gap-4">
+                <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
+                  <FaGooglePlay className="mr-2" />
+                  Google Play
+                </Button>
+                <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
+                  <FaAppStore className="mr-2" />
+                  App Store
+                </Button>
               </div>
             </div>
           </div>

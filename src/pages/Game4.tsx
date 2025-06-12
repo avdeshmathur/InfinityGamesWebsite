@@ -25,22 +25,115 @@ const Game4 = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="max-w-4xl mx-auto"
         >
-          <h1 className="text-5xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3]">
-            Coming Soon
-          </h1>
-          
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="bg-slate-800/50 rounded-lg p-8 mb-8 shadow-xl border border-slate-700/50 text-center"
-          >
-            <p className="text-xl mb-6 leading-relaxed">
-              We're working on something exciting! Stay tuned for more updates.
-            </p>
-          </motion.div>
+          {/* Hero Section */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+            <div className="space-y-6">
+              <h2 className="text-4xl font-bold text-white">
+                Game 4
+              </h2>
+              <p className="text-xl text-gray-300">
+                Experience the next level of mobile gaming with our upcoming title. Stay tuned for an innovative gameplay experience that will redefine your expectations.
+              </p>
+              <div className="flex gap-4">
+                <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
+                  Coming Soon
+                </Button>
+                <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
+                  Learn More
+                </Button>
+              </div>
+            </div>
+            <div className="relative">
+              <img
+                src="/game4.jpg"
+                alt="Game 4 Preview"
+                className="rounded-lg shadow-2xl"
+              />
+            </div>
+          </div>
+
+          {/* Features Section */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Coming Features
+              </h2>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
+                    <span className="text-slate-900 font-bold">✓</span>
+                  </div>
+                  <p className="text-gray-300">Innovative gameplay mechanics</p>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
+                    <span className="text-slate-900 font-bold">✓</span>
+                  </div>
+                  <p className="text-gray-300">Stunning visual effects</p>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
+                    <span className="text-slate-900 font-bold">✓</span>
+                  </div>
+                  <p className="text-gray-300">Engaging multiplayer modes</p>
+                </li>
+              </ul>
+            </div>
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Stay Updated
+              </h2>
+              <p className="text-gray-300">
+                Join our community to be the first to know about updates, release dates, and exclusive content for our upcoming game.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-slate-800/50 p-4 rounded-lg">
+                  <h3 className="text-[#D4C37D] font-semibold mb-2">Platforms</h3>
+                  <p className="text-gray-300">iOS & Android</p>
+                </div>
+                <div className="bg-slate-800/50 p-4 rounded-lg">
+                  <h3 className="text-[#D4C37D] font-semibold mb-2">Release</h3>
+                  <p className="text-gray-300">Coming 2024</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Community Section */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Join the Community
+              </h2>
+              <p className="text-gray-300">
+                Be part of our growing community and get exclusive access to game updates, developer insights, and early access opportunities.
+              </p>
+              <div className="flex gap-4">
+                <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
+                  Join Discord
+                </Button>
+                <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
+                  Follow Updates
+                </Button>
+              </div>
+            </div>
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Connect With Us
+              </h2>
+              <div className="flex gap-4">
+                <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
+                  <FaDiscord className="mr-2" />
+                  Discord
+                </Button>
+                <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
+                  <FaTwitter className="mr-2" />
+                  Twitter
+                </Button>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </div>
 

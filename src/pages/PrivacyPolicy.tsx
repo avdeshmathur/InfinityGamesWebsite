@@ -270,10 +270,10 @@ const PrivacyPolicy = () => {
             <div>
               <h3 className="text-xl font-bold mb-4 text-white">Quick Links</h3>
               <ul className="space-y-2">
-                <li><Link to="/" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Home</Link></li>
-                <li><Link to="/games" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Games</Link></li>
-                <li><Link to="/about" className="text-gray-400 hover:text-[#D4C37D] transition-colors">About</Link></li>
-                <li><Link to="/contact" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Contact</Link></li>
+                <li><Link to="/#hero" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Home</Link></li>
+                <li><Link to="/#games" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Games</Link></li>
+                <li><Link to="/#about" className="text-gray-400 hover:text-[#D4C37D] transition-colors">About</Link></li>
+                <li><Link to="/#contact" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Contact</Link></li>
               </ul>
             </div>
             <div>
