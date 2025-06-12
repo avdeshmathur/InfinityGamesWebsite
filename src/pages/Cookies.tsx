@@ -254,6 +254,28 @@ const Cookies = () => {
           </motion.div>
         </div>
       </main>
+
+      {/* Back to Home Button */}
+      <section className="py-20">
+        <div className="container">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="show"
+            className="text-center"
+          >
+            <motion.div variants={staggerItem}>
+              <Button
+                size="lg"
+                className="bg-white hover:bg-gray-100 text-slate-900 border-0 px-8 py-3 font-semibold"
+                onClick={() => window.location.href = "/"}
+              >
+                Back to Home
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
 };

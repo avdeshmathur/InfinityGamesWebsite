@@ -203,18 +203,11 @@ const TermsOfService = () => {
                   Questions About These Terms?
                 </h3>
                 <p className="text-gray-300 mb-6">
-                  If you have any questions about these Terms of Service, please don't hesitate to contact our support team at support@infinitygamesstudio.in
+                  If you have any questions about these Terms, please contact us at:
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
-                    Contact Support
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10"
-                  >
-                    Legal Inquiries
-                  </Button>
+                <div className="space-y-2 text-gray-400">
+                  <p>Email: contactinfinitygamesstudio@gmail.com</p>
+                  <p>Address: Near Hindi Vidya Bhawan, Sikar, Rajasthan, India</p>
                 </div>
               </div>
             </motion.div>
@@ -256,6 +249,28 @@ const TermsOfService = () => {
           </motion.div>
         </div>
       </main>
+
+      {/* Back to Home Button */}
+      <section className="py-20">
+        <div className="container">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="show"
+            className="text-center"
+          >
+            <motion.div variants={staggerItem}>
+              <Button
+                size="lg"
+                className="bg-white hover:bg-gray-100 text-slate-900 border-0 px-8 py-3 font-semibold"
+                onClick={() => window.location.href = "/"}
+              >
+                Back to Home
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
 };
