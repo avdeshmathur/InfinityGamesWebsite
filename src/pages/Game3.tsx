@@ -111,33 +111,28 @@ const Game3 = () => {
             </div>
           </div>
 
-          {/* Available On Section */}
-          <div className="bg-slate-800/50 rounded-xl p-8 mb-8 shadow-xl border border-slate-700/50">
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-white">
-                Available On
-              </h2>
+          {/* Available On & Join Community */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Available On */}
+            <div className="bg-slate-900/50 backdrop-blur-sm p-6 rounded-lg border border-slate-800">
+              <h3 className="text-xl font-semibold mb-4 text-[#D4C37D]">Available On</h3>
               <div className="flex gap-4">
-                <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
+                <Button variant="outline" className="border-slate-700 text-black hover:border-[#D4C37D] hover:text-[#D4C37D] transition-colors">
                   <FaGooglePlay className="mr-2" />
                   Google Play
                 </Button>
-                <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
+                <Button variant="outline" className="border-slate-700 text-black hover:border-[#D4C37D] hover:text-[#D4C37D] transition-colors">
                   <FaAppStore className="mr-2" />
                   App Store
                 </Button>
               </div>
             </div>
-          </div>
 
-          {/* Join Community Section */}
-          <div className="bg-slate-800/50 rounded-xl p-8 mb-8 shadow-xl border border-slate-700/50">
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-white">
-                Join the Community
-              </h2>
-              <p className="text-gray-300">
-                Connect with other players, share your achievements, and stay updated with the latest news and updates.
+            {/* Join Community */}
+            <div className="bg-slate-900/50 backdrop-blur-sm p-6 rounded-lg border border-slate-800">
+              <h3 className="text-xl font-semibold mb-4 text-[#D4C37D]">Join the Community</h3>
+              <p className="text-slate-300 mb-4">
+                Connect with other players, share strategies, and stay updated on the latest news and events.
               </p>
               <div className="flex gap-4">
                 <Button variant="outline" className="border-slate-700 text-black hover:border-[#D4C37D] hover:text-[#D4C37D] transition-colors">
