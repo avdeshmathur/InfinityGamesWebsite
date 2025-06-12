@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { FaGooglePlay, FaAppStore, FaDiscord, FaTwitter } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 export default function Game3() {
   return (
@@ -10,38 +9,68 @@ export default function Game3() {
           <h1 className="text-4xl md:text-6xl font-bold mb-4 text-[#D4C37D]">Coming Soon</h1>
         </div>
 
-        {/* Available On & Join Community */}
+        {/* About Us & Quick Links */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Available On */}
+          {/* About Us */}
           <div className="bg-slate-900/50 backdrop-blur-sm p-6 rounded-lg border border-slate-800">
-            <h3 className="text-xl font-semibold mb-4 text-[#D4C37D]">Available On</h3>
-            <div className="flex gap-4">
-              <Button variant="outline" className="border-slate-700 text-black hover:border-[#D4C37D] hover:text-[#D4C37D] transition-colors">
-                <FaGooglePlay className="mr-2" />
-                Google Play
-              </Button>
-              <Button variant="outline" className="border-slate-700 text-black hover:border-[#D4C37D] hover:text-[#D4C37D] transition-colors">
-                <FaAppStore className="mr-2" />
-                App Store
-              </Button>
-            </div>
+            <h3 className="text-xl font-semibold mb-4 text-[#D4C37D]">About Us</h3>
+            <p className="text-slate-300">
+              Infinity Games Studio is dedicated to creating immersive gaming experiences that push the boundaries of creativity and innovation.
+            </p>
           </div>
 
-          {/* Join Community */}
+          {/* Quick Links */}
           <div className="bg-slate-900/50 backdrop-blur-sm p-6 rounded-lg border border-slate-800">
-            <h3 className="text-xl font-semibold mb-4 text-[#D4C37D]">Join the Community</h3>
-            <p className="text-slate-300 mb-4">
-              Connect with other players, share strategies, and stay updated on the latest news and events.
-            </p>
-            <div className="flex gap-4">
-              <Button variant="outline" className="border-slate-700 text-black hover:border-[#D4C37D] hover:text-[#D4C37D] transition-colors">
-                <FaDiscord className="mr-2" />
-                Discord
-              </Button>
-              <Button variant="outline" className="border-slate-700 text-black hover:border-[#D4C37D] hover:text-[#D4C37D] transition-colors">
-                <FaTwitter className="mr-2" />
-                Twitter
-              </Button>
+            <h3 className="text-xl font-semibold mb-4 text-[#D4C37D]">Quick Links</h3>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <ul className="space-y-2">
+                  <li>
+                    <Link to="/" className="text-slate-300 hover:text-[#D4C37D] transition-colors">
+                      Home
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/games" className="text-slate-300 hover:text-[#D4C37D] transition-colors">
+                      Games
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/about" className="text-slate-300 hover:text-[#D4C37D] transition-colors">
+                      About
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/contact" className="text-slate-300 hover:text-[#D4C37D] transition-colors">
+                      Contact
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <ul className="space-y-2">
+                  <li>
+                    <Link to="/legal" className="text-slate-300 hover:text-[#D4C37D] transition-colors">
+                      Legal
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/privacy" className="text-slate-300 hover:text-[#D4C37D] transition-colors">
+                      Privacy Policy
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/terms" className="text-slate-300 hover:text-[#D4C37D] transition-colors">
+                      Terms of Service
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/cookies" className="text-slate-300 hover:text-[#D4C37D] transition-colors">
+                      Cookies
+                    </Link>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
