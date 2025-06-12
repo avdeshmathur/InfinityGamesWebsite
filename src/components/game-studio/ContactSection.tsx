@@ -82,7 +82,7 @@ const footerLinks = {
   Company: [
     { name: "About Us", href: "#about", isScroll: true },
     { name: "Team", href: "#team", isScroll: true },
-    { name: "Careers", href: "#" },
+    { name: "Careers", href: "/careers", isExternal: true },
     { name: "Press Kit", href: "#" },
   ],
   Support: [
@@ -215,6 +215,8 @@ export const ContactSection = () => {
                   <motion.a
                     key={index}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className={`w-14 h-14 bg-slate-800/50 border border-slate-700/50 rounded-xl flex items-center justify-center text-gray-400 transition-colors ${social.color} hover:border-[#D4C37D]/30 relative overflow-hidden group`}
                     whileHover={{ scale: 1.1, y: -3 }}
                     whileTap={{ scale: 0.95 }}

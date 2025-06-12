@@ -12,6 +12,7 @@ import Game1 from "./pages/Game1";
 import Game2 from "./pages/Game2";
 import Game3 from "./pages/Game3";
 import Game4 from "./pages/Game4";
+import Careers from "./pages/Careers";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/cookies" element={<Cookies />} />
+          <Route path="/careers" element={<Careers />} />
           <Route path="/games/smash-n-collect" element={<Game1 />} />
           <Route path="/games/hop-jam" element={<Game2 />} />
           <Route path="/games/game3" element={<Game3 />} />
