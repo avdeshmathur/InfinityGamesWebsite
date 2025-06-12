@@ -46,9 +46,6 @@ const Game3 = () => {
                   <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
                     Coming Soon
                   </Button>
-                  <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
-                    Learn More
-                  </Button>
                 </div>
               </div>
             </div>
@@ -143,7 +140,7 @@ const Game3 = () => {
                 Connect with other players, share your achievements, and stay updated with the latest news and updates.
               </p>
               <div className="flex gap-4">
-                <Button variant="outline" className="border-slate-700 text-white hover:border-[#D4C37D] hover:text-[#D4C37D] transition-colors">
+                <Button variant="outline" className="border-slate-700 text-[#D4C37D] hover:border-[#D4C37D] hover:text-[#D4C37D] transition-colors">
                   <FaDiscord className="mr-2" />
                   Discord
                 </Button>
