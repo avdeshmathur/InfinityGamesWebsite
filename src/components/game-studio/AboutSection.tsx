@@ -207,7 +207,9 @@ export const AboutSection = () => {
                     },
                   }}
                 >
-                  Founded in 2016 and headquartered in Rajasthan, India, Infinity Games Studio stands at the forefront of interactive excellence.
+                  Founded in 2016, Infinity Games Studio has been at the
+                  forefront of interactive entertainment, creating unforgettable
+                  gaming experiences that captivate players worldwide.
                 </motion.p>
               </div>
 
@@ -229,7 +231,10 @@ export const AboutSection = () => {
                     visible: { opacity: 1, x: 0 },
                   }}
                 >
-                  We believe in Purpose-Driven Play: Every title is designed to spark wonder, forge connections, and leave a lasting impression.
+                  Our journey began with a simple vision: to create games that
+                  not only entertain but inspire. We believe that games have the
+                  power to bring people together, tell meaningful stories, and
+                  push the boundaries of what interactive media can achieve.
                 </motion.p>
 
                 <motion.p
@@ -239,49 +244,74 @@ export const AboutSection = () => {
                     visible: { opacity: 1, x: 0 },
                   }}
                 >
-                  We Innovate Fearlessly: From concept to code, we break the mold—bringing fresh mechanics and bold artistry to life.
-                </motion.p>
-
-                <motion.p
-                  className="text-gray-400 leading-relaxed"
-                  variants={{
-                    hidden: { opacity: 0, x: -30 },
-                    visible: { opacity: 1, x: 0 },
-                  }}
-                >
-                  We are Community First: With over 50 million players worldwide, we listen, adapt, and evolve alongside our fans.
+                  From our headquarters, our passionate team of developers,
+                  artists, designers, and storytellers work tirelessly to craft
+                  experiences that resonate with players across all platforms
+                  and genres.
                 </motion.p>
               </motion.div>
 
               {/* Enhanced achievements with premium animations */}
               <motion.div
-                variants={staggerItem}
-                className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8"
+                variants={staggerContainer}
+                className="grid grid-cols-2 gap-6"
               >
                 {achievements.map((achievement, index) => (
                   <motion.div
-                    key={achievement.label}
-                    className="text-center p-4 rounded-xl bg-slate-800/30 border border-slate-700/30 hover:border-[#D4C37D]/30 transition-all duration-300"
-                    whileHover={{ scale: 1.05, y: -5 }}
+                    key={index}
+                    variants={{
+                      hidden: { opacity: 0, scale: 0.8, y: 20 },
+                      visible: {
+                        opacity: 1,
+                        scale: 1,
+                        y: 0,
+                        transition: {
+                          duration: 0.8,
+                          ease: "easeOut",
+                        },
+                      },
+                    }}
+                    whileHover={{
+                      scale: 1.08,
+                      boxShadow: "0 20px 40px rgba(212, 195, 125, 0.3)",
+                      y: -5,
+                    }}
+                    className="text-center p-6 bg-gradient-to-br from-slate-900/80 to-slate-800/80 rounded-xl border border-[#D4C37D]/20 backdrop-blur-sm relative overflow-hidden group cursor-pointer"
                   >
                     <motion.div
-                      className="mb-2"
+                      className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5"
+                      whileHover={{ opacity: 0.8 }}
+                    />
+
+                    {/* Animated background particles */}
+                    <motion.div
+                      className="absolute top-2 right-2 w-2 h-2 bg-[#D4C37D]/30 rounded-full"
                       animate={{
-                        scale: [1, 1.1, 1],
-                        rotate: [0, 5, -5, 0],
+                        scale: [1, 1.5, 1],
+                        opacity: [0.3, 0.8, 0.3],
                       }}
                       transition={{
                         duration: 2,
                         repeat: Infinity,
-                        delay: index * 0.2,
+                        delay: index * 0.5,
                       }}
+                    />
+
+                    <motion.div
+                      whileHover={{ scale: 1.2, rotate: 10 }}
+                      transition={{ duration: 0.3 }}
                     >
-                      <achievement.icon className="w-6 h-6 text-[#D4C37D] mx-auto" />
+                      <achievement.icon className="w-8 h-8 text-[#D4C37D] mx-auto mb-3" />
                     </motion.div>
-                    <div className="text-2xl font-bold text-white mb-1">
+                    <motion.div
+                      className="text-3xl font-bold text-white mb-2 relative z-10"
+                      whileHover={{ scale: 1.1 }}
+                    >
                       {achievement.number}
+                    </motion.div>
+                    <div className="text-gray-400 text-sm relative z-10">
+                      {achievement.label}
                     </div>
-                    <div className="text-sm text-gray-400">{achievement.label}</div>
                   </motion.div>
                 ))}
               </motion.div>
