@@ -7,7 +7,7 @@
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold mb-4">About Infinity Games</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Founded in 2025 and headquartered in Rajasthan, India, Infinity Games Studio stands at the forefront of interactive excellence.
+              Creating immersive gaming experiences since 2025.
               <br /><br />
               We believe in Purpose-Driven Play: Every title is designed to spark wonder, forge connections, and leave a lasting impression.
               <br /><br />

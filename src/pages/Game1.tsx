@@ -31,137 +31,167 @@ const Game1 = () => {
             Smash N Collect
           </h1>
           
-          {/* Game Image */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="mb-8 relative group"
-          >
-            <div className="relative overflow-hidden rounded-xl border border-slate-700/50">
-              <motion.img
-                src="/SmashNCollectGif.gif"
-                alt="Smash N Collect Gameplay"
-                className="w-full h-auto object-cover"
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.3 }}
-              />
-              {/* Glow effect on hover */}
-              <motion.div 
-                className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-400"
-              />
+          {/* Game Content */}
+          <div className="py-16">
+            <div className="max-w-7xl mx-auto px-4">
+              {/* Hero Section */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+                <div className="space-y-6">
+                  <h2 className="text-4xl font-bold text-white">
+                    Smash N Collect
+                  </h2>
+                  <p className="text-xl text-gray-300">
+                    Experience the thrill of destruction and collection in this action-packed adventure. Break, smash, and gather your way through challenging levels.
+                  </p>
+                  <div className="flex gap-4">
+                    <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
+                      Play Now
+                    </Button>
+                    <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
+                      Learn More
+                    </Button>
+                  </div>
+                </div>
+                <div className="relative">
+                  <img
+                    src="/game1-hero.jpg"
+                    alt="Smash N Collect Gameplay"
+                    className="rounded-lg shadow-2xl"
+                  />
+                </div>
+              </div>
+
+              {/* Features Section */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+                <div className="relative order-2 lg:order-1">
+                  <img
+                    src="/game1-features.jpg"
+                    alt="Game Features"
+                    className="rounded-lg shadow-2xl"
+                  />
+                </div>
+                <div className="space-y-6 order-1 lg:order-2">
+                  <h2 className="text-3xl font-bold text-white">
+                    Key Features
+                  </h2>
+                  <ul className="space-y-4">
+                    <li className="flex items-start gap-3">
+                      <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
+                        <span className="text-slate-900 font-bold">✓</span>
+                      </div>
+                      <p className="text-gray-300">Dynamic destruction physics for satisfying gameplay</p>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
+                        <span className="text-slate-900 font-bold">✓</span>
+                      </div>
+                      <p className="text-gray-300">Multiple game modes and challenges</p>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
+                        <span className="text-slate-900 font-bold">✓</span>
+                      </div>
+                      <p className="text-gray-300">Progressive difficulty system</p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Gameplay Section */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+                <div className="space-y-6">
+                  <h2 className="text-3xl font-bold text-white">
+                    Immersive Gameplay
+                  </h2>
+                  <p className="text-gray-300">
+                    Master the art of destruction and collection in this unique gaming experience. Each level presents new challenges and opportunities to showcase your skills.
+                  </p>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="bg-slate-800/50 p-4 rounded-lg">
+                      <h3 className="text-[#D4C37D] font-semibold mb-2">Levels</h3>
+                      <p className="text-gray-300">50+ unique levels</p>
+                    </div>
+                    <div className="bg-slate-800/50 p-4 rounded-lg">
+                      <h3 className="text-[#D4C37D] font-semibold mb-2">Power-ups</h3>
+                      <p className="text-gray-300">15 special abilities</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="relative">
+                  <img
+                    src="/game1-gameplay.jpg"
+                    alt="Gameplay Screenshot"
+                    className="rounded-lg shadow-2xl"
+                  />
+                </div>
+              </div>
+
+              {/* Community Section */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div className="relative order-2 lg:order-1">
+                  <img
+                    src="/game1-community.jpg"
+                    alt="Community Features"
+                    className="rounded-lg shadow-2xl"
+                  />
+                </div>
+                <div className="space-y-6 order-1 lg:order-2">
+                  <h2 className="text-3xl font-bold text-white">
+                    Join the Community
+                  </h2>
+                  <p className="text-gray-300">
+                    Connect with fellow players, share strategies, and compete in global leaderboards. Be part of our growing community of Smash N Collect enthusiasts.
+                  </p>
+                  <div className="flex gap-4">
+                    <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
+                      Join Discord
+                    </Button>
+                    <Button variant="outline" className="border-[#D4C37D]/50 text-[#D4C37D] hover:bg-[#D4C37D]/10">
+                      View Leaderboards
+                    </Button>
+                  </div>
+                </div>
+              </div>
             </div>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="bg-slate-800/50 rounded-lg p-8 mb-8 shadow-xl border border-slate-700/50"
-          >
-            <p className="text-xl mb-6 leading-relaxed">
-              Smash N Collect is a lively arcade game where your mission is to destroy and collect colourful items. 
-              Tap on two or more connected identical objects to smash them and trigger powerful combos. 
-              Enjoy the dynamic physics that adds excitement to every move. As you progress, explore beautiful locations, 
-              solve countless puzzles, and participate in thrilling events. This simple yet captivating adventure offers 
-              endless fun and hours of joyful gameplay!
-            </p>
-            
-            <div className="flex flex-wrap justify-center gap-4 mt-8">
-              <Button
-                className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg flex items-center gap-2"
-                onClick={() => window.open("https://play.google.com/store/apps/details?id=com.infinitygames.smashncollect", "_blank")}
-              >
-                <FaGooglePlay className="text-xl" />
-                Play Store
-              </Button>
-              
-              <Button
-                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg flex items-center gap-2"
-                onClick={() => window.open("https://apps.apple.com/app/smash-n-collect/id1234567890", "_blank")}
-              >
-                <FaAppStore className="text-xl" />
-                App Store
-              </Button>
-              
-              <Button
-                className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-slate-900 px-6 py-3 rounded-lg flex items-center gap-2"
-                onClick={() => window.open("https://www.crazygames.com/game/smash-n-collect-kfn", "_blank")}
-              >
-                <FaGlobe className="text-xl" />
-                Play on CrazyGames
-              </Button>
-            </div>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-8"
-          >
-            <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700/50">
-              <h2 className="text-2xl font-bold mb-4 text-[#D4C37D]">Features</h2>
-              <ul className="space-y-2">
-                <li>• Dynamic physics-based gameplay</li>
-                <li>• Beautiful locations to explore</li>
-                <li>• Countless puzzles to solve</li>
-                <li>• Thrilling events and challenges</li>
-                <li>• Powerful combo system</li>
-                <li>• Colorful and engaging visuals</li>
-              </ul>
-            </div>
-            
-            <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700/50">
-              <h2 className="text-2xl font-bold mb-4 text-[#D4C37D]">Gameplay</h2>
-              <ul className="space-y-2">
-                <li>• Match and smash identical objects</li>
-                <li>• Create powerful combos</li>
-                <li>• Progress through multiple levels</li>
-                <li>• Unlock new locations and challenges</li>
-                <li>• Compete in special events</li>
-                <li>• Master the physics mechanics</li>
-              </ul>
-            </div>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
 
       {/* Bottom Panel */}
-      <div className="bg-[#1a1a1a] py-16">
+      <div className="bg-slate-900 py-16">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
-              <h3 className="text-xl font-bold mb-4">About Us</h3>
+              <h3 className="text-xl font-bold mb-4 text-white">About Us</h3>
               <p className="text-gray-400">
                 Infinity Games Studio is dedicated to creating immersive gaming experiences that push the boundaries of creativity and innovation.
               </p>
             </div>
             <div>
-              <h3 className="text-xl font-bold mb-4">Quick Links</h3>
+              <h3 className="text-xl font-bold mb-4 text-white">Quick Links</h3>
               <ul className="space-y-2">
-                <li><Link to="/" className="text-gray-400 hover:text-white transition-colors">Home</Link></li>
-                <li><Link to="/games" className="text-gray-400 hover:text-white transition-colors">Games</Link></li>
-                <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About</Link></li>
-                <li><Link to="/contact" className="text-gray-400 hover:text-white transition-colors">Contact</Link></li>
+                <li><Link to="/" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Home</Link></li>
+                <li><Link to="/games" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Games</Link></li>
+                <li><Link to="/about" className="text-gray-400 hover:text-[#D4C37D] transition-colors">About</Link></li>
+                <li><Link to="/contact" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Contact</Link></li>
               </ul>
             </div>
             <div>
-              <h3 className="text-xl font-bold mb-4">Legal</h3>
+              <h3 className="text-xl font-bold mb-4 text-white">Legal</h3>
               <ul className="space-y-2">
-                <li><Link to="/privacy-policy" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</Link></li>
-                <li><Link to="/terms-of-service" className="text-gray-400 hover:text-white transition-colors">Terms of Service</Link></li>
-                <li><Link to="/cookies" className="text-gray-400 hover:text-white transition-colors">Cookies</Link></li>
+                <li><Link to="/privacy-policy" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Privacy Policy</Link></li>
+                <li><Link to="/terms-of-service" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Terms of Service</Link></li>
+                <li><Link to="/cookies" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Cookies</Link></li>
               </ul>
             </div>
             <div>
-              <h3 className="text-xl font-bold mb-4">Connect With Us</h3>
+              <h3 className="text-xl font-bold mb-4 text-white">Connect With Us</h3>
               <div className="flex space-x-4">
                 <a
                   href="https://discord.gg/infinitygames"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors"
+                  className="text-gray-400 hover:text-[#D4C37D] transition-colors"
                 >
                   <FaDiscord className="text-2xl" />
                 </a>
@@ -169,17 +199,17 @@ const Game1 = () => {
                   href="https://twitter.com/infinitygames"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors"
+                  className="text-gray-400 hover:text-[#D4C37D] transition-colors"
                 >
                   <FaTwitter className="text-2xl" />
                 </a>
-                <button className="text-gray-400 hover:text-white transition-colors">
+                <button className="text-gray-400 hover:text-[#D4C37D] transition-colors">
                   <FaLinkedin className="text-2xl" />
                 </button>
               </div>
             </div>
           </div>
-          <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
+          <div className="mt-8 pt-8 border-t border-slate-800 text-center text-gray-400">
             <p>&copy; {new Date().getFullYear()} Infinity Games Studio. All rights reserved.</p>
           </div>
         </div>
