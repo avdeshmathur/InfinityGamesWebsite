@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Shield, Eye, Lock, UserCheck, Mail, FileText, Clock, Globe, Key, Gamepad2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { fadeInUp, staggerContainer, staggerItem } from "@/lib/animations";
-import { FaDiscord, FaTwitter, FaLinkedin } from "react-icons/fa";
+import { FaDiscord, FaTwitter, FaLinkedin, FaArrowLeft } from "react-icons/fa";
 
 const sections = [
   {
@@ -110,15 +110,19 @@ const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-[#D4C37D] to-slate-900">
       {/* Back button */}
-      <div className="fixed top-4 left-4 z-50">
-        <Button
-          variant="ghost"
-          className="text-[#D4C37D] hover:text-[#F5E6A3] hover:bg-[#D4C37D]/10"
-          onClick={() => navigate("/")}
+      <div className="container mx-auto px-4 py-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
         >
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Home
-        </Button>
+          <div className="mb-8">
+            <Link to="/" className="inline-flex items-center text-white hover:text-[#D4C37D] transition-colors">
+              <FaArrowLeft className="mr-2" />
+              Back to Home
+            </Link>
+          </div>
+        </motion.div>
       </div>
 
       {/* Header */}

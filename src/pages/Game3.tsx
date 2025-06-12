@@ -27,7 +27,7 @@ const Game3 = () => {
           transition={{ duration: 0.5 }}
         >
           <div className="mb-8">
-            <Link to="/" className="inline-flex items-center text-[#D4C37D] hover:text-[#F5E6A3] transition-colors">
+            <Link to="/" className="inline-flex items-center text-white hover:text-[#D4C37D] transition-colors">
               <FaArrowLeft className="mr-2" />
               Back to Home
             </Link>
