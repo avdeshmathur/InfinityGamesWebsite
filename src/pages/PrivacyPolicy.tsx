@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Shield, Eye, Lock, UserCheck, Mail, FileText, Clock, Globe, Key, Gamepad2 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { fadeInUp, staggerContainer, staggerItem } from "@/lib/animations";
+import { FaDiscord, FaTwitter, FaLinkedin } from "react-icons/fa";
 
 const sections = [
   {
@@ -104,20 +105,25 @@ const sections = [
 ];
 
 const PrivacyPolicy = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-[#D4C37D] to-slate-900">
+      {/* Back button */}
+      <div className="fixed top-4 left-4 z-50">
+        <Button
+          variant="ghost"
+          className="text-[#D4C37D] hover:text-[#F5E6A3] hover:bg-[#D4C37D]/10"
+          onClick={() => navigate("/")}
+        >
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Back to Home
+        </Button>
+      </div>
+
       {/* Header */}
       <header className="py-8 border-b border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link to="/">
-            <Button
-              variant="outline"
-              className="mb-6 border-slate-600 text-gray-300 hover:text-white"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Home
-            </Button>
-          </Link>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -250,6 +256,64 @@ const PrivacyPolicy = () => {
           </motion.div>
         </div>
       </main>
+
+      {/* Bottom Panel */}
+      <div className="bg-[#1a1a1a] py-16">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+              <h3 className="text-xl font-bold mb-4">About Us</h3>
+              <p className="text-gray-400">
+                Infinity Games Studio is dedicated to creating immersive gaming experiences that push the boundaries of creativity and innovation.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-4">Quick Links</h3>
+              <ul className="space-y-2">
+                <li><Link to="/" className="text-gray-400 hover:text-white transition-colors">Home</Link></li>
+                <li><Link to="/games" className="text-gray-400 hover:text-white transition-colors">Games</Link></li>
+                <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About</Link></li>
+                <li><Link to="/contact" className="text-gray-400 hover:text-white transition-colors">Contact</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-4">Legal</h3>
+              <ul className="space-y-2">
+                <li><Link to="/privacy-policy" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</Link></li>
+                <li><Link to="/terms-of-service" className="text-gray-400 hover:text-white transition-colors">Terms of Service</Link></li>
+                <li><Link to="/cookies" className="text-gray-400 hover:text-white transition-colors">Cookies</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-4">Connect With Us</h3>
+              <div className="flex space-x-4">
+                <a
+                  href="https://discord.gg/infinitygames"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  <FaDiscord className="text-2xl" />
+                </a>
+                <a
+                  href="https://twitter.com/infinitygames"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  <FaTwitter className="text-2xl" />
+                </a>
+                <button className="text-gray-400 hover:text-white transition-colors">
+                  <FaLinkedin className="text-2xl" />
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
+            <p>&copy; {new Date().getFullYear()} Infinity Games Studio. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

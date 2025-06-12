@@ -106,7 +106,7 @@ export const FeaturedGames = () => {
                   };
                   const route = gameRoutes[game.id as keyof typeof gameRoutes];
                   if (route) {
-                    window.location.href = route;
+                    window.open(route, "_blank");
                   }
                 }}
               >
