@@ -67,7 +67,7 @@ const socialLinks = [
   {
     icon: MessageCircle,
     label: "Discord",
-    href: "#",
+    href: "https://discord.com/channels/1381878410690691103/1381879878256955392",
     color: "hover:text-[#D4C37D]",
   },
 ];
@@ -79,12 +79,21 @@ const footerLinks = {
     { name: "Game 3", href: "/games/game3" },
     { name: "Game 4", href: "/games/game4" },
   ],
-  Company: ["About Us", "Team", "Careers", "Press Kit"],
-  Support: ["Help Center", "Community", "Bug Reports"],
+  Company: [
+    { name: "About Us", href: "#about", isScroll: true },
+    { name: "Team", href: "#team", isScroll: true },
+    { name: "Careers", href: "#" },
+    { name: "Press Kit", href: "#" },
+  ],
+  Support: [
+    { name: "Help Center", href: "https://discord.com/channels/1381878410690691103/1382587897684689010", isExternal: true },
+    { name: "Community", href: "https://discord.gg/CdEQ6gpmrA", isExternal: true },
+    { name: "Bug Reports", href: "https://discord.com/channels/1381878410690691103/1381880142086803466", isExternal: true },
+  ],
   Legal: [
-    { name: "Privacy Policy", href: "/privacy-policy" },
-    { name: "Terms of Service", href: "/terms-of-service" },
-    { name: "Cookie Policy", href: "/cookies" },
+    { name: "Privacy Policy", href: "/privacy-policy", isExternal: true },
+    { name: "Terms of Service", href: "/terms-of-service", isExternal: true },
+    { name: "Cookie Policy", href: "/cookies", isExternal: true },
   ],
 };
 
@@ -239,6 +248,7 @@ export const ContactSection = () => {
                 <Button
                   size="lg"
                   className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0 px-8 py-3 font-semibold"
+                  onClick={() => window.open('mailto:contactinfinitygamesstudio@gmail.com', '_blank')}
                 >
                   <Mail className="w-5 h-5 mr-2" />
                   Send us a Message
@@ -276,12 +286,29 @@ export const ContactSection = () => {
                 </h4>
                 <ul className="space-y-2">
                   {links.map((link) => (
-                    <li key={typeof link === 'string' ? link : link.name}>
+                    <li key={link.name}>
                       <a
-                        href={typeof link === 'string' ? "#" : link.href}
+                        href={link.href}
                         className="text-gray-400 hover:text-[#D4C37D] transition-colors text-sm"
+                        target={link.isExternal ? "_blank" : undefined}
+                        rel={link.isExternal ? "noopener noreferrer" : undefined}
+                        onClick={(e) => {
+                          if (link.isScroll) {
+                            e.preventDefault();
+                            const element = document.getElementById(link.href.substring(1));
+                            if (element) {
+                              const headerOffset = 100;
+                              const elementPosition = element.getBoundingClientRect().top;
+                              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                              window.scrollTo({
+                                top: Math.max(0, offsetPosition),
+                                behavior: "smooth"
+                              });
+                            }
+                          }
+                        }}
                       >
-                        {typeof link === 'string' ? link : link.name}
+                        {link.name}
                       </a>
                     </li>
                   ))}
