@@ -4,6 +4,7 @@ import { FaGooglePlay, FaAppStore, FaGlobe, FaDiscord, FaTwitter, FaLinkedin, Fa
 import { ArrowLeft } from "lucide-react";
 import { useNavigate, Link } from "react-router-dom";
 import { Footer } from "@/components/Footer";
+import { BackToHomeButton } from "@/components/BackToHomeButton";
 
 const Game1 = () => {
   const navigate = useNavigate();
@@ -13,18 +14,23 @@ const Game1 = () => {
       {/* Header */}
       <header className="py-8 border-b border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Back to Home Button */}
-          <div className="fixed top-4 left-4 z-50">
-            <Link to="/">
-              <Button
-                variant="outline"
-                className="bg-white/10 hover:bg-white/20 text-white border-white/20"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Home
-              </Button>
-            </Link>
-          </div>
+          <BackToHomeButton />
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center space-y-4"
+          >
+            <h1 className="text-4xl sm:text-5xl font-bold text-white">
+              Game{" "}
+              <span className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
+                One
+              </span>
+            </h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Experience the thrill of our first game.
+            </p>
+          </motion.div>
         </div>
       </header>
       <div className="container mx-auto px-4 py-16">
