@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Shield, FileText, Clock, Globe, Key, Cookie, Settings, UserCheck, Mail, Lock } from "lucide-react";
+import { ArrowLeft, Shield, FileText, Clock, Globe, Key, Cookie, Settings, UserCheck, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import { fadeInUp, staggerContainer, staggerItem } from "@/lib/animations";
-import { FaDiscord, FaTwitter, FaLinkedin } from "react-icons/fa";
+import { Footer } from "@/components/Footer";
 
 const sections = [
   {
@@ -260,63 +260,8 @@ const Cookies = () => {
         </div>
       </main>
 
-      {/* Bottom Panel */}
-      <div className="bg-slate-900 py-16">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div>
-              <h3 className="text-xl font-bold mb-4 text-white">About Us</h3>
-              <p className="text-gray-400">
-                Infinity Games Studio is dedicated to creating immersive gaming experiences that push the boundaries of creativity and innovation.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold mb-4 text-white">Quick Links</h3>
-              <ul className="space-y-2">
-                <li><Link to="/#hero" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Home</Link></li>
-                <li><Link to="/#games" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Games</Link></li>
-                <li><Link to="/#about" className="text-gray-400 hover:text-[#D4C37D] transition-colors">About</Link></li>
-                <li><Link to="/#contact" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Contact</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold mb-4 text-white">Legal</h3>
-              <ul className="space-y-2">
-                <li><Link to="/privacy-policy" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Privacy Policy</Link></li>
-                <li><Link to="/terms-of-service" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Terms of Service</Link></li>
-                <li><Link to="/cookies" className="text-gray-400 hover:text-[#D4C37D] transition-colors">Cookies</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold mb-4 text-white">Connect With Us</h3>
-              <div className="flex space-x-4">
-                <a
-                  href="https://discord.gg/infinitygames"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-[#D4C37D] transition-colors"
-                >
-                  <FaDiscord className="text-2xl" />
-                </a>
-                <a
-                  href="https://twitter.com/infinitygames"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-[#D4C37D] transition-colors"
-                >
-                  <FaTwitter className="text-2xl" />
-                </a>
-                <button className="text-gray-400 hover:text-[#D4C37D] transition-colors">
-                  <FaLinkedin className="text-2xl" />
-                </button>
-              </div>
-            </div>
-          </div>
-          <div className="mt-8 pt-8 border-t border-slate-800 text-center text-gray-400">
-            <p>&copy; {new Date().getFullYear()} Infinity Games Studio. All rights reserved.</p>
-          </div>
-        </div>
-      </div>
+      {/* Use the Footer component */}
+      <Footer />
     </div>
   );
 };
