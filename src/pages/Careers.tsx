@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaDiscord, FaTwitter, FaLinkedin } from 'react-icons/fa';
 import { useInView } from 'react-intersection-observer';
+import { BackToHomeButton } from "@/components/BackToHomeButton";
+import { Footer } from "@/components/Footer";
 
 const Careers = () => {
   const [ref, inView] = useInView({
@@ -22,6 +24,7 @@ const Careers = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a] to-[#0A0A0A] z-10" />
         <div className="absolute inset-0 bg-[url('/images/careers-bg.jpg')] bg-cover bg-center opacity-20" />
         <div className="relative z-20 text-center px-4">
+          <BackToHomeButton />
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -188,63 +191,8 @@ const Careers = () => {
         </motion.div>
       </div>
 
-      {/* Bottom Panel */}
-      <div className="bg-[#1a1a1a] py-16">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div>
-              <h3 className="text-xl font-bold mb-4">About Us</h3>
-              <p className="text-gray-400">
-                Infinity Games Studio is dedicated to creating immersive gaming experiences that push the boundaries of creativity and innovation.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold mb-4">Quick Links</h3>
-              <ul className="space-y-2">
-                <li><Link to="/" className="text-gray-400 hover:text-white transition-colors">Home</Link></li>
-                <li><Link to="/games" className="text-gray-400 hover:text-white transition-colors">Games</Link></li>
-                <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About</Link></li>
-                <li><Link to="/contact" className="text-gray-400 hover:text-white transition-colors">Contact</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold mb-4">Legal</h3>
-              <ul className="space-y-2">
-                <li><Link to="/privacy-policy" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</Link></li>
-                <li><Link to="/terms-of-service" className="text-gray-400 hover:text-white transition-colors">Terms of Service</Link></li>
-                <li><Link to="/cookies" className="text-gray-400 hover:text-white transition-colors">Cookies</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold mb-4">Connect With Us</h3>
-              <div className="flex space-x-4">
-                <a
-                  href="https://discord.gg/infinitygames"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  <FaDiscord className="text-2xl" />
-                </a>
-                <a
-                  href="https://twitter.com/infinitygames"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  <FaTwitter className="text-2xl" />
-                </a>
-                <button className="text-gray-400 hover:text-white transition-colors">
-                  <FaLinkedin className="text-2xl" />
-                </button>
-              </div>
-            </div>
-          </div>
-          <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
-            <p>&copy; {new Date().getFullYear()} Infinity Games Studio. All rights reserved.</p>
-          </div>
-        </div>
-      </div>
+      {/* Remove the old footer section and add the new Footer component */}
+      <Footer />
     </div>
   );
 };
