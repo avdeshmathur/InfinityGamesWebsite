@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
+import { Footer } from "@/components/Footer";
 
 export default function Game3() {
   const navigate = useNavigate();
@@ -99,6 +100,9 @@ export default function Game3() {
           </div>
         </div>
       </div>
+
+      {/* Add Footer at the bottom */}
+      <Footer />
     </div>
   );
 }

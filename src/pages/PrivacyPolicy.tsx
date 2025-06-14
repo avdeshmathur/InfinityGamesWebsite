@@ -4,6 +4,7 @@ import { ArrowLeft, Shield, Eye, Lock, UserCheck, Mail, FileText, Clock, Globe, 
 import { Link, useNavigate } from "react-router-dom";
 import { fadeInUp, staggerContainer, staggerItem } from "@/lib/animations";
 import { FaDiscord, FaTwitter, FaLinkedin, FaArrowLeft } from "react-icons/fa";
+import { Footer } from "@/components/Footer";
 
 const sections = [
   {
@@ -314,6 +315,9 @@ const PrivacyPolicy = () => {
           </div>
         </div>
       </div>
+
+      {/* Add Footer at the bottom */}
+      <Footer />
     </div>
   );
 };

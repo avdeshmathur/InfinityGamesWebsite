@@ -4,6 +4,7 @@ import { ArrowLeft, Shield, FileText, Clock, Globe, Key, Gamepad2, Scale, UserCh
 import { Link } from "react-router-dom";
 import { fadeInUp, staggerContainer, staggerItem } from "@/lib/animations";
 import { FaDiscord, FaTwitter, FaLinkedin } from "react-icons/fa";
+import { Footer } from "@/components/Footer";
 
 const sections = [
   {
@@ -318,6 +319,9 @@ const TermsOfService = () => {
           </div>
         </div>
       </div>
+
+      {/* Add Footer at the bottom */}
+      <Footer />
     </div>
   );
 };
