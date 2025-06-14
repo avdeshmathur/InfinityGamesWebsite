@@ -4,6 +4,7 @@ import { ArrowLeft, Shield, FileText, Clock, Globe, Key, Cookie, Settings, UserC
 import { Link } from "react-router-dom";
 import { fadeInUp, staggerContainer, staggerItem } from "@/lib/animations";
 import { Footer } from "@/components/Footer";
+import { BackToHomeButton } from "@/components/BackToHomeButton";
 
 const sections = [
   {
@@ -115,18 +116,7 @@ const Cookies = () => {
       {/* Header */}
       <header className="py-8 border-b border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Back to Home Button */}
-          <div className="fixed top-4 left-4 z-50">
-            <Link to="/">
-              <Button
-                variant="outline"
-                className="bg-white/10 hover:bg-white/20 text-white border-white/20"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Home
-              </Button>
-            </Link>
-          </div>
+          <BackToHomeButton />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

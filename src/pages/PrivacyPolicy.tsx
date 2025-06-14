@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { fadeInUp, staggerContainer, staggerItem } from "@/lib/animations";
 import { FaDiscord, FaTwitter, FaLinkedin, FaArrowLeft } from "react-icons/fa";
 import { Footer } from "@/components/Footer";
+import { BackToHomeButton } from "@/components/BackToHomeButton";
 
 const sections = [
   {
@@ -113,18 +114,7 @@ const PrivacyPolicy = () => {
       {/* Header */}
       <header className="py-8 border-b border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Back to Home Button */}
-          <div className="fixed top-4 left-4 z-50">
-            <Link to="/">
-              <Button
-                variant="outline"
-                className="bg-white/10 hover:bg-white/20 text-white border-white/20"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Home
-              </Button>
-            </Link>
-          </div>
+          <BackToHomeButton />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -138,9 +128,9 @@ const PrivacyPolicy = () => {
               </span>
             </h1>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Infinity Games Studio is committed to protecting your privacy. This policy explains how we collect, use, and protect your information.
+              Learn about how we collect, use, and protect your personal information.
             </p>
-            <p className="text-gray-400">Last updated: April 9, 2025</p>
+            <p className="text-gray-400">Last updated: June 12, 2025</p>
           </motion.div>
         </div>
       </header>
