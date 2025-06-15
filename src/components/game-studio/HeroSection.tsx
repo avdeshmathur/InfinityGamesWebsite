@@ -118,7 +118,7 @@ export const HeroSection = () => {
 
           <motion.div
             variants={fadeInUp}
-            className="mt-8 flex flex-col sm:flex-row gap-4 justify-center"
+            className="mt-8 flex justify-center"
           >
             <Button
               size="lg"
@@ -126,13 +126,6 @@ export const HeroSection = () => {
             >
               View Our Games
               <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-[#D4C37D] text-[#D4C37D] hover:bg-[#D4C37D]/10"
-            >
-              Contact Us
             </Button>
           </motion.div>
         </motion.div>
