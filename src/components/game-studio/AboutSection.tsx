@@ -71,28 +71,59 @@ export const AboutSection = () => {
           className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
         >
           <motion.div variants={fadeInUp} className="space-y-6">
-            <h2 className="text-4xl font-bold text-white">
+            <motion.h2 
+              className="text-4xl font-bold text-white"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
               About Our Game Studio
-            </h2>
-            <p className="text-gray-300 leading-relaxed">
+            </motion.h2>
+            <motion.p 
+              className="text-gray-300 leading-relaxed"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
               We are a passionate team of game developers dedicated to creating
               immersive and engaging gaming experiences. Our focus is on
               delivering high-quality games that push the boundaries of
               interactive entertainment.
-            </p>
+            </motion.p>
             <div className="grid grid-cols-2 gap-6">
               {achievements.map((achievement, index) => (
                 <motion.div
                   key={index}
                   variants={staggerItem}
-                  className="text-center p-6 bg-slate-900/80 rounded-xl border border-[#D4C37D]/20"
+                  className="text-center p-6 bg-slate-900/80 rounded-xl border border-[#D4C37D]/20 relative overflow-hidden group hover:bg-slate-900/90 transition-colors duration-300"
+                  whileHover={{ 
+                    y: -5,
+                    transition: { duration: 0.2 }
+                  }}
                 >
-                  <div className="text-2xl font-bold text-[#D4C37D] mb-2">
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  />
+                  <motion.div
+                    className="text-2xl font-bold text-[#D4C37D] mb-2"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
+                    viewport={{ once: true }}
+                  >
                     {achievement.number}
-                  </div>
-                  <div className="text-gray-400 text-sm">
+                  </motion.div>
+                  <motion.div
+                    className="text-gray-400 text-sm"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    transition={{ duration: 0.4, delay: 0.4 + index * 0.1 }}
+                    viewport={{ once: true }}
+                  >
                     {achievement.label}
-                  </div>
+                  </motion.div>
                 </motion.div>
               ))}
             </div>
