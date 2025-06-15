@@ -1,14 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import {
-  ArrowRight,
-  Sparkles,
-  Star,
-  Crown,
-  Gem,
-  Atom,
-  Users,
-} from "lucide-react";
+import { ArrowRight, Crown, Gem, Users, Star } from "lucide-react";
 import {
   fadeInUp,
   textReveal,
@@ -18,7 +10,7 @@ import {
 import { ParticleSystem } from "./ParticleSystem";
 import { AnimatedCounter } from "./AnimatedCounter";
 
-// Simplified floating component
+// Mobile-optimized floating component
 const FloatingElement = ({
   children,
   className = "",
@@ -27,7 +19,11 @@ const FloatingElement = ({
   className?: string;
 }) => (
   <motion.div
-    className={`absolute ${className}`}
+    className={`absolute ${className} hidden md:block`}
+    style={{
+      willChange: "transform",
+      contain: "layout style paint",
+    }}
     animate={{
       y: [-10, 10, -10],
     }}
@@ -47,14 +43,18 @@ export const HeroSection = () => {
       id="hero"
       className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden pt-16"
     >
-      {/* Simplified Particle System */}
+      {/* Mobile-optimized Particle System */}
       <ParticleSystem />
 
-      {/* Simplified background elements */}
+      {/* Mobile-optimized background elements */}
       <div className="absolute inset-0">
-        {/* Simplified golden orbs */}
+        {/* Simplified golden orbs with reduced animation on mobile */}
         <motion.div
-          className="absolute top-20 left-20 w-40 h-40 bg-gradient-to-r from-[#D4C37D]/20 to-[#F5E6A3]/20 rounded-full blur-2xl"
+          className="absolute top-20 left-20 w-20 h-20 md:w-40 md:h-40 bg-gradient-to-r from-[#D4C37D]/20 to-[#F5E6A3]/20 rounded-full blur-2xl"
+          style={{
+            willChange: "transform",
+            contain: "layout style paint",
+          }}
           animate={{
             scale: [1, 1.2, 1],
             opacity: [0.2, 0.4, 0.2],
@@ -67,7 +67,11 @@ export const HeroSection = () => {
         />
 
         <motion.div
-          className="absolute bottom-40 right-32 w-32 h-32 bg-gradient-to-r from-[#F5E6A3]/20 to-[#D4C37D]/20 rounded-full blur-xl"
+          className="absolute bottom-40 right-32 w-16 h-16 md:w-32 md:h-32 bg-gradient-to-r from-[#F5E6A3]/20 to-[#D4C37D]/20 rounded-full blur-xl"
+          style={{
+            willChange: "transform",
+            contain: "layout style paint",
+          }}
           animate={{
             scale: [1.1, 0.9, 1.1],
             opacity: [0.3, 0.5, 0.3],
@@ -80,7 +84,7 @@ export const HeroSection = () => {
           }}
         />
 
-        {/* Simplified floating icons */}
+        {/* Floating icons - desktop only for performance */}
         <FloatingElement className="top-1/4 right-20 text-[#D4C37D]/20">
           <Crown className="w-16 h-16" />
         </FloatingElement>
@@ -100,7 +104,7 @@ export const HeroSection = () => {
         >
           <motion.h1
             variants={textReveal}
-            className="text-5xl sm:text-6xl lg:text-8xl font-bold text-white leading-tight"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold text-white leading-tight"
           >
             <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent">
               We Build
@@ -111,18 +115,19 @@ export const HeroSection = () => {
 
           <motion.p
             variants={fadeInUp}
-            className="mt-6 text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto"
+            className="mt-6 text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto px-4"
           >
-            Creating immersive gaming experiences that captivate players and push the boundaries of what's possible.
+            Creating immersive gaming experiences that captivate players and
+            push the boundaries of what's possible.
           </motion.p>
 
           <motion.div
             variants={fadeInUp}
-            className="mt-8 flex justify-center"
+            className="mt-8 flex justify-center px-4"
           >
             <Button
               size="lg"
-              className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-slate-900"
+              className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-slate-900 text-sm md:text-base"
             >
               View Our Games
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -130,21 +135,28 @@ export const HeroSection = () => {
           </motion.div>
         </motion.div>
 
-        {/* Simplified stats section */}
+        {/* Mobile-optimized stats section */}
         <motion.div
           variants={staggerContainer}
-          className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto"
+          className="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-8 max-w-4xl mx-auto px-4"
         >
           <motion.div
             variants={staggerItem}
             className="text-center relative group"
           >
-            <div className="relative z-10 p-6 rounded-2xl border border-[#D4C37D]/20 backdrop-blur-sm bg-slate-900/30">
-              <Crown className="w-7 h-7 text-[#D4C37D] mx-auto mb-3" />
+            <div
+              className="relative z-10 p-4 md:p-6 rounded-2xl border border-[#D4C37D]/20 backdrop-blur-sm bg-slate-900/30"
+              style={{
+                contain: "layout style paint",
+              }}
+            >
+              <Crown className="w-6 h-6 md:w-7 md:h-7 text-[#D4C37D] mx-auto mb-3" />
               <div className="mb-2">
                 <AnimatedCounter endValue={25} suffix="+" duration={1.5} />
               </div>
-              <div className="text-gray-400 text-sm">Award-Winning Games</div>
+              <div className="text-gray-400 text-xs md:text-sm">
+                Award-Winning Games
+              </div>
             </div>
           </motion.div>
 
@@ -152,12 +164,23 @@ export const HeroSection = () => {
             variants={staggerItem}
             className="text-center relative group"
           >
-            <div className="relative z-10 p-6 rounded-2xl border border-[#D4C37D]/20 backdrop-blur-sm bg-slate-900/30">
-              <Users className="w-7 h-7 text-[#D4C37D] mx-auto mb-3" />
+            <div
+              className="relative z-10 p-4 md:p-6 rounded-2xl border border-[#D4C37D]/20 backdrop-blur-sm bg-slate-900/30"
+              style={{
+                contain: "layout style paint",
+              }}
+            >
+              <Users className="w-6 h-6 md:w-7 md:h-7 text-[#D4C37D] mx-auto mb-3" />
               <div className="mb-2">
-                <AnimatedCounter endValue={1000000} suffix="+" duration={1.5} />
+                <AnimatedCounter
+                  endValue={50000000}
+                  suffix="+"
+                  duration={1.5}
+                />
               </div>
-              <div className="text-gray-400 text-sm">Happy Players</div>
+              <div className="text-gray-400 text-xs md:text-sm">
+                Happy Players
+              </div>
             </div>
           </motion.div>
 
@@ -165,27 +188,43 @@ export const HeroSection = () => {
             variants={staggerItem}
             className="text-center relative group"
           >
-            <div className="relative z-10 p-6 rounded-2xl border border-[#D4C37D]/20 backdrop-blur-sm bg-slate-900/30">
-              <Star className="w-7 h-7 text-[#D4C37D] mx-auto mb-3" />
+            <div
+              className="relative z-10 p-4 md:p-6 rounded-2xl border border-[#D4C37D]/20 backdrop-blur-sm bg-slate-900/30"
+              style={{
+                contain: "layout style paint",
+              }}
+            >
+              <Star className="w-6 h-6 md:w-7 md:h-7 text-[#D4C37D] mx-auto mb-3" />
               <div className="mb-2">
-                <AnimatedCounter endValue={4.8} suffix="/5" duration={1.5} decimals={1} />
+                <AnimatedCounter
+                  endValue={4.8}
+                  suffix="/5"
+                  duration={1.5}
+                  decimals={1}
+                />
               </div>
-              <div className="text-gray-400 text-sm">Average Rating</div>
+              <div className="text-gray-400 text-xs md:text-sm">
+                Average Rating
+              </div>
             </div>
           </motion.div>
         </motion.div>
       </div>
 
-      {/* Simplified scroll indicator */}
+      {/* Mobile-optimized scroll indicator */}
       <motion.div
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-4 md:bottom-8 left-1/2 transform -translate-x-1/2"
+        style={{
+          willChange: "transform",
+          contain: "layout style paint",
+        }}
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 1.5, repeat: Infinity }}
       >
-        <div className="w-7 h-10 border-2 border-[#D4C37D]/50 rounded-full flex justify-center">
+        <div className="w-6 h-8 md:w-7 md:h-10 border-2 border-[#D4C37D]/50 rounded-full flex justify-center">
           <motion.div
-            className="w-2 h-3 bg-[#D4C37D] rounded-full mt-2"
-            animate={{ y: [0, 15, 0] }}
+            className="w-1.5 h-2.5 md:w-2 md:h-3 bg-[#D4C37D] rounded-full mt-1.5 md:mt-2"
+            animate={{ y: [0, 12, 0] }}
             transition={{ duration: 1.5, repeat: Infinity }}
           />
         </div>

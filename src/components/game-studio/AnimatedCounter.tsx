@@ -54,6 +54,12 @@ export const AnimatedCounter = ({
 
   const formatNumber = (num: number) => {
     if (decimals === 0) {
+      // Format large numbers with appropriate suffixes for better mobile readability
+      if (num >= 1000000) {
+        return Math.floor(num / 1000000) + "M";
+      } else if (num >= 1000) {
+        return Math.floor(num / 1000) + "K";
+      }
       return Math.floor(num);
     }
     return num.toFixed(decimals);
@@ -66,8 +72,11 @@ export const AnimatedCounter = ({
       onViewportEnter={() => setIsVisible(true)}
       transition={{ duration: 0.5 }}
       viewport={{ once: true }}
+      style={{
+        contain: "layout style paint",
+      }}
     >
-      <span className="text-4xl font-bold text-[#D4C37D]">
+      <span className="text-2xl md:text-4xl font-bold text-[#D4C37D]">
         {prefix}
         {formatNumber(count)}
         {suffix}
