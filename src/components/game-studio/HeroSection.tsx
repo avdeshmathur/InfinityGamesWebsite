@@ -172,7 +172,11 @@ export const HeroSection = () => {
             >
               <Users className="w-6 h-6 md:w-7 md:h-7 text-[#D4C37D] mx-auto mb-3" />
               <div className="mb-2">
-                <AnimatedCounter endValue={5000000} suffix="+" duration={1.5} />
+                <AnimatedCounter
+                  endValue={50000000}
+                  suffix="+"
+                  duration={1.5}
+                />
               </div>
               <div className="text-gray-400 text-xs md:text-sm">
                 Happy Players
