@@ -104,7 +104,7 @@ export const HeroSection = () => {
         >
           <motion.h1
             variants={textReveal}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold text-white leading-tight"
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-tight"
           >
             <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent">
               We Build
@@ -115,7 +115,7 @@ export const HeroSection = () => {
 
           <motion.p
             variants={fadeInUp}
-            className="mt-6 text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto px-4"
+            className="mt-6 text-lg sm:text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto px-4"
           >
             Creating immersive gaming experiences that captivate players and
             push the boundaries of what's possible.
@@ -127,7 +127,7 @@ export const HeroSection = () => {
           >
             <Button
               size="lg"
-              className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-slate-900 text-sm md:text-base"
+              className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-slate-900 text-base md:text-lg"
             >
               View Our Games
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -154,7 +154,7 @@ export const HeroSection = () => {
               <div className="mb-2">
                 <AnimatedCounter endValue={25} suffix="+" duration={1.5} />
               </div>
-              <div className="text-gray-400 text-xs md:text-sm">
+              <div className="text-gray-400 text-sm md:text-base">
                 Award-Winning Games
               </div>
             </div>
@@ -178,7 +178,7 @@ export const HeroSection = () => {
                   duration={1.5}
                 />
               </div>
-              <div className="text-gray-400 text-xs md:text-sm">
+              <div className="text-gray-400 text-sm md:text-base">
                 Happy Players
               </div>
             </div>
@@ -203,7 +203,7 @@ export const HeroSection = () => {
                   decimals={1}
                 />
               </div>
-              <div className="text-gray-400 text-xs md:text-sm">
+              <div className="text-gray-400 text-sm md:text-base">
                 Average Rating
               </div>
             </div>
