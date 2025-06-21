@@ -44,13 +44,13 @@ export const TeamSection = () => {
         >
           {/* Section header */}
           <motion.div variants={staggerItem} className="text-center space-y-4">
-            <h2 className="text-4xl sm:text-5xl font-bold text-white">
+            <h2 className="text-5xl sm:text-6xl font-bold text-white">
               Meet Our{" "}
               <span className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
                 Team
               </span>
             </h2>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto">
               The creative minds behind our innovative gaming experiences.
             </p>
           </motion.div>

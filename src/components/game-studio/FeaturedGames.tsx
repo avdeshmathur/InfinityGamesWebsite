@@ -15,7 +15,6 @@ import {
   staggerContainer,
   staggerItem,
   hoverScale,
-  hoverGlow,
 } from "@/lib/animations";
 
 const platformIcons = {
@@ -66,13 +65,13 @@ export const FeaturedGames = () => {
         >
           {/* Section header */}
           <motion.div variants={staggerItem} className="text-center space-y-4">
-            <h2 className="text-4xl sm:text-5xl font-bold text-white">
+            <h2 className="text-5xl sm:text-6xl font-bold text-white">
               Our{" "}
               <span className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
                 Games
               </span>
             </h2>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto">
               Discover our portfolio of immersive gaming experiences, each
               crafted with passion and innovation.
             </p>

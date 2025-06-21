@@ -72,7 +72,7 @@ export const AboutSection = () => {
         >
           <motion.div variants={fadeInUp} className="space-y-6 max-w-3xl mx-auto">
             <motion.h2 
-              className="text-4xl font-bold text-white"
+              className="text-5xl sm:text-6xl font-bold text-white"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -81,7 +81,7 @@ export const AboutSection = () => {
               About Our Game Studio
             </motion.h2>
             <motion.p 
-              className="text-gray-300 leading-relaxed"
+              className="text-lg sm:text-xl text-gray-300 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -137,7 +137,7 @@ export const AboutSection = () => {
           viewport={{ once: true }}
           className="mt-20"
         >
-          <h3 className="text-3xl font-bold text-white text-center mb-12">
+          <h3 className="text-4xl sm:text-5xl font-bold text-white text-center mb-12">
             Our Core Values
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
