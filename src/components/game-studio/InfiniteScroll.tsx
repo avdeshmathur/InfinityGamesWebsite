@@ -30,7 +30,7 @@ export const InfiniteScroll = () => {
             <span className="text-5xl md:text-6xl lg:text-7xl font-bold text-black mx-6 md:mx-16">
               {text}
             </span>
-            <div className="w-4 h-4 bg-black rounded-full mx-8 md:mx-16" />
+            <div className="w-4 h-4 bg-black rounded-full mx-6 md:mx-16" />
           </div>
         ))}
 

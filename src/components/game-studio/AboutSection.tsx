@@ -56,7 +56,7 @@ export const AboutSection = () => {
   return (
     <section
       id="about"
-      className="relative py-20 bg-gray-800 overflow-hidden mt-8"
+      className="relative py-20 bg-gray-800 overflow-hidden mt-8 shadow-2xl"
     >
       <div className="container mx-auto px-4">
         <motion.div
