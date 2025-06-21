@@ -42,8 +42,22 @@ export const FeaturedGames = () => {
   return (
     <section
       id="games"
-      className="py-24 bg-gradient-to-b from-slate-900 to-slate-800 relative scroll-mt-16"
+      className="py-24 bg-gradient-to-br from-gray-900 via-slate-900 to-gray-800 relative scroll-mt-16 mt-8 shadow-2xl"
+      style={{
+        backgroundImage: `
+          radial-gradient(circle at 20% 80%, rgba(212, 195, 125, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 80% 20%, rgba(245, 230, 163, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 40% 40%, rgba(212, 195, 125, 0.05) 0%, transparent 50%)
+        `,
+      }}
     >
+      {/* Cool corner overlap effect */}
+      <div
+        className="absolute -top-8 left-0 right-0 h-16 bg-gray-900"
+        style={{
+          clipPath: "polygon(0 100%, 5% 0%, 95% 0%, 100% 100%)",
+        }}
+      />
       {/* Infinity pattern overlay */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-20 left-20 text-[#D4C37D] text-8xl">∞</div>
@@ -101,7 +115,7 @@ export const FeaturedGames = () => {
                     "1": "/games/smash-n-collect",
                     "2": "/games/hop-jam",
                     "3": "/games/game3",
-                    "4": "/games/game4"
+                    "4": "/games/game4",
                   };
                   const route = gameRoutes[game.id as keyof typeof gameRoutes];
                   if (route) {

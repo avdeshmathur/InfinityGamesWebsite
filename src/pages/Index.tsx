@@ -9,7 +9,7 @@ import { InfinityPattern } from "@/components/game-studio/InfinityPattern";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-slate-900 relative">
+    <div className="min-h-screen bg-black relative">
       {/* Global infinity pattern background */}
       <InfinityPattern />
 

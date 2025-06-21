@@ -41,7 +41,7 @@ export const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden pt-16"
+      className="relative min-h-screen flex items-center bg-black overflow-hidden pt-24 md:pt-24 lg:pt-32"
     >
       {/* Mobile-optimized Particle System */}
       <ParticleSystem />
@@ -50,7 +50,7 @@ export const HeroSection = () => {
       <div className="absolute inset-0">
         {/* Simplified golden orbs with reduced animation on mobile */}
         <motion.div
-          className="absolute top-20 left-20 w-20 h-20 md:w-40 md:h-40 bg-gradient-to-r from-[#D4C37D]/20 to-[#F5E6A3]/20 rounded-full blur-2xl"
+          className="absolute top-20 right-20 w-20 h-20 md:w-40 md:h-40 bg-gradient-to-r from-[#D4C37D]/20 to-[#F5E6A3]/20 rounded-full blur-2xl"
           style={{
             willChange: "transform",
             contain: "layout style paint",
@@ -86,25 +86,81 @@ export const HeroSection = () => {
 
         {/* Floating icons - desktop only for performance */}
         <FloatingElement className="top-1/4 right-20 text-[#D4C37D]/20">
-          <Crown className="w-16 h-16" />
+          <motion.div
+            animate={{
+              rotate: [0, 360],
+              scale: [1, 1.2, 1],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <Crown className="w-16 h-16" />
+          </motion.div>
         </FloatingElement>
 
-        <FloatingElement className="bottom-1/4 left-16 text-[#F5E6A3]/20">
-          <Gem className="w-14 h-14" />
+        <FloatingElement className="bottom-1/4 right-16 text-[#F5E6A3]/20">
+          <motion.div
+            animate={{
+              rotate: [0, -360],
+              scale: [1, 1.3, 1],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 1,
+            }}
+          >
+            <Gem className="w-14 h-14" />
+          </motion.div>
         </FloatingElement>
+
+        {/* Additional floating elements for PC/tablet */}
+        <motion.div
+          className="absolute top-1/3 left-1/4 text-[#D4C37D]/10 hidden lg:block"
+          animate={{
+            y: [-20, 20, -20],
+            rotate: [0, 180, 360],
+            scale: [0.8, 1.2, 0.8],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <Star className="w-12 h-12" />
+        </motion.div>
+
+        <motion.div
+          className="absolute bottom-1/3 left-1/3 text-[#F5E6A3]/15 hidden lg:block"
+          animate={{
+            x: [-15, 15, -15],
+            rotate: [0, -180, -360],
+            opacity: [0.1, 0.3, 0.1],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2,
+          }}
+        >
+          <Users className="w-10 h-10" />
+        </motion.div>
       </div>
 
-      {/* Main content */}
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="text-center"
-        >
+      {/* Main content - Left aligned */}
+      <div className="container mx-auto px-4 md:px-8 lg:px-12 relative z-10">
+        <div className="max-w-4xl">
           <motion.h1
-            variants={textReveal}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-tight"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-bold text-white leading-tight"
           >
             <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent">
               We Build
@@ -114,26 +170,30 @@ export const HeroSection = () => {
           </motion.h1>
 
           <motion.p
-            variants={fadeInUp}
-            className="mt-6 text-lg sm:text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto px-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+            className="mt-8 text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-300 max-w-3xl leading-relaxed"
           >
             Creating immersive gaming experiences that captivate players and
             push the boundaries of what's possible.
           </motion.p>
 
           <motion.div
-            variants={fadeInUp}
-            className="mt-8 flex justify-center px-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+            className="mt-10 flex justify-start"
           >
             <Button
               size="lg"
-              className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-slate-900 text-base md:text-lg"
+              className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-black text-lg md:text-xl px-8 py-4 md:px-10 md:py-5"
             >
               View Our Games
-              <ArrowRight className="ml-2 h-4 w-4" />
+              <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* Mobile-optimized stats section */}
         <motion.div
@@ -211,15 +271,18 @@ export const HeroSection = () => {
         </motion.div>
       </div>
 
-      {/* Mobile-optimized scroll indicator */}
+      {/* Responsive scroll indicator */}
       <motion.div
-        className="absolute bottom-4 md:bottom-8 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-8 md:bottom-12 lg:bottom-16 left-1/2 transform -translate-x-1/2"
         style={{
           willChange: "transform",
           contain: "layout style paint",
         }}
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 1.5, repeat: Infinity }}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
       >
         <div className="w-6 h-8 md:w-7 md:h-10 border-2 border-[#D4C37D]/50 rounded-full flex justify-center">
           <motion.div
