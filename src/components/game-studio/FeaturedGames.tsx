@@ -42,7 +42,14 @@ export const FeaturedGames = () => {
   return (
     <section
       id="games"
-      className="py-24 bg-gray-900 relative scroll-mt-16 mt-8 shadow-2xl"
+      className="py-24 bg-gradient-to-br from-gray-900 via-slate-900 to-gray-800 relative scroll-mt-16 mt-8 shadow-2xl"
+      style={{
+        backgroundImage: `
+          radial-gradient(circle at 20% 80%, rgba(212, 195, 125, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 80% 20%, rgba(245, 230, 163, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 40% 40%, rgba(212, 195, 125, 0.05) 0%, transparent 50%)
+        `,
+      }}
     >
       {/* Infinity pattern overlay */}
       <div className="absolute inset-0 opacity-5">
@@ -71,7 +78,7 @@ export const FeaturedGames = () => {
                 Games
               </span>
             </h2>
-            <p className="text-xl sm:text-2xl md:text-3xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
               Discover our portfolio of immersive gaming experiences, each
               crafted with passion and innovation.
             </p>

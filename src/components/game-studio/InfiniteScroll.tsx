@@ -9,7 +9,7 @@ const scrollTexts = [
 
 export const InfiniteScroll = () => {
   return (
-    <div className="relative overflow-hidden bg-white border-y border-gray-300 py-8 md:py-12 mt-8 md:mt-16">
+    <div className="relative overflow-hidden bg-white border-y border-gray-300 py-16 md:py-12 mt-12 md:mt-16">
       <motion.div
         className="flex whitespace-nowrap"
         animate={{

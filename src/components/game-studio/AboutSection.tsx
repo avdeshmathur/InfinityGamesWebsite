@@ -56,7 +56,14 @@ export const AboutSection = () => {
   return (
     <section
       id="about"
-      className="relative py-20 bg-gray-800 overflow-hidden mt-8 shadow-2xl"
+      className="relative py-20 bg-gradient-to-tr from-gray-800 via-slate-800 to-gray-700 overflow-hidden mt-8 shadow-2xl"
+      style={{
+        backgroundImage: `
+          linear-gradient(45deg, rgba(212, 195, 125, 0.08) 0%, transparent 50%),
+          radial-gradient(ellipse at center, rgba(245, 230, 163, 0.06) 0%, transparent 70%),
+          conic-gradient(from 0deg at 50% 50%, rgba(212, 195, 125, 0.04) 0%, transparent 50%, rgba(245, 230, 163, 0.04) 100%)
+        `,
+      }}
     >
       <div className="container mx-auto px-4">
         <motion.div
@@ -77,10 +84,13 @@ export const AboutSection = () => {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              About Our Game Studio
+              About{" "}
+              <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent">
+                Us
+              </span>
             </motion.h2>
             <motion.p
-              className="text-lg sm:text-xl text-gray-300 leading-relaxed"
+              className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-300 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -132,31 +142,44 @@ export const AboutSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="mt-20"
+          className="mt-20 relative"
         >
-          <h3 className="text-4xl sm:text-5xl font-bold text-white text-center mb-12">
-            Our Core Values
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {values.map((value, index) => (
-              <motion.div
-                key={index}
-                variants={staggerItem}
-                className="bg-slate-900/50 border-slate-700/50 hover:bg-slate-900/70 transition-all duration-300 h-full relative overflow-hidden group hover:border-[#D4C37D]/50 cursor-pointer"
-              >
-                <div className="p-6">
-                  <div
-                    className={`w-12 h-12 bg-gradient-to-br ${value.color} rounded-lg flex items-center justify-center mb-4`}
-                  >
-                    <value.icon className="w-6 h-6 text-slate-900" />
+          {/* Unique background for Core Values section */}
+          <div
+            className="absolute inset-0 rounded-2xl"
+            style={{
+              background: `
+                linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.6) 100%),
+                radial-gradient(circle at 30% 70%, rgba(212, 195, 125, 0.1) 0%, transparent 60%),
+                radial-gradient(circle at 70% 30%, rgba(245, 230, 163, 0.08) 0%, transparent 60%)
+              `,
+            }}
+          />
+          <div className="relative z-10 py-16 px-8">
+            <h3 className="text-4xl sm:text-5xl font-bold text-white text-center mb-12">
+              Our Core Values
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              {values.map((value, index) => (
+                <motion.div
+                  key={index}
+                  variants={staggerItem}
+                  className="bg-slate-900/50 border-slate-700/50 hover:bg-slate-900/70 transition-all duration-300 h-full relative overflow-hidden group hover:border-[#D4C37D]/50 cursor-pointer"
+                >
+                  <div className="p-6">
+                    <div
+                      className={`w-12 h-12 bg-gradient-to-br ${value.color} rounded-lg flex items-center justify-center mb-4`}
+                    >
+                      <value.icon className="w-6 h-6 text-slate-900" />
+                    </div>
+                    <h4 className="text-xl font-semibold text-white mb-2">
+                      {value.title}
+                    </h4>
+                    <p className="text-gray-400">{value.description}</p>
                   </div>
-                  <h4 className="text-xl font-semibold text-white mb-2">
-                    {value.title}
-                  </h4>
-                  <p className="text-gray-400">{value.description}</p>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>

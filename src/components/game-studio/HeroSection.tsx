@@ -41,7 +41,7 @@ export const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center bg-black overflow-hidden pt-24 md:pt-16"
+      className="relative min-h-screen flex items-center bg-black overflow-hidden pt-24 md:pt-24 lg:pt-32"
     >
       {/* Mobile-optimized Particle System */}
       <ParticleSystem />
