@@ -21,10 +21,7 @@ export const TeamSection = () => {
   return (
     <section
       id="team"
-      className="py-24 bg-slate-800 relative scroll-mt-16 rounded-t-[5rem] md:rounded-t-[7rem] -mt-16 z-40"
-      style={{
-        clipPath: "polygon(0 15%, 100% 0%, 100% 85%, 0% 100%)",
-      }}
+      className="py-24 bg-slate-800 relative scroll-mt-16 mt-8"
     >
       {/* Infinity pattern overlay */}
       <div className="absolute inset-0 opacity-5">

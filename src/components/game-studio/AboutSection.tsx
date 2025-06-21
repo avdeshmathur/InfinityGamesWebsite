@@ -56,10 +56,7 @@ export const AboutSection = () => {
   return (
     <section
       id="about"
-      className="relative py-20 bg-gray-800 overflow-hidden rounded-t-[4rem] md:rounded-t-[6rem] -mt-12 z-30"
-      style={{
-        clipPath: "polygon(0 12%, 100% 0%, 100% 88%, 0% 100%)",
-      }}
+      className="relative py-20 bg-gray-800 overflow-hidden mt-8"
     >
       <div className="container mx-auto px-4">
         <motion.div

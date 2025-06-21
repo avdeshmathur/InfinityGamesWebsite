@@ -155,19 +155,11 @@ export const HeroSection = () => {
 
       {/* Main content - Left aligned */}
       <div className="container mx-auto px-4 md:px-8 lg:px-12 relative z-10">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="max-w-4xl"
-          whileInView={{
-            x: [0, 10, 0],
-            transition: { duration: 4, repeat: Infinity, ease: "easeInOut" },
-          }}
-          viewport={{ once: false }}
-        >
+        <div className="max-w-4xl">
           <motion.h1
-            variants={textReveal}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-bold text-white leading-tight"
           >
             <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent">
@@ -178,14 +170,21 @@ export const HeroSection = () => {
           </motion.h1>
 
           <motion.p
-            variants={fadeInUp}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="mt-8 text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-300 max-w-3xl leading-relaxed"
           >
             Creating immersive gaming experiences that captivate players and
             push the boundaries of what's possible.
           </motion.p>
 
-          <motion.div variants={fadeInUp} className="mt-10 flex justify-start">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+            className="mt-10 flex justify-start"
+          >
             <Button
               size="lg"
               className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-black text-lg md:text-xl px-8 py-4 md:px-10 md:py-5"
@@ -194,7 +193,7 @@ export const HeroSection = () => {
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* Mobile-optimized stats section */}
         <motion.div

@@ -112,13 +112,7 @@ const footerLinks = {
 
 export const ContactSection = () => {
   return (
-    <section
-      id="contact"
-      className="bg-slate-900 relative scroll-mt-16 rounded-t-[6rem] md:rounded-t-[8rem] -mt-20 z-50"
-      style={{
-        clipPath: "polygon(0 18%, 100% 0%, 100% 100%, 0% 100%)",
-      }}
-    >
+    <section id="contact" className="bg-slate-900 relative scroll-mt-16 mt-8">
       {/* Infinity pattern overlay */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-20 left-20 text-[#D4C37D] text-8xl">∞</div>

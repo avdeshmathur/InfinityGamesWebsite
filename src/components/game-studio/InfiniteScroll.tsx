@@ -9,7 +9,7 @@ const scrollTexts = [
 
 export const InfiniteScroll = () => {
   return (
-    <div className="relative overflow-hidden bg-white border-y border-gray-300 py-12 mt-16">
+    <div className="relative overflow-hidden bg-white border-y border-gray-300 py-8 md:py-12 mt-8 md:mt-16">
       <motion.div
         className="flex whitespace-nowrap"
         animate={{
@@ -27,7 +27,7 @@ export const InfiniteScroll = () => {
         {/* First set */}
         {scrollTexts.map((text, index) => (
           <div key={`first-${index}`} className="flex items-center">
-            <span className="text-4xl md:text-6xl font-bold text-black mx-8 md:mx-16">
+            <span className="text-5xl md:text-6xl lg:text-7xl font-bold text-black mx-6 md:mx-16">
               {text}
             </span>
             <div className="w-4 h-4 bg-black rounded-full mx-8 md:mx-16" />
