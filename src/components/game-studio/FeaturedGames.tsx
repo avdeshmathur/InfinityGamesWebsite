@@ -40,10 +40,7 @@ const statusLabels = {
 
 export const FeaturedGames = () => {
   return (
-    <section
-      id="games"
-      className="py-24 bg-gradient-to-b from-slate-900 to-slate-800 relative scroll-mt-16"
-    >
+    <section id="games" className="py-24 bg-gray-900 relative scroll-mt-16">
       {/* Infinity pattern overlay */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-20 left-20 text-[#D4C37D] text-8xl">∞</div>
@@ -101,7 +98,7 @@ export const FeaturedGames = () => {
                     "1": "/games/smash-n-collect",
                     "2": "/games/hop-jam",
                     "3": "/games/game3",
-                    "4": "/games/game4"
+                    "4": "/games/game4",
                   };
                   const route = gameRoutes[game.id as keyof typeof gameRoutes];
                   if (route) {

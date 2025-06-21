@@ -41,7 +41,7 @@ export const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden pt-16"
+      className="relative min-h-screen flex items-center bg-black overflow-hidden pt-16"
     >
       {/* Mobile-optimized Particle System */}
       <ParticleSystem />
@@ -50,7 +50,7 @@ export const HeroSection = () => {
       <div className="absolute inset-0">
         {/* Simplified golden orbs with reduced animation on mobile */}
         <motion.div
-          className="absolute top-20 left-20 w-20 h-20 md:w-40 md:h-40 bg-gradient-to-r from-[#D4C37D]/20 to-[#F5E6A3]/20 rounded-full blur-2xl"
+          className="absolute top-20 right-20 w-20 h-20 md:w-40 md:h-40 bg-gradient-to-r from-[#D4C37D]/20 to-[#F5E6A3]/20 rounded-full blur-2xl"
           style={{
             willChange: "transform",
             contain: "layout style paint",
@@ -89,22 +89,22 @@ export const HeroSection = () => {
           <Crown className="w-16 h-16" />
         </FloatingElement>
 
-        <FloatingElement className="bottom-1/4 left-16 text-[#F5E6A3]/20">
+        <FloatingElement className="bottom-1/4 right-16 text-[#F5E6A3]/20">
           <Gem className="w-14 h-14" />
         </FloatingElement>
       </div>
 
-      {/* Main content */}
-      <div className="container mx-auto px-4 relative z-10">
+      {/* Main content - Left aligned */}
+      <div className="container mx-auto px-4 md:px-8 lg:px-12 relative z-10">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
-          className="text-center"
+          className="max-w-4xl"
         >
           <motion.h1
             variants={textReveal}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-tight"
+            className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-bold text-white leading-tight"
           >
             <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent">
               We Build
@@ -115,22 +115,19 @@ export const HeroSection = () => {
 
           <motion.p
             variants={fadeInUp}
-            className="mt-6 text-lg sm:text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto px-4"
+            className="mt-8 text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-300 max-w-3xl leading-relaxed"
           >
             Creating immersive gaming experiences that captivate players and
             push the boundaries of what's possible.
           </motion.p>
 
-          <motion.div
-            variants={fadeInUp}
-            className="mt-8 flex justify-center px-4"
-          >
+          <motion.div variants={fadeInUp} className="mt-10 flex justify-start">
             <Button
               size="lg"
-              className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-slate-900 text-base md:text-lg"
+              className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-black text-lg md:text-xl px-8 py-4 md:px-10 md:py-5"
             >
               View Our Games
-              <ArrowRight className="ml-2 h-4 w-4" />
+              <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </motion.div>
         </motion.div>
