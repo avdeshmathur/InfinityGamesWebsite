@@ -40,7 +40,13 @@ const statusLabels = {
 
 export const FeaturedGames = () => {
   return (
-    <section id="games" className="py-24 bg-gray-900 relative scroll-mt-16">
+    <section
+      id="games"
+      className="py-24 bg-gray-900 relative scroll-mt-16 rounded-t-[3rem] md:rounded-t-[5rem] -mt-8 z-20"
+      style={{
+        clipPath: "polygon(0 8%, 100% 0%, 100% 100%, 0% 100%)",
+      }}
+    >
       {/* Infinity pattern overlay */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-20 left-20 text-[#D4C37D] text-8xl">∞</div>
@@ -68,7 +74,7 @@ export const FeaturedGames = () => {
                 Games
               </span>
             </h2>
-            <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto">
+            <p className="text-xl sm:text-2xl md:text-3xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
               Discover our portfolio of immersive gaming experiences, each
               crafted with passion and innovation.
             </p>

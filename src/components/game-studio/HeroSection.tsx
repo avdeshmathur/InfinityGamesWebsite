@@ -41,7 +41,7 @@ export const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center bg-black overflow-hidden pt-16"
+      className="relative min-h-screen flex items-center bg-black overflow-hidden pt-24 md:pt-16"
     >
       {/* Mobile-optimized Particle System */}
       <ParticleSystem />
@@ -101,6 +101,11 @@ export const HeroSection = () => {
           initial="hidden"
           animate="visible"
           className="max-w-4xl"
+          whileInView={{
+            x: [0, 10, 0],
+            transition: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+          }}
+          viewport={{ once: false }}
         >
           <motion.h1
             variants={textReveal}
@@ -208,15 +213,18 @@ export const HeroSection = () => {
         </motion.div>
       </div>
 
-      {/* Mobile-optimized scroll indicator */}
+      {/* Responsive scroll indicator */}
       <motion.div
-        className="absolute bottom-4 md:bottom-8 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-8 md:bottom-12 lg:bottom-16 left-1/2 transform -translate-x-1/2"
         style={{
           willChange: "transform",
           contain: "layout style paint",
         }}
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 1.5, repeat: Infinity }}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
       >
         <div className="w-6 h-8 md:w-7 md:h-10 border-2 border-[#D4C37D]/50 rounded-full flex justify-center">
           <motion.div

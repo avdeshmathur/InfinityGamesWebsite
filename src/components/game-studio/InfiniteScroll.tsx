@@ -9,7 +9,7 @@ const scrollTexts = [
 
 export const InfiniteScroll = () => {
   return (
-    <div className="relative overflow-hidden bg-black border-y border-[#D4C37D]/30 py-12 mt-16">
+    <div className="relative overflow-hidden bg-white border-y border-gray-300 py-12 mt-16">
       <motion.div
         className="flex whitespace-nowrap"
         animate={{
@@ -27,10 +27,10 @@ export const InfiniteScroll = () => {
         {/* First set */}
         {scrollTexts.map((text, index) => (
           <div key={`first-${index}`} className="flex items-center">
-            <span className="text-4xl md:text-6xl font-bold text-[#D4C37D] mx-8 md:mx-16">
+            <span className="text-4xl md:text-6xl font-bold text-black mx-8 md:mx-16">
               {text}
             </span>
-            <div className="w-4 h-4 bg-[#D4C37D] rounded-full mx-8 md:mx-16" />
+            <div className="w-4 h-4 bg-black rounded-full mx-8 md:mx-16" />
           </div>
         ))}
 
@@ -56,8 +56,8 @@ export const InfiniteScroll = () => {
       </motion.div>
 
       {/* Gradient overlays for fade effect */}
-      <div className="absolute top-0 left-0 bottom-0 w-32 bg-gradient-to-r from-black to-transparent z-10" />
-      <div className="absolute top-0 right-0 bottom-0 w-32 bg-gradient-to-l from-black to-transparent z-10" />
+      <div className="absolute top-0 left-0 bottom-0 w-32 bg-gradient-to-r from-white to-transparent z-10" />
+      <div className="absolute top-0 right-0 bottom-0 w-32 bg-gradient-to-l from-white to-transparent z-10" />
     </div>
   );
 };
