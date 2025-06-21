@@ -65,6 +65,13 @@ export const AboutSection = () => {
         `,
       }}
     >
+      {/* Cool corner overlap effect */}
+      <div
+        className="absolute -top-8 left-0 right-0 h-16 bg-gray-800"
+        style={{
+          clipPath: "polygon(0 100%, 8% 0%, 92% 0%, 100% 100%)",
+        }}
+      />
       <div className="container mx-auto px-4">
         <motion.div
           variants={staggerContainer}
@@ -157,7 +164,10 @@ export const AboutSection = () => {
           />
           <div className="relative z-10 py-16 px-8">
             <h3 className="text-4xl sm:text-5xl font-bold text-white text-center mb-12">
-              Our Core Values
+              Our{" "}
+              <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent">
+                Core Values
+              </span>
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
               {values.map((value, index) => (
