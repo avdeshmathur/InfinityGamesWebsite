@@ -47,11 +47,11 @@ const contactInfo = [
 ];
 
 const socialLinks = [
-  { 
-    icon: Twitter, 
-    label: "Twitter", 
-    href: "https://x.com/Devs_InfinityGS", 
-    color: "hover:text-blue-400" 
+  {
+    icon: Twitter,
+    label: "Twitter",
+    href: "https://x.com/Devs_InfinityGS",
+    color: "hover:text-blue-400",
   },
   {
     icon: Linkedin,
@@ -87,9 +87,21 @@ const footerLinks = {
     { name: "Press Kit", href: "#" },
   ],
   Support: [
-    { name: "Help Center", href: "https://discord.com/channels/1381878410690691103/1382587897684689010", isExternal: true },
-    { name: "Community", href: "https://discord.gg/CdEQ6gpmrA", isExternal: true },
-    { name: "Bug Reports", href: "https://discord.com/channels/1381878410690691103/1381880142086803466", isExternal: true },
+    {
+      name: "Help Center",
+      href: "https://discord.com/channels/1381878410690691103/1382587897684689010",
+      isExternal: true,
+    },
+    {
+      name: "Community",
+      href: "https://discord.gg/CdEQ6gpmrA",
+      isExternal: true,
+    },
+    {
+      name: "Bug Reports",
+      href: "https://discord.com/channels/1381878410690691103/1381880142086803466",
+      isExternal: true,
+    },
   ],
   Legal: [
     { name: "Privacy Policy", href: "/privacy-policy", isExternal: true },
@@ -100,7 +112,13 @@ const footerLinks = {
 
 export const ContactSection = () => {
   return (
-    <section id="contact" className="bg-slate-900 relative scroll-mt-16">
+    <section
+      id="contact"
+      className="bg-slate-900 relative scroll-mt-16 rounded-t-[6rem] md:rounded-t-[8rem] -mt-20 z-50"
+      style={{
+        clipPath: "polygon(0 18%, 100% 0%, 100% 100%, 0% 100%)",
+      }}
+    >
       {/* Infinity pattern overlay */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-20 left-20 text-[#D4C37D] text-8xl">∞</div>
@@ -151,9 +169,12 @@ export const ContactSection = () => {
                   whileHover={{ scale: 1.05, y: -5 }}
                   className="group"
                 >
-                  <Card 
+                  <Card
                     className="bg-slate-800/50 border-slate-700/50 hover:bg-slate-800/70 transition-all duration-300 h-full hover:border-[#D4C37D]/30 cursor-pointer relative overflow-hidden group"
-                    onClick={() => item.href && window.open(item.href, '_blank', 'noopener,noreferrer')}
+                    onClick={() =>
+                      item.href &&
+                      window.open(item.href, "_blank", "noopener,noreferrer")
+                    }
                   >
                     {/* Glow effect on hover */}
                     <motion.div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
@@ -251,7 +272,12 @@ export const ContactSection = () => {
                 <Button
                   size="lg"
                   className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0 px-8 py-3 font-semibold"
-                  onClick={() => window.open('mailto:contactinfinitygamesstudio@gmail.com', '_blank')}
+                  onClick={() =>
+                    window.open(
+                      "mailto:contactinfinitygamesstudio@gmail.com",
+                      "_blank",
+                    )
+                  }
                 >
                   <Mail className="w-5 h-5 mr-2" />
                   Send us a Message

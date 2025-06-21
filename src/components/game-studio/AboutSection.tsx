@@ -12,11 +12,7 @@ import {
   Star,
   Crown,
 } from "lucide-react";
-import {
-  staggerContainer,
-  staggerItem,
-  fadeInUp,
-} from "@/lib/animations";
+import { staggerContainer, staggerItem, fadeInUp } from "@/lib/animations";
 
 const values = [
   {
@@ -60,7 +56,10 @@ export const AboutSection = () => {
   return (
     <section
       id="about"
-      className="relative py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden"
+      className="relative py-20 bg-gray-800 overflow-hidden rounded-t-[4rem] md:rounded-t-[6rem] -mt-12 z-30"
+      style={{
+        clipPath: "polygon(0 12%, 100% 0%, 100% 88%, 0% 100%)",
+      }}
     >
       <div className="container mx-auto px-4">
         <motion.div
@@ -70,8 +69,11 @@ export const AboutSection = () => {
           viewport={{ once: true }}
           className="grid grid-cols-1 gap-12 items-center"
         >
-          <motion.div variants={fadeInUp} className="space-y-6 max-w-3xl mx-auto">
-            <motion.h2 
+          <motion.div
+            variants={fadeInUp}
+            className="space-y-6 max-w-3xl mx-auto"
+          >
+            <motion.h2
               className="text-5xl sm:text-6xl font-bold text-white"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -80,7 +82,7 @@ export const AboutSection = () => {
             >
               About Our Game Studio
             </motion.h2>
-            <motion.p 
+            <motion.p
               className="text-lg sm:text-xl text-gray-300 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -98,14 +100,12 @@ export const AboutSection = () => {
                   key={index}
                   variants={staggerItem}
                   className="text-center p-6 bg-slate-900/80 rounded-xl border border-[#D4C37D]/20 relative overflow-hidden group hover:bg-slate-900/90 transition-colors duration-300"
-                  whileHover={{ 
+                  whileHover={{
                     y: -5,
-                    transition: { duration: 0.2 }
+                    transition: { duration: 0.2 },
                   }}
                 >
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  />
+                  <motion.div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <motion.div
                     className="text-2xl font-bold text-[#D4C37D] mb-2"
                     initial={{ opacity: 0, scale: 0.8 }}
@@ -148,7 +148,9 @@ export const AboutSection = () => {
                 className="bg-slate-900/50 border-slate-700/50 hover:bg-slate-900/70 transition-all duration-300 h-full relative overflow-hidden group hover:border-[#D4C37D]/50 cursor-pointer"
               >
                 <div className="p-6">
-                  <div className={`w-12 h-12 bg-gradient-to-br ${value.color} rounded-lg flex items-center justify-center mb-4`}>
+                  <div
+                    className={`w-12 h-12 bg-gradient-to-br ${value.color} rounded-lg flex items-center justify-center mb-4`}
+                  >
                     <value.icon className="w-6 h-6 text-slate-900" />
                   </div>
                   <h4 className="text-xl font-semibold text-white mb-2">

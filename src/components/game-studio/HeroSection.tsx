@@ -86,12 +86,71 @@ export const HeroSection = () => {
 
         {/* Floating icons - desktop only for performance */}
         <FloatingElement className="top-1/4 right-20 text-[#D4C37D]/20">
-          <Crown className="w-16 h-16" />
+          <motion.div
+            animate={{
+              rotate: [0, 360],
+              scale: [1, 1.2, 1],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <Crown className="w-16 h-16" />
+          </motion.div>
         </FloatingElement>
 
         <FloatingElement className="bottom-1/4 right-16 text-[#F5E6A3]/20">
-          <Gem className="w-14 h-14" />
+          <motion.div
+            animate={{
+              rotate: [0, -360],
+              scale: [1, 1.3, 1],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 1,
+            }}
+          >
+            <Gem className="w-14 h-14" />
+          </motion.div>
         </FloatingElement>
+
+        {/* Additional floating elements for PC/tablet */}
+        <motion.div
+          className="absolute top-1/3 left-1/4 text-[#D4C37D]/10 hidden lg:block"
+          animate={{
+            y: [-20, 20, -20],
+            rotate: [0, 180, 360],
+            scale: [0.8, 1.2, 0.8],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <Star className="w-12 h-12" />
+        </motion.div>
+
+        <motion.div
+          className="absolute bottom-1/3 left-1/3 text-[#F5E6A3]/15 hidden lg:block"
+          animate={{
+            x: [-15, 15, -15],
+            rotate: [0, -180, -360],
+            opacity: [0.1, 0.3, 0.1],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2,
+          }}
+        >
+          <Users className="w-10 h-10" />
+        </motion.div>
       </div>
 
       {/* Main content - Left aligned */}

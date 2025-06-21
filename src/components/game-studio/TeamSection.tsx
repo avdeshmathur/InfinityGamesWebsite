@@ -21,7 +21,10 @@ export const TeamSection = () => {
   return (
     <section
       id="team"
-      className="py-24 bg-gradient-to-b from-slate-800 to-slate-900 relative scroll-mt-16"
+      className="py-24 bg-slate-800 relative scroll-mt-16 rounded-t-[5rem] md:rounded-t-[7rem] -mt-16 z-40"
+      style={{
+        clipPath: "polygon(0 15%, 100% 0%, 100% 85%, 0% 100%)",
+      }}
     >
       {/* Infinity pattern overlay */}
       <div className="absolute inset-0 opacity-5">
@@ -141,7 +144,8 @@ export const TeamSection = () => {
                     <div className="flex items-center gap-3">
                       {Object.entries(member.social).map(([platform, url]) => {
                         if (!url) return null;
-                        const Icon = socialIcons[platform as keyof typeof socialIcons];
+                        const Icon =
+                          socialIcons[platform as keyof typeof socialIcons];
                         if (!Icon) return null;
                         return (
                           <motion.a
