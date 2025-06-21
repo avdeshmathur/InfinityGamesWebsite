@@ -113,7 +113,7 @@ export const Navigation = () => {
               }}
             >
               <div className="w-10 h-10 rounded-lg shadow-md bg-[#D4C37D] flex items-center justify-center">
-                <Infinity className="w-6 h-6 text-slate-900" />
+                <img src="/logo.png" alt="Infinity Games Logo" className="w-6 h-6" />
               </div>
               <span className="text-xl font-bold text-white">
                 Infinity Games
@@ -141,10 +141,6 @@ export const Navigation = () => {
                   {item.label}
                 </motion.button>
               ))}
-              {/* Logo (Top Right) */}
-              <div className="w-8 h-8 rounded-lg shadow-md bg-[#D4C37D] flex items-center justify-center ml-6">
-                <Infinity className="w-4 h-4 text-slate-900" />
-              </div>
             </div>
 
             {/* Mobile Menu Button - Optimized */}
