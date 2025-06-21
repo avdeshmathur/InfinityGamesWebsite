@@ -23,13 +23,6 @@ export const TeamSection = () => {
       id="team"
       className="py-24 bg-slate-800 relative scroll-mt-16 mt-8 shadow-2xl"
     >
-      {/* Cool corner overlap effect */}
-      <div
-        className="absolute -top-8 left-0 right-0 h-16 bg-slate-800"
-        style={{
-          clipPath: "polygon(0 100%, 12% 0%, 88% 0%, 100% 100%)",
-        }}
-      />
       {/* Infinity pattern overlay */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-20 left-20 text-[#D4C37D] text-8xl">∞</div>

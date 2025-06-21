@@ -85,7 +85,7 @@ export const FeaturedGames = () => {
                 Games
               </span>
             </h2>
-            <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto">
               Discover our portfolio of immersive gaming experiences, each
               crafted with passion and innovation.
             </p>

@@ -13,7 +13,7 @@ export const InfiniteScroll = () => {
       <motion.div
         className="flex whitespace-nowrap"
         animate={{
-          x: [-1200, -2400],
+          x: [0, -1200],
         }}
         transition={{
           x: {

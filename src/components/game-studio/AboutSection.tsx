@@ -82,7 +82,7 @@ export const AboutSection = () => {
         >
           <motion.div
             variants={fadeInUp}
-            className="space-y-6 max-w-3xl mx-auto"
+            className="space-y-6 max-w-3xl mx-auto text-center"
           >
             <motion.h2
               className="text-5xl sm:text-6xl font-bold text-white"
@@ -97,7 +97,7 @@ export const AboutSection = () => {
               </span>
             </motion.h2>
             <motion.p
-              className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-300 leading-relaxed"
+              className="text-lg sm:text-xl text-gray-300 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
