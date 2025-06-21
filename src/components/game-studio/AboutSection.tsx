@@ -149,47 +149,34 @@ export const AboutSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="mt-20 relative"
+          className="mt-20"
         >
-          {/* Unique background for Core Values section */}
-          <div
-            className="absolute inset-0 rounded-2xl"
-            style={{
-              background: `
-                linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.6) 100%),
-                radial-gradient(circle at 30% 70%, rgba(212, 195, 125, 0.1) 0%, transparent 60%),
-                radial-gradient(circle at 70% 30%, rgba(245, 230, 163, 0.08) 0%, transparent 60%)
-              `,
-            }}
-          />
-          <div className="relative z-10 py-16 px-8">
-            <h3 className="text-4xl sm:text-5xl font-bold text-white text-center mb-12">
-              Our{" "}
-              <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent">
-                Core Values
-              </span>
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              {values.map((value, index) => (
-                <motion.div
-                  key={index}
-                  variants={staggerItem}
-                  className="bg-slate-900/50 border-slate-700/50 hover:bg-slate-900/70 transition-all duration-300 h-full relative overflow-hidden group hover:border-[#D4C37D]/50 cursor-pointer"
-                >
-                  <div className="p-6">
-                    <div
-                      className={`w-12 h-12 bg-gradient-to-br ${value.color} rounded-lg flex items-center justify-center mb-4`}
-                    >
-                      <value.icon className="w-6 h-6 text-slate-900" />
-                    </div>
-                    <h4 className="text-xl font-semibold text-white mb-2">
-                      {value.title}
-                    </h4>
-                    <p className="text-gray-400">{value.description}</p>
+          <h3 className="text-4xl sm:text-5xl font-bold text-white text-center mb-12">
+            Our{" "}
+            <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent">
+              Core Values
+            </span>
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {values.map((value, index) => (
+              <motion.div
+                key={index}
+                variants={staggerItem}
+                className="bg-slate-900/50 border-slate-700/50 hover:bg-slate-900/70 transition-all duration-300 h-full relative overflow-hidden group hover:border-[#D4C37D]/50 cursor-pointer"
+              >
+                <div className="p-6">
+                  <div
+                    className={`w-12 h-12 bg-gradient-to-br ${value.color} rounded-lg flex items-center justify-center mb-4`}
+                  >
+                    <value.icon className="w-6 h-6 text-slate-900" />
                   </div>
-                </motion.div>
-              ))}
-            </div>
+                  <h4 className="text-xl font-semibold text-white mb-2">
+                    {value.title}
+                  </h4>
+                  <p className="text-gray-400">{value.description}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </motion.div>
       </div>
