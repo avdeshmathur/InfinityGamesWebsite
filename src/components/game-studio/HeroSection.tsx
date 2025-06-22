@@ -162,34 +162,47 @@ export const HeroSection = () => {
         </motion.div>
       </div>
 
-      {/* Main content - Left aligned */}
+      {/* Main content - Split layout */}
       <div className="container mx-auto px-4 md:px-8 lg:px-12 relative z-10">
-        <div className="max-w-4xl">
-          <AnimatedHeroText />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          {/* Left side - Text content */}
+          <div className="max-w-4xl">
+            <AnimatedHeroText onWordChange={handleWordChange} />
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="mt-6 text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-300 max-w-3xl leading-relaxed"
-          >
-            Creating immersive gaming experiences that captivate players and
-            push the boundaries of what's possible.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="mt-8 flex justify-start"
-          >
-            <Button
-              size="lg"
-              className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-black text-lg md:text-xl px-8 py-4 md:px-10 md:py-5"
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+              className="mt-6 text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-300 max-w-3xl leading-relaxed"
             >
-              View Our Games
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
+              Creating immersive gaming experiences that captivate players and
+              push the boundaries of what's possible.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+              className="mt-8 flex justify-start"
+            >
+              <Button
+                size="lg"
+                className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-black text-lg md:text-xl px-8 py-4 md:px-10 md:py-5"
+              >
+                View Our Games
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </motion.div>
+          </div>
+
+          {/* Right side - Dynamic images */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
+            className="hidden lg:block h-96 xl:h-[500px]"
+          >
+            <HeroImages currentWord={currentWord} />
           </motion.div>
         </div>
 
