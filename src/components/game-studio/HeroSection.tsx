@@ -168,21 +168,6 @@ export const HeroSection = () => {
           {/* Left side - Text content */}
           <div className="max-w-4xl">
             <AnimatedHeroText onWordChange={handleWordChange} />
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-              className="mt-8 flex justify-start"
-            >
-              <Button
-                size="lg"
-                className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-black text-lg md:text-xl px-8 py-4 md:px-10 md:py-5"
-              >
-                View Our Games
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </motion.div>
           </div>
 
           {/* Right side - Dynamic images */}
@@ -190,7 +175,7 @@ export const HeroSection = () => {
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-            className="hidden lg:block h-full"
+            className="h-full"
           >
             <HeroImages currentWord={currentWord} />
           </motion.div>
