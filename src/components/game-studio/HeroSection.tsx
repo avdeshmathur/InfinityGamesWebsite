@@ -169,16 +169,6 @@ export const HeroSection = () => {
           <div className="max-w-4xl">
             <AnimatedHeroText onWordChange={handleWordChange} />
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-              className="mt-6 text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-300 max-w-3xl leading-relaxed"
-            >
-              Creating immersive gaming experiences that captivate players and
-              push the boundaries of what's possible.
-            </motion.p>
-
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
