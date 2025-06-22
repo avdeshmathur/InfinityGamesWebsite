@@ -40,6 +40,12 @@ const FloatingElement = ({
 );
 
 export const HeroSection = () => {
+  const [currentWord, setCurrentWord] = useState("Great");
+
+  const handleWordChange = (word: string) => {
+    setCurrentWord(word);
+  };
+
   return (
     <section
       id="hero"
