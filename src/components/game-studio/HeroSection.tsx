@@ -9,6 +9,7 @@ import {
 } from "@/lib/animations";
 import { ParticleSystem } from "./ParticleSystem";
 import { AnimatedCounter } from "./AnimatedCounter";
+import { AnimatedHeroText } from "./AnimatedHeroText";
 
 // Mobile-optimized floating component
 const FloatingElement = ({
