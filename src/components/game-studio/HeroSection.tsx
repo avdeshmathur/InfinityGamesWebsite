@@ -157,18 +157,7 @@ export const HeroSection = () => {
       {/* Main content - Left aligned */}
       <div className="container mx-auto px-4 md:px-8 lg:px-12 relative z-10">
         <div className="max-w-4xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-bold text-white leading-tight"
-          >
-            <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent">
-              We Build
-            </span>
-            <br />
-            <span className="text-white">Great Games</span>
-          </motion.h1>
+          <AnimatedHeroText />
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
