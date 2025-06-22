@@ -173,7 +173,7 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="mt-10 flex justify-start"
+            className="mt-8 flex justify-start"
           >
             <Button
               size="lg"
