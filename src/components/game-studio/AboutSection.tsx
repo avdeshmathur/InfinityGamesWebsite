@@ -56,22 +56,8 @@ export const AboutSection = () => {
   return (
     <section
       id="about"
-      className="relative py-20 bg-gradient-to-tr from-gray-800 via-slate-800 to-gray-700 overflow-hidden mt-8 shadow-2xl"
-      style={{
-        backgroundImage: `
-          linear-gradient(45deg, rgba(212, 195, 125, 0.08) 0%, transparent 50%),
-          radial-gradient(ellipse at center, rgba(245, 230, 163, 0.06) 0%, transparent 70%),
-          conic-gradient(from 0deg at 50% 50%, rgba(212, 195, 125, 0.04) 0%, transparent 50%, rgba(245, 230, 163, 0.04) 100%)
-        `,
-      }}
+      className="relative py-20 bg-black overflow-hidden mt-8"
     >
-      {/* Cool corner overlap effect */}
-      <div
-        className="absolute -top-8 left-0 right-0 h-16 bg-gray-800"
-        style={{
-          clipPath: "polygon(0 100%, 8% 0%, 92% 0%, 100% 100%)",
-        }}
-      />
       <div className="container mx-auto px-4">
         <motion.div
           variants={staggerContainer}

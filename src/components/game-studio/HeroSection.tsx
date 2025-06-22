@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Crown, Gem, Users, Star } from "lucide-react";
+import { useState } from "react";
+import { Crown, Gem, Users, Star } from "lucide-react";
 import {
   fadeInUp,
   textReveal,
@@ -9,6 +9,8 @@ import {
 } from "@/lib/animations";
 import { ParticleSystem } from "./ParticleSystem";
 import { AnimatedCounter } from "./AnimatedCounter";
+import { AnimatedHeroText } from "./AnimatedHeroText";
+import { HeroImages } from "./HeroImages";
 
 // Mobile-optimized floating component
 const FloatingElement = ({
@@ -38,6 +40,12 @@ const FloatingElement = ({
 );
 
 export const HeroSection = () => {
+  const [currentWord, setCurrentWord] = useState("Great");
+
+  const handleWordChange = (word: string) => {
+    setCurrentWord(word);
+  };
+
   return (
     <section
       id="hero"
@@ -153,45 +161,22 @@ export const HeroSection = () => {
         </motion.div>
       </div>
 
-      {/* Main content - Left aligned */}
+      {/* Main content - Split layout */}
       <div className="container mx-auto px-4 md:px-8 lg:px-12 relative z-10">
-        <div className="max-w-4xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-bold text-white leading-tight"
-          >
-            <span className="bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D] bg-clip-text text-transparent">
-              We Build
-            </span>
-            <br />
-            <span className="text-white">Great Games</span>
-          </motion.h1>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          {/* Left side - Text content */}
+          <div className="max-w-4xl">
+            <AnimatedHeroText onWordChange={handleWordChange} />
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="mt-8 text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-300 max-w-3xl leading-relaxed"
-          >
-            Creating immersive gaming experiences that captivate players and
-            push the boundaries of what's possible.
-          </motion.p>
-
+          {/* Right side - Dynamic images */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="mt-10 flex justify-start"
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
+            className="h-full"
           >
-            <Button
-              size="lg"
-              className="bg-[#D4C37D] hover:bg-[#F5E6A3] text-black text-lg md:text-xl px-8 py-4 md:px-10 md:py-5"
-            >
-              View Our Games
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
+            <HeroImages currentWord={currentWord} />
           </motion.div>
         </div>
 
