@@ -10,6 +10,7 @@ import {
 import { ParticleSystem } from "./ParticleSystem";
 import { AnimatedCounter } from "./AnimatedCounter";
 import { AnimatedHeroText } from "./AnimatedHeroText";
+import { HeroImages } from "./HeroImages";
 
 // Mobile-optimized floating component
 const FloatingElement = ({
