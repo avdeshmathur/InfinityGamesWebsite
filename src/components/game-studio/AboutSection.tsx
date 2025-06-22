@@ -58,13 +58,6 @@ export const AboutSection = () => {
       id="about"
       className="relative py-20 bg-black overflow-hidden mt-8"
     >
-      {/* Cool corner overlap effect */}
-      <div
-        className="absolute -top-8 left-0 right-0 h-16 bg-gray-800"
-        style={{
-          clipPath: "polygon(0 100%, 8% 0%, 92% 0%, 100% 100%)",
-        }}
-      />
       <div className="container mx-auto px-4">
         <motion.div
           variants={staggerContainer}
