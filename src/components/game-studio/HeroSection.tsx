@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Crown, Gem, Users, Star } from "lucide-react";
+import { Crown, Gem, Users, Star } from "lucide-react";
 import {
   fadeInUp,
   textReveal,
