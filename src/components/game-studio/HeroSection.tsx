@@ -189,8 +189,8 @@ export const HeroSection = () => {
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
-            className="hidden lg:block h-96 xl:h-[500px]"
+            transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
+            className="hidden lg:block h-full"
           >
             <HeroImages currentWord={currentWord} />
           </motion.div>
