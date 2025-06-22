@@ -163,7 +163,7 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="mt-8 text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-300 max-w-3xl leading-relaxed"
+            className="mt-6 text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-300 max-w-3xl leading-relaxed"
           >
             Creating immersive gaming experiences that captivate players and
             push the boundaries of what's possible.
