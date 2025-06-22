@@ -3,10 +3,10 @@ import { useState, useEffect } from "react";
 
 const animatedWords = [
   { word: "Great", color: "from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D]" },
-  { word: "Beautiful", color: "from-[#FFB6C1] via-[#FFC0CB] to-[#FFB6C1]" },
-  { word: "Fun", color: "from-[#00FF00] via-[#32CD32] to-[#00FF00]" },
-  { word: "Epic", color: "from-[#FF4500] via-[#FF6347] to-[#FF4500]" },
-  { word: "Creative", color: "from-[#8A2BE2] via-[#9370DB] to-[#8A2BE2]" },
+  { word: "Beautiful", color: "from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D]" },
+  { word: "Fun", color: "from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D]" },
+  { word: "Epic", color: "from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D]" },
+  { word: "Creative", color: "from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D]" },
 ];
 
 export const AnimatedHeroText = ({
