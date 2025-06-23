@@ -408,21 +408,6 @@ export const HeroSection = () => {
                 </motion.div>
               ))}
             </motion.div>
-
-            <div className="mb-10">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-tight text-white text-center lg:text-left">
-                <span className="block">We Make</span>
-                <motion.span
-                  className="block text-transparent bg-clip-text bg-gradient-to-r from-[#F5E6A3] via-[#D4C37D] to-[#F5E6A3]"
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1 }}
-                >
-                  Great
-                </motion.span>
-                <span className="block">Games</span>
-              </h1>
-            </div>
           </div>
 
           {/* Right side - Phone mockups */}
