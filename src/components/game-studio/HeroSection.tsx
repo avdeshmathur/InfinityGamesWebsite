@@ -1,30 +1,106 @@
-import { motion } from "framer-motion";
-import { Crown, Gem, Users, Star, GamepadIcon, Sparkles } from "lucide-react";
-import { fadeInUp, staggerContainer, staggerItem } from "@/lib/animations";
+import {
+  motion,
+  useMotionValue,
+  useTransform,
+  AnimatePresence,
+} from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import {
+  Gamepad2,
+  Download,
+  Play,
+  Star,
+  Crown,
+  Zap,
+  Trophy,
+  Users,
+  ChevronDown,
+  Sparkles,
+  Target,
+  Shield,
+  Swords,
+} from "lucide-react";
 import { ParticleSystem } from "./ParticleSystem";
 import { AnimatedCounter } from "./AnimatedCounter";
-import { AnimatedHeroText } from "./AnimatedHeroText";
 
-// Enhanced floating component with more dynamic animations
-const FloatingElement = ({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) => (
+// Gaming achievement badges
+const achievements = [
+  {
+    icon: Crown,
+    label: "25+ Awards",
+    value: "25+",
+    color: "from-yellow-400 to-orange-500",
+  },
+  {
+    icon: Users,
+    label: "50M+ Players",
+    value: "50M+",
+    color: "from-blue-400 to-purple-500",
+  },
+  {
+    icon: Star,
+    label: "4.8★ Rating",
+    value: "4.8",
+    color: "from-pink-400 to-red-500",
+  },
+  {
+    icon: Trophy,
+    label: "Top Charts",
+    value: "#1",
+    color: "from-green-400 to-teal-500",
+  },
+];
+
+// Floating game elements
+const gameElements = [
+  {
+    icon: Shield,
+    position: "top-20 left-20",
+    delay: 0,
+    color: "text-blue-400",
+  },
+  {
+    icon: Swords,
+    position: "top-32 right-32",
+    delay: 1,
+    color: "text-red-400",
+  },
+  {
+    icon: Target,
+    position: "bottom-40 left-40",
+    delay: 2,
+    color: "text-green-400",
+  },
+  {
+    icon: Zap,
+    position: "bottom-60 right-20",
+    delay: 3,
+    color: "text-yellow-400",
+  },
+  {
+    icon: Sparkles,
+    position: "top-1/2 left-16",
+    delay: 4,
+    color: "text-purple-400",
+  },
+  {
+    icon: Trophy,
+    position: "top-1/3 right-16",
+    delay: 5,
+    color: "text-pink-400",
+  },
+];
+
+// Animated floating element component
+const FloatingGameElement = ({ icon: Icon, position, delay, color }: any) => (
   <motion.div
-    className={`absolute ${className} hidden md:block`}
-    style={{
-      willChange: "transform",
-      contain: "layout style paint",
-    }}
+    className={`absolute ${position} hidden lg:block pointer-events-none`}
+    initial={{ opacity: 0, scale: 0, rotate: -180 }}
     animate={{
-      y: [-20, 20, -20],
-      rotate: [0, 360],
+      opacity: [0.3, 0.7, 0.3],
       scale: [0.8, 1.2, 0.8],
+      rotate: [0, 360],
+      y: [-20, 20, -20],
     }}
     transition={{
       duration: 6,
@@ -33,266 +109,446 @@ const FloatingElement = ({
       delay,
     }}
   >
-    {children}
+    <div className={`${color} drop-shadow-lg filter`}>
+      <Icon className="w-8 h-8" />
+    </div>
+  </motion.div>
+);
+
+// Neon text component
+const NeonText = ({ children, className = "", delay = 0 }: any) => (
+  <motion.div
+    initial={{ opacity: 0, y: 50 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.8, delay }}
+    className={`relative ${className}`}
+  >
+    <motion.div
+      className="absolute inset-0 blur-sm"
+      animate={{
+        opacity: [0.5, 1, 0.5],
+      }}
+      transition={{
+        duration: 2,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+    >
+      {children}
+    </motion.div>
+    <div className="relative z-10">{children}</div>
+  </motion.div>
+);
+
+// Phone mockup component
+const PhoneMockup = ({ delay = 0 }: { delay?: number }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 100, rotateX: 20 }}
+    animate={{ opacity: 1, y: 0, rotateX: 0 }}
+    transition={{ duration: 1, delay }}
+    className="relative"
+  >
+    <div className="relative w-64 h-[500px] mx-auto">
+      {/* Phone frame */}
+      <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-black rounded-[3rem] p-2 shadow-2xl">
+        <div className="w-full h-full bg-black rounded-[2.5rem] overflow-hidden relative">
+          {/* Screen content */}
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-black">
+            {/* Game UI mockup */}
+            <div className="p-4 h-full flex flex-col">
+              <div className="flex justify-between items-center mb-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 bg-yellow-400 rounded-full"></div>
+                  <span className="text-white text-sm font-bold">Level 47</span>
+                </div>
+                <div className="text-yellow-400 text-sm font-bold">
+                  ⭐ 2,847
+                </div>
+              </div>
+
+              <div className="flex-1 relative">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-lg border border-cyan-400/30">
+                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                    <div className="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center">
+                      <Play className="w-8 h-8 text-white" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 mt-4">
+                <div className="h-12 bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg"></div>
+                <div className="h-12 bg-gradient-to-r from-red-500 to-pink-500 rounded-lg"></div>
+                <div className="h-12 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg"></div>
+              </div>
+            </div>
+          </div>
+
+          {/* Screen glow effect */}
+          <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/10 to-purple-400/10 pointer-events-none"></div>
+        </div>
+      </div>
+
+      {/* Phone glow */}
+      <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 to-purple-400/20 rounded-[3rem] blur-xl -z-10"></div>
+    </div>
   </motion.div>
 );
 
 export const HeroSection = () => {
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+
+  // Mouse tracking for interactive effects
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (heroRef.current) {
+        const rect = heroRef.current.getBoundingClientRect();
+        setMousePosition({
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top,
+        });
+      }
+    };
+
+    const heroElement = heroRef.current;
+    if (heroElement) {
+      heroElement.addEventListener("mousemove", handleMouseMove);
+      return () =>
+        heroElement.removeEventListener("mousemove", handleMouseMove);
+    }
+  }, []);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const rotateX = useTransform(mouseY, [0, 400], [5, -5]);
+  const rotateY = useTransform(mouseX, [0, 400], [-5, 5]);
+
+  useEffect(() => {
+    mouseX.set(mousePosition.x);
+    mouseY.set(mousePosition.y);
+  }, [mousePosition, mouseX, mouseY]);
+
   return (
     <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden pt-24"
+      ref={heroRef}
+      className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden"
+      style={{
+        background: `
+          radial-gradient(circle at 20% 20%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+          radial-gradient(circle at 40% 40%, rgba(120, 255, 198, 0.2) 0%, transparent 50%),
+          linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%)
+        `,
+      }}
     >
       {/* Enhanced Particle System */}
       <ParticleSystem />
 
-      {/* Dramatic background effects */}
-      <div className="absolute inset-0">
-        {/* Central radial gradient */}
-        <div className="absolute inset-0 bg-gradient-radial from-[#D4C37D]/5 via-transparent to-transparent" />
-
-        {/* Animated gradient orbs */}
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-[#D4C37D]/10 to-[#F5E6A3]/10 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.5, 1],
-            opacity: [0.1, 0.3, 0.1],
-            x: [-50, 50, -50],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
+      {/* Dynamic background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        {/* Animated grid */}
+        <div
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage: `
+              linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px)
+            `,
+            backgroundSize: "50px 50px",
+            animation: "grid-move 20s linear infinite",
           }}
         />
 
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-l from-[#F5E6A3]/15 to-[#D4C37D]/15 rounded-full blur-3xl"
-          animate={{
-            scale: [1.2, 0.8, 1.2],
-            opacity: [0.15, 0.25, 0.15],
-            x: [50, -50, 50],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1,
-          }}
-        />
-
-        {/* Enhanced floating gaming icons */}
-        <FloatingElement className="top-20 left-20 text-[#D4C37D]/30" delay={0}>
-          <Crown className="w-12 h-12" />
-        </FloatingElement>
-
-        <FloatingElement
-          className="top-32 right-32 text-[#F5E6A3]/25"
-          delay={1}
-        >
-          <Gem className="w-10 h-10" />
-        </FloatingElement>
-
-        <FloatingElement
-          className="bottom-40 left-40 text-[#D4C37D]/20"
-          delay={2}
-        >
-          <GamepadIcon className="w-14 h-14" />
-        </FloatingElement>
-
-        <FloatingElement
-          className="bottom-60 right-20 text-[#F5E6A3]/30"
-          delay={3}
-        >
-          <Sparkles className="w-8 h-8" />
-        </FloatingElement>
-
-        <FloatingElement
-          className="top-1/2 left-16 text-[#D4C37D]/15"
-          delay={4}
-        >
-          <Star className="w-16 h-16" />
-        </FloatingElement>
-
-        <FloatingElement
-          className="top-1/3 right-16 text-[#F5E6A3]/20"
-          delay={5}
-        >
-          <Users className="w-12 h-12" />
-        </FloatingElement>
-
-        {/* Additional atmospheric elements */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-conic from-[#D4C37D]/5 via-transparent to-[#F5E6A3]/5 rounded-full"
-          animate={{
-            rotate: [0, 360],
-          }}
-          transition={{
-            duration: 30,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        />
+        {/* Floating orbs */}
+        {Array.from({ length: 8 }).map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-32 h-32 rounded-full blur-xl"
+            style={{
+              background: `radial-gradient(circle, ${
+                [
+                  "rgba(0, 255, 255, 0.1)",
+                  "rgba(255, 0, 255, 0.1)",
+                  "rgba(255, 255, 0, 0.1)",
+                ][i % 3]
+              } 0%, transparent 70%)`,
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              x: [0, Math.random() * 200 - 100],
+              y: [0, Math.random() * 200 - 100],
+              scale: [1, 1.5, 1],
+              opacity: [0.1, 0.3, 0.1],
+            }}
+            transition={{
+              duration: 10 + Math.random() * 10,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 0.5,
+            }}
+          />
+        ))}
       </div>
 
-      {/* Main content - Centered layout */}
-      <div className="container mx-auto px-4 md:px-8 lg:px-12 relative z-10">
-        <div className="text-center max-w-6xl mx-auto">
-          {/* Hero Text - Now centered and more prominent */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="mb-8 md:mb-12"
-          >
-            <AnimatedHeroText />
-          </motion.div>
+      {/* Floating game elements */}
+      {gameElements.map((element, index) => (
+        <FloatingGameElement key={index} {...element} />
+      ))}
 
-          {/* Subheading */}
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-xl md:text-2xl lg:text-3xl text-gray-300 mb-8 md:mb-12 max-w-4xl mx-auto leading-relaxed"
-          >
-            Crafting immersive digital experiences that push the boundaries of
-            <span className="text-[#D4C37D] font-semibold">
-              {" "}
-              imagination
-            </span>{" "}
-            and
-            <span className="text-[#F5E6A3] font-semibold"> innovation</span>
-          </motion.p>
-
-          {/* Call to action buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-16 md:mb-20"
-          >
-            <motion.button
-              whileHover={{
-                scale: 1.05,
-                boxShadow: "0 0 30px rgba(212, 195, 125, 0.4)",
-              }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] text-black font-bold text-lg rounded-full hover:shadow-2xl transition-all duration-300"
+      {/* Main content */}
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
+          {/* Left side - Main content */}
+          <div className="text-center lg:text-left">
+            {/* Gaming badge */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-full border border-cyan-400/30 mb-6"
             >
-              Explore Our Games
-            </motion.button>
+              <Gamepad2 className="w-4 h-4 text-cyan-400" />
+              <span className="text-cyan-400 text-sm font-medium">
+                Mobile Gaming Excellence
+              </span>
+              <Sparkles className="w-4 h-4 text-purple-400" />
+            </motion.div>
 
-            <motion.button
-              whileHover={{ scale: 1.05, borderColor: "#F5E6A3" }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 border-2 border-[#D4C37D] text-[#D4C37D] font-bold text-lg rounded-full hover:bg-[#D4C37D]/10 transition-all duration-300"
+            {/* Main headline with neon effect */}
+            <NeonText className="mb-6">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-tight">
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400">
+                  INFINITY
+                </span>
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400">
+                  GAMES
+                </span>
+              </h1>
+            </NeonText>
+
+            {/* Subheading */}
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto lg:mx-0"
             >
-              Watch Our Story
-            </motion.button>
-          </motion.div>
+              Where{" "}
+              <span className="text-cyan-400 font-bold">Epic Adventures</span>{" "}
+              Meet
+              <span className="text-purple-400 font-bold">
+                {" "}
+                Mobile Innovation
+              </span>
+              . Experience gaming like never before.
+            </motion.p>
 
-          {/* Enhanced stats section with better spacing and design */}
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
-            className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto"
-          >
-            <motion.div variants={staggerItem} className="group">
-              <motion.div
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="relative p-6 md:p-8 rounded-3xl border border-[#D4C37D]/30 backdrop-blur-lg bg-gradient-to-br from-slate-900/50 to-slate-800/30 hover:border-[#D4C37D]/50 transition-all duration-300"
-                style={{
-                  contain: "layout style paint",
-                }}
+            {/* Achievement stats */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8"
+            >
+              {achievements.map((achievement, index) => (
+                <motion.div
+                  key={index}
+                  whileHover={{ scale: 1.05, y: -5 }}
+                  className="group"
+                >
+                  <div
+                    className={`relative p-4 rounded-2xl bg-gradient-to-br ${achievement.color} bg-opacity-10 border border-white/10 backdrop-blur-sm hover:border-white/20 transition-all duration-300`}
+                  >
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <achievement.icon className="w-6 h-6 text-white mb-2 mx-auto" />
+                    <div className="text-white font-bold text-lg">
+                      {achievement.value}
+                    </div>
+                    <div className="text-gray-400 text-xs">
+                      {achievement.label}
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.7 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8"
+            >
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full font-bold text-lg overflow-hidden"
+                onHoverStart={() => setIsHovered(true)}
+                onHoverEnd={() => setIsHovered(false)}
               >
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#D4C37D]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <Crown className="w-8 h-8 md:w-10 md:h-10 text-[#D4C37D] mx-auto mb-4" />
-                <div className="mb-2 relative z-10">
-                  <AnimatedCounter endValue={25} suffix="+" duration={1.5} />
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-purple-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative flex items-center gap-3">
+                  <Download className="w-5 h-5" />
+                  <span>Download Now</span>
+                  <motion.div
+                    animate={{ x: isHovered ? 5 : 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <ChevronDown className="w-5 h-5 rotate-[-90deg]" />
+                  </motion.div>
                 </div>
-                <div className="text-gray-400 text-base md:text-lg font-medium">
-                  Award-Winning Games
+              </motion.button>
+
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="px-8 py-4 border-2 border-cyan-400 text-cyan-400 rounded-full font-bold text-lg hover:bg-cyan-400/10 transition-all duration-300 flex items-center gap-3 justify-center"
+              >
+                <Play className="w-5 h-5" />
+                <span>Watch Trailer</span>
+              </motion.button>
+            </motion.div>
+
+            {/* App store badges */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.9 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+            >
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="flex items-center gap-3 px-6 py-3 bg-black/50 rounded-xl border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer"
+              >
+                <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-xs">A</span>
+                </div>
+                <div>
+                  <div className="text-gray-400 text-xs">Download on the</div>
+                  <div className="text-white font-bold text-sm">App Store</div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="flex items-center gap-3 px-6 py-3 bg-black/50 rounded-xl border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer"
+              >
+                <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-xs">G</span>
+                </div>
+                <div>
+                  <div className="text-gray-400 text-xs">Get it on</div>
+                  <div className="text-white font-bold text-sm">
+                    Google Play
+                  </div>
                 </div>
               </motion.div>
             </motion.div>
+          </div>
 
-            <motion.div variants={staggerItem} className="group">
+          {/* Right side - Phone mockups */}
+          <motion.div
+            className="relative"
+            style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+          >
+            <div className="relative flex justify-center items-center">
+              {/* Main phone */}
+              <PhoneMockup delay={0.2} />
+
+              {/* Secondary phone (slightly behind and to the side) */}
               <motion.div
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="relative p-6 md:p-8 rounded-3xl border border-[#D4C37D]/30 backdrop-blur-lg bg-gradient-to-br from-slate-900/50 to-slate-800/30 hover:border-[#D4C37D]/50 transition-all duration-300"
-                style={{
-                  contain: "layout style paint",
-                }}
+                initial={{ opacity: 0, x: 50, y: 50 }}
+                animate={{ opacity: 0.7, x: 20, y: 30 }}
+                transition={{ duration: 1, delay: 0.8 }}
+                className="absolute -z-10 scale-75"
               >
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#D4C37D]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <Users className="w-8 h-8 md:w-10 md:h-10 text-[#D4C37D] mx-auto mb-4" />
-                <div className="mb-2 relative z-10">
-                  <AnimatedCounter
-                    endValue={50000000}
-                    suffix="+"
-                    duration={1.5}
-                  />
-                </div>
-                <div className="text-gray-400 text-base md:text-lg font-medium">
-                  Happy Players
-                </div>
+                <PhoneMockup delay={1} />
               </motion.div>
+            </div>
+
+            {/* Floating UI elements around phones */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 1.2 }}
+              className="absolute top-10 -left-10 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full p-3"
+            >
+              <Trophy className="w-6 h-6 text-white" />
             </motion.div>
 
-            <motion.div variants={staggerItem} className="group">
-              <motion.div
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="relative p-6 md:p-8 rounded-3xl border border-[#D4C37D]/30 backdrop-blur-lg bg-gradient-to-br from-slate-900/50 to-slate-800/30 hover:border-[#D4C37D]/50 transition-all duration-300"
-                style={{
-                  contain: "layout style paint",
-                }}
-              >
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#D4C37D]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <Star className="w-8 h-8 md:w-10 md:h-10 text-[#D4C37D] mx-auto mb-4" />
-                <div className="mb-2 relative z-10">
-                  <AnimatedCounter
-                    endValue={4.8}
-                    suffix="/5"
-                    duration={1.5}
-                    decimals={1}
-                  />
-                </div>
-                <div className="text-gray-400 text-base md:text-lg font-medium">
-                  Average Rating
-                </div>
-              </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 1.4 }}
+              className="absolute bottom-20 -right-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full p-3"
+            >
+              <Star className="w-6 h-6 text-white" />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 1.6 }}
+              className="absolute top-1/2 -right-20 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl p-4"
+            >
+              <div className="text-white text-center">
+                <div className="font-bold text-xl">4.9★</div>
+                <div className="text-xs opacity-80">Rating</div>
+              </div>
             </motion.div>
           </motion.div>
         </div>
       </div>
 
-      {/* Enhanced scroll indicator with glow effect */}
+      {/* Enhanced scroll indicator */}
       <motion.div
-        className="absolute bottom-8 md:bottom-12 left-1/2 transform -translate-x-1/2"
-        style={{
-          willChange: "transform",
-          contain: "layout style paint",
-        }}
-        animate={{ y: [0, 12, 0] }}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer"
+        animate={{ y: [0, 15, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
+        whileHover={{ scale: 1.2 }}
       >
-        <motion.div
-          className="w-8 h-12 border-2 border-[#D4C37D]/60 rounded-full flex justify-center relative"
-          whileHover={{ borderColor: "#F5E6A3", scale: 1.1 }}
-        >
+        <div className="flex flex-col items-center gap-2">
+          <div className="w-8 h-12 border-2 border-cyan-400 rounded-full flex justify-center relative overflow-hidden">
+            <motion.div
+              className="w-2 h-4 bg-gradient-to-b from-cyan-400 to-purple-400 rounded-full mt-2"
+              animate={{ y: [0, 16, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-cyan-400/20 to-purple-400/20 rounded-full" />
+          </div>
           <motion.div
-            className="w-2 h-4 bg-gradient-to-b from-[#D4C37D] to-[#F5E6A3] rounded-full mt-2"
-            animate={{ y: [0, 16, 0] }}
+            animate={{ opacity: [0.5, 1, 0.5] }}
             transition={{ duration: 2, repeat: Infinity }}
-          />
-          {/* Glow effect */}
-          <div className="absolute inset-0 rounded-full bg-[#D4C37D]/20 blur-sm" />
-        </motion.div>
+            className="text-cyan-400 text-sm font-medium"
+          >
+            Scroll to explore
+          </motion.div>
+        </div>
       </motion.div>
+
+      {/* Custom CSS for animations */}
+      <style jsx>{`
+        @keyframes grid-move {
+          0% {
+            transform: translateX(0) translateY(0);
+          }
+          100% {
+            transform: translateX(50px) translateY(50px);
+          }
+        }
+
+        .bg-gradient-radial {
+          background: radial-gradient(circle, var(--tw-gradient-stops));
+        }
+
+        .bg-gradient-conic {
+          background: conic-gradient(var(--tw-gradient-stops));
+        }
+      `}</style>
     </section>
   );
 };
