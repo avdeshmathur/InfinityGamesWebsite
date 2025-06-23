@@ -309,13 +309,13 @@ export const HeroSection = () => {
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-full border border-cyan-400/30 mb-6"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#D4C37D]/20 to-[#F5E6A3]/20 rounded-full border border-[#D4C37D]/30 mb-6"
             >
-              <Gamepad2 className="w-4 h-4 text-cyan-400" />
-              <span className="text-cyan-400 text-sm font-medium">
+              <Gamepad2 className="w-4 h-4 text-[#D4C37D]" />
+              <span className="text-[#D4C37D] text-sm font-medium">
                 Mobile Gaming Excellence
               </span>
-              <Sparkles className="w-4 h-4 text-purple-400" />
+              <Sparkles className="w-4 h-4 text-[#F5E6A3]" />
             </motion.div>
 
             {/* Main headline with neon effect */}
