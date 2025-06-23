@@ -372,19 +372,6 @@ export const HeroSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
           {/* Left side - Main content */}
           <div className="text-center lg:text-left">
-            {/* Main headline with neon effect */}
-            <div className="mb-6">
-              <h1 className="text-6xl md:text-7xl lg:text-8xl font-black leading-tight text-transparent bg-clip-text bg-gradient-to-r from-[#F5E6A3] via-[#D4C37D] to-[#F5E6A3] text-center lg:text-left">
-                <motion.span
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1 }}
-                >
-                  Great Games
-                </motion.span>
-              </h1>
-            </div>
-
             {/* Animated subheading with word cycling */}
             <AnimatedWordCycling />
 
