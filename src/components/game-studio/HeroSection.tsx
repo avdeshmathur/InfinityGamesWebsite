@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { ParticleSystem } from "./ParticleSystem";
 import { AnimatedCounter } from "./AnimatedCounter";
+import { AnimatedWordCycling } from "./AnimatedWordCycling";
 
 // Gaming achievement badges
 const achievements = [
