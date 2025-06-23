@@ -28,26 +28,26 @@ import { AnimatedWordCycling } from "./AnimatedWordCycling";
 const achievements = [
   {
     icon: Crown,
-    label: "25+ Awards",
-    value: "25+",
+    topText: "25+",
+    bottomText: "Awards",
     color: "from-yellow-400 to-orange-500",
   },
   {
     icon: Users,
-    label: "50M+ Players",
-    value: "50M+",
+    topText: "50M+",
+    bottomText: "Players",
     color: "from-blue-400 to-purple-500",
   },
   {
     icon: Star,
-    label: "4.8★ Rating",
-    value: "4.8",
+    topText: "4.8",
+    bottomText: "★ Rating",
     color: "from-pink-400 to-red-500",
   },
   {
     icon: Trophy,
-    label: "Top Charts",
-    value: "#1",
+    topText: "#1",
+    bottomText: "Top Charts",
     color: "from-green-400 to-teal-500",
   },
 ];
@@ -195,33 +195,40 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
       className="relative hidden md:block" // Hide on mobile (screens < 768px)
     >
       <div className="relative w-64 h-[500px] mx-auto">
-        {/* Phone frame */}
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-black rounded-[3rem] p-2 shadow-2xl">
+        {/* Phone frame with minimal bezel */}
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-black rounded-[3rem] p-1.5 shadow-2xl">
+          {/* Inner frame with subtle bezel */}
           <div className="w-full h-full bg-black rounded-[2.5rem] overflow-hidden relative">
-            {/* Screen content */}
-            <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-black">
+            {/* Bezel gradient */}
+            <div className="absolute inset-0 bg-gradient-to-b from-gray-700 via-gray-800 to-gray-700 opacity-50"></div>
+            
+            {/* Screen content with thin bezel padding */}
+            <div className="absolute inset-[2px] bg-gradient-to-br from-gray-900 via-gray-800 to-black rounded-[2.3rem] overflow-hidden">
               {/* Game UI mockup */}
-              <div className="p-3 h-full flex flex-col">
+              <div className="h-full">
                 {/* Main game area with cycling images */}
-                <div className="flex-1 relative rounded-lg overflow-hidden">
+                <div className="h-full relative overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentGame.id}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 1.1 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
                       transition={{ duration: 0.5 }}
                       className="absolute inset-0"
                     >
-                      <img
-                        src={currentGame.image}
-                        alt={currentGame.name}
-                        className="w-full h-full object-cover"
-                      />
-                      {/* Game overlay */}
-                      <div
-                        className={`absolute inset-0 bg-gradient-to-t ${currentGame.color}/30 to-transparent`}
-                      ></div>
+                      {/* Game image full screen */}
+                      <div className="absolute inset-0">
+                        <img
+                          src={currentGame.image}
+                          alt={currentGame.name}
+                          className="w-full h-full object-cover"
+                        />
+                        {/* Game overlay */}
+                        <div
+                          className={`absolute inset-0 bg-gradient-to-t ${currentGame.color}/30 to-transparent`}
+                        ></div>
+                      </div>
 
                       {/* Game title overlay */}
                       <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
@@ -235,24 +242,11 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
                     </motion.div>
                   </AnimatePresence>
                 </div>
-
-                {/* Bottom action buttons */}
-                <div className="grid grid-cols-3 gap-2 mt-3">
-                  <div className="h-10 bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] rounded-lg flex items-center justify-center">
-                    <Gamepad2 className="w-4 h-4 text-black" />
-                  </div>
-                  <div className="h-10 bg-gradient-to-r from-gray-600 to-gray-500 rounded-lg flex items-center justify-center">
-                    <Users className="w-4 h-4 text-white" />
-                  </div>
-                  <div className="h-10 bg-gradient-to-r from-[#F5E6A3] to-[#D4C37D] rounded-lg flex items-center justify-center">
-                    <Trophy className="w-4 h-4 text-black" />
-                  </div>
-                </div>
               </div>
             </div>
 
             {/* Screen glow effect */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 pointer-events-none"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 pointer-events-none rounded-[2.5rem]"></div>
           </div>
         </div>
 
@@ -302,7 +296,7 @@ export const HeroSection = () => {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden pt-14 lg:pt-18"
       style={{
         background: `
           radial-gradient(circle at 20% 20%, rgba(212, 195, 125, 0.1) 0%, transparent 50%),
@@ -380,29 +374,29 @@ export const HeroSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
-              className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 max-w-4xl mx-auto"
+              className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 max-w-4xl mx-auto"
             >
               {achievements.map((achievement, index) => (
                 <motion.div
                   key={index}
                   whileHover={{ scale: 1.08, y: -8 }}
-                  className="group min-w-[210px]"
+                  className="group"
                 >
                   <div
-                    className={`relative p-8 min-h-[160px] flex flex-col items-center justify-center rounded-3xl bg-gradient-to-br ${achievement.color} bg-opacity-80 border border-white/20 backdrop-blur-md hover:border-white/40 shadow-xl transition-all duration-300 w-full`}
+                    className={`relative aspect-square flex flex-col items-center justify-center rounded-2xl bg-gradient-to-br ${achievement.color} bg-opacity-80 border border-white/20 backdrop-blur-md hover:border-white/40 shadow-xl transition-all duration-300`}
                   >
                     <motion.div
                       animate={{ y: [0, -10, 0] }}
                       transition={{ duration: 1.5, repeat: Infinity, repeatType: "loop", delay: index * 0.2 }}
-                      className="mb-3"
+                      className="mb-2"
                     >
-                      <achievement.icon className="w-10 h-10 text-white drop-shadow-lg" />
+                      <achievement.icon className="w-8 h-8 text-white drop-shadow-lg" />
                     </motion.div>
                     <div className="text-white font-extrabold text-3xl mb-1 drop-shadow-lg">
-                      {achievement.value}
+                      {achievement.topText}
                     </div>
-                    <div className="text-white text-lg font-semibold drop-shadow-lg text-center">
-                      {achievement.label}
+                    <div className="text-white text-sm font-medium drop-shadow-lg text-center">
+                      {achievement.bottomText}
                     </div>
                   </div>
                 </motion.div>
@@ -456,7 +450,7 @@ export const HeroSection = () => {
 
       {/* Enhanced scroll indicator */}
       <motion.div
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer"
+        className="absolute bottom-8 left-[56%] transform -translate-x-1/2 cursor-pointer"
         animate={{ y: [0, 15, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
         whileHover={{ scale: 1.2 }}
