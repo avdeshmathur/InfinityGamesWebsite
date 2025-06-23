@@ -141,60 +141,174 @@ const NeonText = ({ children, className = "", delay = 0 }: any) => (
   </motion.div>
 );
 
-// Phone mockup component
-const PhoneMockup = ({ delay = 0 }: { delay?: number }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 100, rotateX: 20 }}
-    animate={{ opacity: 1, y: 0, rotateX: 0 }}
-    transition={{ duration: 1, delay }}
-    className="relative"
-  >
-    <div className="relative w-64 h-[500px] mx-auto">
-      {/* Phone frame */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-black rounded-[3rem] p-2 shadow-2xl">
-        <div className="w-full h-full bg-black rounded-[2.5rem] overflow-hidden relative">
-          {/* Screen content */}
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-black">
-            {/* Game UI mockup */}
-            <div className="p-4 h-full flex flex-col">
-              <div className="flex justify-between items-center mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 bg-yellow-400 rounded-full"></div>
-                  <span className="text-white text-sm font-bold">Level 47</span>
-                </div>
-                <div className="text-yellow-400 text-sm font-bold">
-                  ⭐ 2,847
-                </div>
-              </div>
+// Game images for cycling display
+const gameImages = [
+  {
+    id: 1,
+    name: "Epic Quest",
+    image: "https://images.pexels.com/photos/1293269/pexels-photo-1293269.jpeg", // Fantasy game scene
+    category: "RPG",
+    color: "from-purple-600 to-blue-600",
+  },
+  {
+    id: 2,
+    name: "Speed Rush",
+    image: "https://images.pexels.com/photos/1637861/pexels-photo-1637861.jpeg", // Racing/sports scene
+    category: "Racing",
+    color: "from-red-600 to-orange-600",
+  },
+  {
+    id: 3,
+    name: "Puzzle Master",
+    image: "https://images.pexels.com/photos/1040157/pexels-photo-1040157.jpeg", // Puzzle/strategy
+    category: "Puzzle",
+    color: "from-green-600 to-teal-600",
+  },
+  {
+    id: 4,
+    name: "Space Wars",
+    image: "https://images.pexels.com/photos/586063/pexels-photo-586063.jpeg", // Space/sci-fi
+    category: "Action",
+    color: "from-indigo-600 to-purple-600",
+  },
+];
 
-              <div className="flex-1 relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-lg border border-cyan-400/30">
-                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                    <div className="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center">
-                      <Play className="w-8 h-8 text-white" />
+// Phone mockup component with cycling images
+const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % gameImages.length);
+    }, 3000); // Change image every 3 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const currentGame = gameImages[currentImageIndex];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 100, rotateX: 20 }}
+      animate={{ opacity: 1, y: 0, rotateX: 0 }}
+      transition={{ duration: 1, delay }}
+      className="relative"
+    >
+      <div className="relative w-64 h-[500px] mx-auto">
+        {/* Phone frame */}
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-black rounded-[3rem] p-2 shadow-2xl">
+          <div className="w-full h-full bg-black rounded-[2.5rem] overflow-hidden relative">
+            {/* Screen content */}
+            <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-black">
+              {/* Game UI mockup */}
+              <div className="p-3 h-full flex flex-col">
+                {/* Top status bar */}
+                <div className="flex justify-between items-center mb-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 bg-[#D4C37D] rounded-full"></div>
+                    <span className="text-white text-xs font-bold">
+                      Level {currentGame.id * 12}
+                    </span>
+                  </div>
+                  <div className="text-[#F5E6A3] text-xs font-bold">
+                    ⭐ {(currentGame.id * 1247).toLocaleString()}
+                  </div>
+                </div>
+
+                {/* Main game area with cycling images */}
+                <div className="flex-1 relative rounded-lg overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentGame.id}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 1.1 }}
+                      transition={{ duration: 0.5 }}
+                      className="absolute inset-0"
+                    >
+                      <img
+                        src={currentGame.image}
+                        alt={currentGame.name}
+                        className="w-full h-full object-cover"
+                      />
+                      {/* Game overlay */}
+                      <div
+                        className={`absolute inset-0 bg-gradient-to-t ${currentGame.color}/30 to-transparent`}
+                      ></div>
+
+                      {/* Game title overlay */}
+                      <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
+                        <div className="text-white font-bold text-sm">
+                          {currentGame.name}
+                        </div>
+                        <div className="text-[#D4C37D] text-xs">
+                          {currentGame.category}
+                        </div>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {/* Gaming UI elements overlay */}
+                  <div className="absolute top-3 right-3">
+                    <div className="w-8 h-8 bg-[#D4C37D]/80 rounded-full flex items-center justify-center">
+                      <Crown className="w-4 h-4 text-black" />
+                    </div>
+                  </div>
+
+                  <div className="absolute bottom-3 left-3">
+                    <div className="flex gap-1">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <div
+                          key={i}
+                          className={`w-2 h-2 rounded-full ${
+                            i < currentGame.id ? "bg-[#F5E6A3]" : "bg-gray-600"
+                          }`}
+                        ></div>
+                      ))}
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="grid grid-cols-3 gap-2 mt-4">
-                <div className="h-12 bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg"></div>
-                <div className="h-12 bg-gradient-to-r from-red-500 to-pink-500 rounded-lg"></div>
-                <div className="h-12 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg"></div>
+                {/* Bottom action buttons */}
+                <div className="grid grid-cols-3 gap-2 mt-3">
+                  <div className="h-10 bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] rounded-lg flex items-center justify-center">
+                    <Gamepad2 className="w-4 h-4 text-black" />
+                  </div>
+                  <div className="h-10 bg-gradient-to-r from-gray-600 to-gray-500 rounded-lg flex items-center justify-center">
+                    <Users className="w-4 h-4 text-white" />
+                  </div>
+                  <div className="h-10 bg-gradient-to-r from-[#F5E6A3] to-[#D4C37D] rounded-lg flex items-center justify-center">
+                    <Trophy className="w-4 h-4 text-black" />
+                  </div>
+                </div>
+
+                {/* Progress indicators */}
+                <div className="flex justify-center mt-2 gap-1">
+                  {gameImages.map((_, index) => (
+                    <div
+                      key={index}
+                      className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                        index === currentImageIndex
+                          ? "bg-[#D4C37D] w-4"
+                          : "bg-gray-600"
+                      }`}
+                    ></div>
+                  ))}
+                </div>
               </div>
             </div>
+
+            {/* Screen glow effect */}
+            <div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 pointer-events-none"></div>
           </div>
-
-          {/* Screen glow effect */}
-          <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/10 to-purple-400/10 pointer-events-none"></div>
         </div>
-      </div>
 
-      {/* Phone glow */}
-      <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 to-purple-400/20 rounded-[3rem] blur-xl -z-10"></div>
-    </div>
-  </motion.div>
-);
+        {/* Phone glow */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/20 to-[#F5E6A3]/20 rounded-[3rem] blur-xl -z-10"></div>
+      </div>
+    </motion.div>
+  );
+};
 
 export const HeroSection = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
