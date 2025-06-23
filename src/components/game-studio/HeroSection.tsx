@@ -270,9 +270,9 @@ export const HeroSection = () => {
             style={{
               background: `radial-gradient(circle, ${
                 [
-                  "rgba(0, 255, 255, 0.1)",
-                  "rgba(255, 0, 255, 0.1)",
-                  "rgba(255, 255, 0, 0.1)",
+                  "rgba(212, 195, 125, 0.1)",
+                  "rgba(245, 230, 163, 0.08)",
+                  "rgba(212, 195, 125, 0.06)",
                 ][i % 3]
               } 0%, transparent 70%)`,
               left: `${Math.random() * 100}%`,
