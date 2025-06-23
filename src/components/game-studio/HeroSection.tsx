@@ -261,16 +261,6 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
                     <Trophy className="w-4 h-4 text-black" />
                   </div>
                 </div>
-
-                {/* Progress indicators */}
-                <div className="flex justify-center mt-2 gap-1">
-                  {gameImages.map((_, index) => (
-                    <div
-                      key={index}
-                      className={`transition-all duration-300 ${index === currentImageIndex ? "bg-[#D4C37D] w-6 h-2 rounded-xl" : "bg-gray-600 w-2 h-2 rounded-full"}`}
-                    ></div>
-                  ))}
-                </div>
               </div>
             </div>
 
@@ -395,31 +385,21 @@ export const HeroSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
           {/* Left side - Main content */}
           <div className="text-center lg:text-left">
-            {/* Gaming badge */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#D4C37D]/20 to-[#F5E6A3]/20 rounded-full border border-[#D4C37D]/30 mb-6"
-            >
-              <Gamepad2 className="w-4 h-4 text-[#D4C37D]" />
-              <span className="text-[#D4C37D] text-sm font-medium">
-                Mobile Gaming Excellence
-              </span>
-              <Sparkles className="w-4 h-4 text-[#F5E6A3]" />
-            </motion.div>
-
             {/* Main headline with neon effect */}
-            <NeonText className="mb-6">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-tight">
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D]">
-                  INFINITY
-                </span>
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#F5E6A3] via-[#D4C37D] to-[#F5E6A3]">
-                  GAMES
-                </span>
+            <div className="mb-6">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-tight text-white text-center lg:text-left">
+                <span className="block">We make</span>
+                <motion.span
+                  className="block text-transparent bg-clip-text bg-gradient-to-r from-[#F5E6A3] via-[#D4C37D] to-[#F5E6A3]"
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1 }}
+                >
+                  Great
+                </motion.span>
+                <span className="block">Games</span>
               </h1>
-            </NeonText>
+            </div>
 
             {/* Animated subheading with word cycling */}
             <AnimatedWordCycling />
