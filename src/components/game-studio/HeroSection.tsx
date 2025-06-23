@@ -234,6 +234,19 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
                       </div>
                     </motion.div>
                   </AnimatePresence>
+
+                  <div className="absolute bottom-3 left-3">
+                    <div className="flex gap-1">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <div
+                          key={i}
+                          className={`w-2 h-2 rounded-full ${
+                            i < currentGame.id ? "bg-[#F5E6A3]" : "bg-gray-600"
+                          }`}
+                        ></div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
                 {/* Bottom action buttons */}
@@ -373,18 +386,18 @@ export const HeroSection = () => {
           {/* Left side - Main content */}
           <div className="text-center lg:text-left">
             {/* Main headline with neon effect */}
-            <motion.div
-              className="mb-10"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-            >
+            <div className="mb-10">
               <h1 className="text-6xl md:text-7xl lg:text-8xl font-black leading-tight text-white text-center lg:text-left">
-                <span className="block">We make</span>
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#F5E6A3] via-[#D4C37D] to-[#F5E6A3]">Great</span>
-                <span className="block">Games</span>
+                <motion.span
+                  className="block text-transparent bg-clip-text bg-gradient-to-r from-[#F5E6A3] via-[#D4C37D] to-[#F5E6A3]"
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1 }}
+                >
+                  We make<br />Great<br />Games
+                </motion.span>
               </h1>
-            </motion.div>
+            </div>
 
             {/* Animated subheading with word cycling */}
             <AnimatedWordCycling />
