@@ -506,26 +506,6 @@ export const HeroSection = () => {
           </motion.div>
         </div>
       </motion.div>
-
-      {/* Custom CSS for animations */}
-      <style jsx>{`
-        @keyframes grid-move {
-          0% {
-            transform: translateX(0) translateY(0);
-          }
-          100% {
-            transform: translateX(50px) translateY(50px);
-          }
-        }
-
-        .bg-gradient-radial {
-          background: radial-gradient(circle, var(--tw-gradient-stops));
-        }
-
-        .bg-gradient-conic {
-          background: conic-gradient(var(--tw-gradient-stops));
-        }
-      `}</style>
     </section>
   );
 };
