@@ -250,9 +250,15 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
                 </div>
 
                 {/* Bottom action buttons */}
-                <div className="grid grid-cols-1 gap-2 mt-3">
+                <div className="grid grid-cols-3 gap-2 mt-3">
                   <div className="h-10 bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] rounded-lg flex items-center justify-center">
                     <Gamepad2 className="w-4 h-4 text-black" />
+                  </div>
+                  <div className="h-10 bg-gradient-to-r from-gray-600 to-gray-500 rounded-lg flex items-center justify-center">
+                    <Users className="w-4 h-4 text-white" />
+                  </div>
+                  <div className="h-10 bg-gradient-to-r from-[#F5E6A3] to-[#D4C37D] rounded-lg flex items-center justify-center">
+                    <Trophy className="w-4 h-4 text-black" />
                   </div>
                 </div>
 
@@ -261,11 +267,7 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
                   {gameImages.map((_, index) => (
                     <div
                       key={index}
-                      className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                        index === currentImageIndex
-                          ? "bg-[#D4C37D] w-4"
-                          : "bg-gray-600"
-                      }`}
+                      className={`transition-all duration-300 ${index === currentImageIndex ? "bg-[#D4C37D] w-6 h-2 rounded-xl" : "bg-gray-600 w-2 h-2 rounded-full"}`}
                     ></div>
                   ))}
                 </div>
@@ -427,16 +429,16 @@ export const HeroSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
-              className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12"
+              className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 max-w-4xl mx-auto"
             >
               {achievements.map((achievement, index) => (
                 <motion.div
                   key={index}
                   whileHover={{ scale: 1.08, y: -8 }}
-                  className="group"
+                  className="group min-w-[210px]"
                 >
                   <div
-                    className={`relative p-8 min-h-[160px] flex flex-col items-center justify-center rounded-3xl bg-gradient-to-br ${achievement.color} bg-opacity-80 border border-white/20 backdrop-blur-md hover:border-white/40 shadow-xl transition-all duration-300`}
+                    className={`relative p-8 min-h-[160px] flex flex-col items-center justify-center rounded-3xl bg-gradient-to-br ${achievement.color} bg-opacity-80 border border-white/20 backdrop-blur-md hover:border-white/40 shadow-xl transition-all duration-300 w-full`}
                   >
                     <motion.div
                       animate={{ y: [0, -10, 0] }}
