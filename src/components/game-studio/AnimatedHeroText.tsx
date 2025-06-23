@@ -13,7 +13,7 @@ export const AnimatedHeroText = ({
   onWordChange,
 }: {
   onWordChange?: (word: string) => void;
-}) => {
+} = {}) => {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isTyping, setIsTyping] = useState(true);
@@ -27,7 +27,7 @@ export const AnimatedHeroText = ({
     setIsTyping(true);
     setDisplayText("");
 
-    // Notify parent component about word change
+    // Notify parent component about word change (optional)
     if (onWordChange) {
       onWordChange(word);
     }
