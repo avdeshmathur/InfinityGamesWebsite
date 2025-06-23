@@ -331,22 +331,8 @@ export const HeroSection = () => {
               </h1>
             </NeonText>
 
-            {/* Subheading */}
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto lg:mx-0"
-            >
-              Where{" "}
-              <span className="text-cyan-400 font-bold">Epic Adventures</span>{" "}
-              Meet
-              <span className="text-purple-400 font-bold">
-                {" "}
-                Mobile Innovation
-              </span>
-              . Experience gaming like never before.
-            </motion.p>
+            {/* Animated subheading with word cycling */}
+            <AnimatedWordCycling />
 
             {/* Achievement stats */}
             <motion.div
