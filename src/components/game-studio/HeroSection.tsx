@@ -202,19 +202,6 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
             <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-black">
               {/* Game UI mockup */}
               <div className="p-3 h-full flex flex-col">
-                {/* Top status bar */}
-                <div className="flex justify-between items-center mb-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 bg-[#D4C37D] rounded-full"></div>
-                    <span className="text-white text-xs font-bold">
-                      Level {currentGame.id * 12}
-                    </span>
-                  </div>
-                  <div className="text-[#F5E6A3] text-xs font-bold">
-                    ⭐ {(currentGame.id * 1247).toLocaleString()}
-                  </div>
-                </div>
-
                 {/* Main game area with cycling images */}
                 <div className="flex-1 relative rounded-lg overflow-hidden">
                   <AnimatePresence mode="wait">
@@ -263,15 +250,9 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
                 </div>
 
                 {/* Bottom action buttons */}
-                <div className="grid grid-cols-3 gap-2 mt-3">
+                <div className="grid grid-cols-1 gap-2 mt-3">
                   <div className="h-10 bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] rounded-lg flex items-center justify-center">
                     <Gamepad2 className="w-4 h-4 text-black" />
-                  </div>
-                  <div className="h-10 bg-gradient-to-r from-gray-600 to-gray-500 rounded-lg flex items-center justify-center">
-                    <Users className="w-4 h-4 text-white" />
-                  </div>
-                  <div className="h-10 bg-gradient-to-r from-[#F5E6A3] to-[#D4C37D] rounded-lg flex items-center justify-center">
-                    <Trophy className="w-4 h-4 text-black" />
                   </div>
                 </div>
 
@@ -446,101 +427,33 @@ export const HeroSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
-              className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8"
+              className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12"
             >
               {achievements.map((achievement, index) => (
                 <motion.div
                   key={index}
-                  whileHover={{ scale: 1.05, y: -5 }}
+                  whileHover={{ scale: 1.08, y: -8 }}
                   className="group"
                 >
                   <div
-                    className={`relative p-4 rounded-2xl bg-gradient-to-br ${achievement.color} bg-opacity-10 border border-white/10 backdrop-blur-sm hover:border-white/20 transition-all duration-300`}
+                    className={`relative p-8 min-h-[160px] flex flex-col items-center justify-center rounded-3xl bg-gradient-to-br ${achievement.color} bg-opacity-80 border border-white/20 backdrop-blur-md hover:border-white/40 shadow-xl transition-all duration-300`}
                   >
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    <achievement.icon className="w-6 h-6 text-white mb-2 mx-auto" />
-                    <div className="text-white font-bold text-lg">
+                    <motion.div
+                      animate={{ y: [0, -10, 0] }}
+                      transition={{ duration: 1.5, repeat: Infinity, repeatType: "loop", delay: index * 0.2 }}
+                      className="mb-3"
+                    >
+                      <achievement.icon className="w-10 h-10 text-white drop-shadow-lg" />
+                    </motion.div>
+                    <div className="text-white font-extrabold text-3xl mb-1 drop-shadow-lg">
                       {achievement.value}
                     </div>
-                    <div className="text-gray-400 text-xs">
+                    <div className="text-white text-lg font-semibold drop-shadow-lg text-center">
                       {achievement.label}
                     </div>
                   </div>
                 </motion.div>
               ))}
-            </motion.div>
-
-            {/* CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.7 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8"
-            >
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="group relative px-8 py-4 bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] rounded-full font-bold text-lg overflow-hidden text-black"
-                onHoverStart={() => setIsHovered(true)}
-                onHoverEnd={() => setIsHovered(false)}
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-[#F5E6A3] to-[#D4C37D] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="relative flex items-center gap-3">
-                  <Download className="w-5 h-5" />
-                  <span>Download Now</span>
-                  <motion.div
-                    animate={{ x: isHovered ? 5 : 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <ChevronDown className="w-5 h-5 rotate-[-90deg]" />
-                  </motion.div>
-                </div>
-              </motion.button>
-
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 border-2 border-[#D4C37D] text-[#D4C37D] rounded-full font-bold text-lg hover:bg-[#D4C37D]/10 transition-all duration-300 flex items-center gap-3 justify-center"
-              >
-                <Play className="w-5 h-5" />
-                <span>Watch Trailer</span>
-              </motion.button>
-            </motion.div>
-
-            {/* App store badges */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.9 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
-            >
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="flex items-center gap-3 px-6 py-3 bg-black/50 rounded-xl border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer"
-              >
-                <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-xs">A</span>
-                </div>
-                <div>
-                  <div className="text-gray-400 text-xs">Download on the</div>
-                  <div className="text-white font-bold text-sm">App Store</div>
-                </div>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="flex items-center gap-3 px-6 py-3 bg-black/50 rounded-xl border border-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer"
-              >
-                <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-teal-500 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-xs">G</span>
-                </div>
-                <div>
-                  <div className="text-gray-400 text-xs">Get it on</div>
-                  <div className="text-white font-bold text-sm">
-                    Google Play
-                  </div>
-                </div>
-              </motion.div>
             </motion.div>
           </div>
 
