@@ -237,10 +237,10 @@ export const HeroSection = () => {
       className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden"
       style={{
         background: `
-          radial-gradient(circle at 20% 20%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
-          radial-gradient(circle at 80% 80%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
-          radial-gradient(circle at 40% 40%, rgba(120, 255, 198, 0.2) 0%, transparent 50%),
-          linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%)
+          radial-gradient(circle at 20% 20%, rgba(212, 195, 125, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(245, 230, 163, 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 40% 40%, rgba(212, 195, 125, 0.08) 0%, transparent 50%),
+          linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #2a2a2a 100%)
         `,
       }}
     >
