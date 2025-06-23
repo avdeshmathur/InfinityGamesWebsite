@@ -445,16 +445,6 @@ export const HeroSection = () => {
             <div className="relative flex justify-center items-center">
               {/* Main phone */}
               <PhoneMockup delay={0.2} />
-
-              {/* Secondary phone (slightly behind and to the side) */}
-              <motion.div
-                initial={{ opacity: 0, x: 50, y: 50 }}
-                animate={{ opacity: 0.7, x: 20, y: 30 }}
-                transition={{ duration: 1, delay: 0.8 }}
-                className="absolute -z-10 scale-75"
-              >
-                <PhoneMockup delay={1} />
-              </motion.div>
             </div>
 
             {/* Floating UI elements around phones */}
