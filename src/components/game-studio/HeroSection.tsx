@@ -373,7 +373,7 @@ export const HeroSection = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full font-bold text-lg overflow-hidden"
+                className="group relative px-8 py-4 bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] rounded-full font-bold text-lg overflow-hidden text-black"
                 onHoverStart={() => setIsHovered(true)}
                 onHoverEnd={() => setIsHovered(false)}
               >
