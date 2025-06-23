@@ -173,7 +173,7 @@ const gameImages = [
   },
 ];
 
-// Phone mockup component with cycling images
+// Phone mockup component with image sequence hidden on mobile
 const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -192,7 +192,7 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
       initial={{ opacity: 0, y: 100, rotateX: 20 }}
       animate={{ opacity: 1, y: 0, rotateX: 0 }}
       transition={{ duration: 1, delay }}
-      className="relative"
+      className="relative hidden md:block" // Hide on mobile (screens < 768px)
     >
       <div className="relative w-64 h-[500px] mx-auto">
         {/* Phone frame */}
@@ -373,17 +373,16 @@ export const HeroSection = () => {
           {/* Left side - Main content */}
           <div className="text-center lg:text-left">
             {/* Main headline with neon effect */}
-            <div className="mb-10">
-              <motion.h1
-                className="text-6xl md:text-7xl lg:text-8xl font-black leading-tight text-white text-center lg:text-left"
-                initial={{ opacity: 0, y: 60 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1 }}
-              >
-                <span className="block">We make</span>
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#F5E6A3] via-[#D4C37D] to-[#F5E6A3]">Great</span>
-                <span className="block">Games</span>
-              </motion.h1>
+            <div className="mb-6">
+              <h1 className="text-6xl md:text-7xl lg:text-8xl font-black leading-tight text-transparent bg-clip-text bg-gradient-to-r from-[#F5E6A3] via-[#D4C37D] to-[#F5E6A3] text-center lg:text-left">
+                <motion.span
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1 }}
+                >
+                  Great Games
+                </motion.span>
+              </h1>
             </div>
 
             {/* Animated subheading with word cycling */}
