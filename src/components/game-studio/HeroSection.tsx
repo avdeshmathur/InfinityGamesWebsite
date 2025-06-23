@@ -248,13 +248,6 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
                     </motion.div>
                   </AnimatePresence>
 
-                  {/* Gaming UI elements overlay */}
-                  <div className="absolute top-3 right-3">
-                    <div className="w-8 h-8 bg-[#D4C37D]/80 rounded-full flex items-center justify-center">
-                      <Crown className="w-4 h-4 text-black" />
-                    </div>
-                  </div>
-
                   <div className="absolute bottom-3 left-3">
                     <div className="flex gap-1">
                       {Array.from({ length: 5 }).map((_, i) => (
@@ -564,8 +557,8 @@ export const HeroSection = () => {
             {/* Floating UI elements around phones */}
             <motion.div
               initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 1.2 }}
+              animate={{ opacity: 1, scale: 1, y: [0, -12, 0] }}
+              transition={{ duration: 2, repeat: Infinity, repeatType: "loop", delay: 1.2 }}
               className="absolute top-10 -left-10 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full p-3"
             >
               <Trophy className="w-6 h-6 text-white" />
@@ -573,8 +566,8 @@ export const HeroSection = () => {
 
             <motion.div
               initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 1.4 }}
+              animate={{ opacity: 1, scale: 1, y: [0, 12, 0] }}
+              transition={{ duration: 2, repeat: Infinity, repeatType: "loop", delay: 1.4 }}
               className="absolute bottom-20 -right-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full p-3"
             >
               <Star className="w-6 h-6 text-white" />
@@ -582,8 +575,8 @@ export const HeroSection = () => {
 
             <motion.div
               initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 1.6 }}
+              animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
+              transition={{ duration: 2, repeat: Infinity, repeatType: "loop", delay: 1.6 }}
               className="absolute top-1/2 -right-20 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl p-4"
             >
               <div className="text-white text-center">
