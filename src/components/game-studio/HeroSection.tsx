@@ -499,18 +499,18 @@ export const HeroSection = () => {
         whileHover={{ scale: 1.2 }}
       >
         <div className="flex flex-col items-center gap-2">
-          <div className="w-8 h-12 border-2 border-cyan-400 rounded-full flex justify-center relative overflow-hidden">
+          <div className="w-8 h-12 border-2 border-[#D4C37D] rounded-full flex justify-center relative overflow-hidden">
             <motion.div
-              className="w-2 h-4 bg-gradient-to-b from-cyan-400 to-purple-400 rounded-full mt-2"
+              className="w-2 h-4 bg-gradient-to-b from-[#D4C37D] to-[#F5E6A3] rounded-full mt-2"
               animate={{ y: [0, 16, 0] }}
               transition={{ duration: 2, repeat: Infinity }}
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-cyan-400/20 to-purple-400/20 rounded-full" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#D4C37D]/20 to-[#F5E6A3]/20 rounded-full" />
           </div>
           <motion.div
             animate={{ opacity: [0.5, 1, 0.5] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="text-cyan-400 text-sm font-medium"
+            className="text-[#D4C37D] text-sm font-medium"
           >
             Scroll to explore
           </motion.div>
