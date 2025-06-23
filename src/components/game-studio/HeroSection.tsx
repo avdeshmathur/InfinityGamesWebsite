@@ -321,10 +321,10 @@ export const HeroSection = () => {
             {/* Main headline with neon effect */}
             <NeonText className="mb-6">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-tight">
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400">
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#D4C37D] via-[#F5E6A3] to-[#D4C37D]">
                   INFINITY
                 </span>
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400">
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#F5E6A3] via-[#D4C37D] to-[#F5E6A3]">
                   GAMES
                 </span>
               </h1>
