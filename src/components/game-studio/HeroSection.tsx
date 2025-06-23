@@ -393,7 +393,7 @@ export const HeroSection = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 border-2 border-cyan-400 text-cyan-400 rounded-full font-bold text-lg hover:bg-cyan-400/10 transition-all duration-300 flex items-center gap-3 justify-center"
+                className="px-8 py-4 border-2 border-[#D4C37D] text-[#D4C37D] rounded-full font-bold text-lg hover:bg-[#D4C37D]/10 transition-all duration-300 flex items-center gap-3 justify-center"
               >
                 <Play className="w-5 h-5" />
                 <span>Watch Trailer</span>
