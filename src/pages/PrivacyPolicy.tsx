@@ -15,7 +15,7 @@ const sections = [
     content: [
       "Currently, the following games are live and covered by this privacy policy:",
       "• Smash N Collect",
-      "• Hop Jam"
+      "• Gacha Heroes"
     ],
   },
   {
@@ -151,7 +151,7 @@ const PrivacyPolicy = () => {
                   Our Commitment to Privacy
                 </h2>
                 <p className="text-gray-300 leading-relaxed">
-                  Infinity Games Studio ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal data when you use our mobile games and related services (collectively, "Services"), including Smash N Collect and Hop Jam. By downloading, installing, or using our Services, you agree to the practices described in this Privacy Policy. If you do not agree, please do not use our Services.
+                  Infinity Games Studio ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal data when you use our mobile games and related services (collectively, "Services"), including Smash N Collect and Gacha Heroes. By downloading, installing, or using our Services, you agree to the practices described in this Privacy Policy. If you do not agree, please do not use our Services.
                 </p>
               </div>
             </motion.div>
