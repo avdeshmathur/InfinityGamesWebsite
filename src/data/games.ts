@@ -26,20 +26,20 @@ export const featuredGames: Game[] = [
   },
   {
     id: "2",
-    title: "Hop Jam",
+    title: "Gacha Heroes",
     description:
-      "A rhythmic platformer where players hop to the beat, collecting musical notes and unlocking new levels in a vibrant world.",
-    genre: "Rhythm Platformer",
+      "Collect, upgrade, and battle with unique heroes in this vibrant gacha RPG adventure. Summon rare characters, build your dream team, and conquer challenging quests!",
+    genre: "Gacha RPG",
     platform: ["Mobile", "Android", "iOS"],
     status: "released",
     image:
-      "/HopJamGif.gif",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&h=600&fit=crop",
     releaseDate: "2024",
     features: [
-      "Rhythm-based Gameplay",
-      "Music Integration",
-      "Level Progression",
-      "Character Customization",
+      "Hero Collection",
+      "Strategic Battles",
+      "Daily Summons",
+      "Guild System",
     ],
   },
   {
