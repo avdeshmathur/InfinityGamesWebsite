@@ -42,7 +42,7 @@ export const FeaturedGames = () => {
   return (
     <section
       id="games"
-      className="py-24 bg-gradient-to-br from-gray-900 via-slate-900 to-gray-800 relative scroll-mt-16 mt-8 shadow-2xl"
+      className="py-24 bg-slate-900 relative scroll-mt-16 mt-8 shadow-2xl"
       style={{
         backgroundImage: `
           radial-gradient(circle at 20% 80%, rgba(212, 195, 125, 0.1) 0%, transparent 50%),

@@ -296,7 +296,7 @@ export const HeroSection = () => {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden pt-14 lg:pt-18"
+      className="relative min-h-screen flex items-center justify-center bg-slate-900 overflow-hidden pt-14 lg:pt-18"
       style={{
         background: `
           radial-gradient(circle at 20% 20%, rgba(212, 195, 125, 0.1) 0%, transparent 50%),
@@ -447,32 +447,6 @@ export const HeroSection = () => {
           </motion.div>
         </div>
       </div>
-
-      {/* Enhanced scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-[56%] transform -translate-x-1/2 cursor-pointer"
-        animate={{ y: [0, 15, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        whileHover={{ scale: 1.2 }}
-      >
-        <div className="flex flex-col items-center gap-2">
-          <div className="w-8 h-12 border-2 border-[#D4C37D] rounded-full flex justify-center relative overflow-hidden">
-            <motion.div
-              className="w-2 h-4 bg-gradient-to-b from-[#D4C37D] to-[#F5E6A3] rounded-full mt-2"
-              animate={{ y: [0, 16, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#D4C37D]/20 to-[#F5E6A3]/20 rounded-full" />
-          </div>
-          <motion.div
-            animate={{ opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="text-[#D4C37D] text-sm font-medium"
-          >
-            Scroll to explore
-          </motion.div>
-        </div>
-      </motion.div>
     </section>
   );
 };

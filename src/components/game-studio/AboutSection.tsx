@@ -56,7 +56,7 @@ export const AboutSection = () => {
   return (
     <section
       id="about"
-      className="relative py-20 bg-black overflow-hidden mt-8"
+      className="relative py-16 bg-slate-900 overflow-hidden mt-0"
     >
       <div className="container mx-auto px-4">
         <motion.div
@@ -67,7 +67,7 @@ export const AboutSection = () => {
           className="grid grid-cols-1 gap-12 items-center"
         >
           {/* About Us Section with its own background */}
-          <div className="bg-slate-700 rounded-2xl p-8 md:p-12 shadow-xl">
+          <div className="bg-slate-900 rounded-2xl p-8 md:p-12 shadow-xl">
             <motion.div
               variants={fadeInUp}
               className="space-y-6 max-w-3xl mx-auto text-center"
