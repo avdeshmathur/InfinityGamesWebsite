@@ -11,16 +11,11 @@ import {
   Play,
   Star,
   Crown,
-  Zap,
   Trophy,
   Users,
   ChevronDown,
-  Sparkles,
-  Target,
-  Shield,
-  Swords,
 } from "lucide-react";
-import { ParticleSystem } from "./ParticleSystem";
+import Particles from "./Particles";
 import { AnimatedCounter } from "./AnimatedCounter";
 import { AnimatedWordCycling } from "./AnimatedWordCycling";
 
@@ -52,69 +47,7 @@ const achievements = [
   },
 ];
 
-// Floating game elements
-const gameElements = [
-  {
-    icon: Shield,
-    position: "top-20 left-20",
-    delay: 0,
-    color: "text-blue-400",
-  },
-  {
-    icon: Swords,
-    position: "top-32 right-32",
-    delay: 1,
-    color: "text-red-400",
-  },
-  {
-    icon: Target,
-    position: "bottom-40 left-40",
-    delay: 2,
-    color: "text-green-400",
-  },
-  {
-    icon: Zap,
-    position: "bottom-60 right-20",
-    delay: 3,
-    color: "text-yellow-400",
-  },
-  {
-    icon: Sparkles,
-    position: "top-1/2 left-16",
-    delay: 4,
-    color: "text-purple-400",
-  },
-  {
-    icon: Trophy,
-    position: "top-1/3 right-16",
-    delay: 5,
-    color: "text-pink-400",
-  },
-];
 
-// Animated floating element component
-const FloatingGameElement = ({ icon: Icon, position, delay, color }: any) => (
-  <motion.div
-    className={`absolute ${position} hidden lg:block pointer-events-none`}
-    initial={{ opacity: 0, scale: 0, rotate: -180 }}
-    animate={{
-      opacity: [0.3, 0.7, 0.3],
-      scale: [0.8, 1.2, 0.8],
-      rotate: [0, 360],
-      y: [-20, 20, -20],
-    }}
-    transition={{
-      duration: 6,
-      repeat: Infinity,
-      ease: "easeInOut",
-      delay,
-    }}
-  >
-    <div className={`${color} drop-shadow-lg filter`}>
-      <Icon className="w-8 h-8" />
-    </div>
-  </motion.div>
-);
 
 // Neon text component
 const NeonText = ({ children, className = "", delay = 0 }: any) => (
@@ -301,60 +234,19 @@ export const HeroSection = () => {
         `,
       }}
     >
-      {/* Enhanced Particle System */}
-      <ParticleSystem />
-
-      {/* Dynamic background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        {/* Animated grid */}
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: `
-              linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px)
-            `,
-            backgroundSize: "50px 50px",
-            animation: "grid-move 20s linear infinite",
-          }}
+      {/* Particles Background */}
+      <div style={{ width: '100%', height: '100vh', position: 'absolute', top: 0, left: 0 }}>
+        <Particles
+          particleColors={['#ffffff', '#ffffff']}
+          particleCount={200}
+          particleSpread={10}
+          speed={0.1}
+          particleBaseSize={100}
+          moveParticlesOnHover={false}
+          alphaParticles={false}
+          disableRotation={false}
         />
-
-        {/* Floating orbs */}
-        {Array.from({ length: 8 }).map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-32 h-32 rounded-full blur-xl"
-            style={{
-              background: `radial-gradient(circle, ${
-                [
-                  "rgba(212, 195, 125, 0.1)",
-                  "rgba(245, 230, 163, 0.08)",
-                  "rgba(212, 195, 125, 0.06)",
-                ][i % 3]
-              } 0%, transparent 70%)`,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              x: [0, Math.random() * 200 - 100],
-              y: [0, Math.random() * 200 - 100],
-              scale: [1, 1.5, 1],
-              opacity: [0.1, 0.3, 0.1],
-            }}
-            transition={{
-              duration: 10 + Math.random() * 10,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: i * 0.5,
-            }}
-          />
-        ))}
       </div>
-
-      {/* Floating game elements */}
-      {gameElements.map((element, index) => (
-        <FloatingGameElement key={index} {...element} />
-      ))}
 
       {/* Main content */}
       <div className="container mx-auto px-4 relative z-10">
@@ -411,36 +303,7 @@ export const HeroSection = () => {
               <PhoneMockup delay={0.2} />
             </div>
 
-            {/* Floating UI elements around phones */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -12, 0] }}
-              transition={{ duration: 2, repeat: Infinity, repeatType: "loop", delay: 1.2 }}
-              className="absolute top-10 -left-10 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full p-3"
-            >
-              <Trophy className="w-6 h-6 text-white" />
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1, y: [0, 12, 0] }}
-              transition={{ duration: 2, repeat: Infinity, repeatType: "loop", delay: 1.4 }}
-              className="absolute bottom-20 -right-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full p-3"
-            >
-              <Star className="w-6 h-6 text-white" />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
-              transition={{ duration: 2, repeat: Infinity, repeatType: "loop", delay: 1.6 }}
-              className="absolute top-1/2 -right-20 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl p-4"
-            >
-              <div className="text-white text-center">
-                <div className="font-bold text-xl">4.9★</div>
-                <div className="text-xs opacity-80">Rating</div>
-              </div>
-            </motion.div>
           </motion.div>
         </div>
       </div>

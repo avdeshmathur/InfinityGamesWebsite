@@ -46,10 +46,10 @@ const values = [
 ];
 
 const achievements = [
-  { number: "50M+", label: "Players Reached", icon: Users },
-  { number: "95%", label: "Positive Reviews", icon: Heart },
-  { number: "25+", label: "Industry Awards", icon: Award },
-  { number: "8", label: "Years in Business", icon: Rocket },
+  { number: "0", label: "Players Reached", icon: Users },
+  { number: "100%", label: "Positive Reviews", icon: Heart },
+  { number: "0", label: "Industry Awards", icon: Award },
+  { number: "0", label: "Years in Business", icon: Rocket },
 ];
 
 export const AboutSection = () => {
