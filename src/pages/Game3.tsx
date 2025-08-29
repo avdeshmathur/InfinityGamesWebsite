@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { FaGooglePlay, FaAppStore, FaGlobe, FaDiscord, FaTwitter, FaLinkedin, FaArrowLeft } from "react-icons/fa";
 import { ArrowLeft } from "lucide-react";
+import { useNavigate, Link } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 import { BackToHomeButton } from "@/components/BackToHomeButton";
 
-export default function Game3() {
+const Game3 = () => {
   const navigate = useNavigate();
 
   return (
@@ -20,36 +21,124 @@ export default function Game3() {
             transition={{ duration: 0.6 }}
             className="text-center space-y-4"
           >
-            <h1 className="text-4xl sm:text-5xl font-bold text-white">
-              Game{" "}
-              <span className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
-                Three
-              </span>
+            <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
+              Chaos In Clouds
             </h1>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Experience the thrill of our third game.
-            </p>
           </motion.div>
         </div>
       </header>
-
-      {/* Main Content */}
       <div className="container mx-auto px-4 py-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 text-[#D4C37D]">
-              Coming Soon
-            </h1>
+          {/* Hero Section */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50">
+              <div className="space-y-6">
+                <h2 className="text-4xl font-bold text-white">
+                  Chaos In Clouds
+                </h2>
+                <p className="text-xl text-gray-300">
+                  Coming Soon! Prepare for high-flying chaos in the skies. Battle in the clouds, unleash powerful abilities, and dominate the aerial arena in this upcoming mobile game.
+                </p>
+                <div className="flex gap-4">
+                  <Button disabled className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] text-slate-900 border-0 opacity-50">
+                    <FaGooglePlay className="mr-2" />
+                    Coming Soon
+                  </Button>
+                </div>
+              </div>
+            </div>
+            <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50">
+              <div className="relative w-full h-full flex items-center justify-center">
+                <img
+                  src="/ChaosInCloudsGIF.gif"
+                  alt="Chaos In Clouds Game Preview"
+                  className="rounded-lg shadow-2xl w-full h-auto object-contain"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Gameplay Section */}
+          <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50 mb-8">
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Gameplay
+              </h2>
+              <p className="text-gray-300">
+                Details coming soon. Stay tuned for more information on this exciting aerial adventure.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-slate-700/50 p-4 rounded-lg">
+                  <h3 className="text-[#D4C37D] font-semibold mb-2">Release</h3>
+                  <p className="text-gray-300">TBA</p>
+                </div>
+                <div className="bg-slate-700/50 p-4 rounded-lg">
+                  <h3 className="text-[#D4C37D] font-semibold mb-2">Platforms</h3>
+                  <p className="text-gray-300">iOS & Android</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Key Features Section */}
+          <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50 mb-8">
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-white">
+                Key Features
+              </h2>
+              <p className="text-gray-300">
+                Feature details will be revealed soon. Expect thrilling aerial combats and more!
+              </p>
+            </div>
+          </div>
+
+          {/* Available On and Join Community Section */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            {/* Available On */}
+            <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50">
+              <div className="space-y-6">
+                <h2 className="text-3xl font-bold text-white">
+                  Available On
+                </h2>
+                <p className="text-gray-300">
+                  Coming soon to Google Play and App Store.
+                </p>
+              </div>
+            </div>
+
+            {/* Join Community */}
+            <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50">
+              <div className="space-y-6">
+                <h2 className="text-3xl font-bold text-white">
+                  Join the Community
+                </h2>
+                <p className="text-gray-300">
+                  Connect with other players, share your anticipation, and stay updated with the latest news and updates.
+                </p>
+                <div className="flex gap-4">
+                  <Button variant="outline" className="border-slate-700 text-black hover:border-[#D4C37D] hover:text-[#D4C37D] transition-colors">
+                    <FaDiscord className="mr-2" />
+                    Discord
+                  </Button>
+                  <Button variant="outline" className="border-slate-700 text-black hover:border-[#D4C37D] hover:text-[#D4C37D] transition-colors">
+                    <FaTwitter className="mr-2" />
+                    Twitter
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
 
-      {/* Footer (Copied from Game2) */}
+      {/* Footer */}
       <Footer />
     </div>
   );
-}
+};
+
+export default Game3;

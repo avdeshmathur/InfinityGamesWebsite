@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -39,6 +40,7 @@ const statusLabels = {
 };
 
 export const FeaturedGames = () => {
+  const navigate = useNavigate();
   return (
     <section
       id="games"
@@ -113,13 +115,13 @@ export const FeaturedGames = () => {
                 onClick={() => {
                   const gameRoutes = {
                     "1": "/games/smash-n-collect",
-                    "2": "/games/hop-jam",
-                    "3": "/games/game3",
-                    "4": "/games/game4",
-                  };
+                    "2": "/games/gaucha-heroes",
+                    "3": "/games/chaos-in-clouds",
+                    "4": "/games/battle-mania",
+                  } as const;
                   const route = gameRoutes[game.id as keyof typeof gameRoutes];
                   if (route) {
-                    window.open(route, "_blank");
+                    navigate(route);
                   }
                 }}
               >

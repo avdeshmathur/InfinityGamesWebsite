@@ -21,15 +21,9 @@ const Game1 = () => {
             transition={{ duration: 0.6 }}
             className="text-center space-y-4"
           >
-            <h1 className="text-4xl sm:text-5xl font-bold text-white">
-              Game{" "}
-              <span className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
-                One
-              </span>
+            <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
+              Smash N Collect
             </h1>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Experience the thrill of our first game.
-            </p>
           </motion.div>
         </div>
       </header>
@@ -60,7 +54,7 @@ const Game1 = () => {
             <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50">
               <div className="relative w-full h-full flex items-center justify-center">
                 <img
-                  src="/SmashNCollectGif.gif"
+                  src="/SmashNCollectGIF.gif"
                   alt="Smash N Collect Game Preview"
                   className="rounded-lg shadow-2xl w-full h-auto object-contain"
                 />
@@ -171,4 +165,4 @@ const Game1 = () => {
   );
 };
 
-export default Game1; 
+export default Game1;

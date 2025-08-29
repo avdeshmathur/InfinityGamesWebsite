@@ -21,15 +21,9 @@ const Game2 = () => {
             transition={{ duration: 0.6 }}
             className="text-center space-y-4"
           >
-            <h1 className="text-4xl sm:text-5xl font-bold text-white">
-              Game{" "}
-              <span className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
-                Two
-              </span>
+            <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] bg-clip-text text-transparent">
+              Gaucha Hero
             </h1>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Experience the thrill of our second game.
-            </p>
           </motion.div>
         </div>
       </header>
@@ -44,10 +38,10 @@ const Game2 = () => {
             <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50">
               <div className="space-y-6">
                 <h2 className="text-4xl font-bold text-white">
-                  Hop Jam
+                  Gaucha Hero
                 </h2>
                 <p className="text-xl text-gray-300">
-                  Experience the rhythm of Hop Jam, where every hop is a beat and every level is a new dance. Master the art of timing and rhythm in this unique musical platformer.
+                  Embark on an epic adventure in Gaucha Hero, where you take on the role of a fearless gaucha defending your homeland from invaders. Ride through vast pampas, battle fierce enemies, and uncover ancient secrets in this action-packed mobile game.
                 </p>
                 <div className="flex gap-4">
                   <Button className="bg-gradient-to-r from-[#D4C37D] to-[#F5E6A3] hover:from-[#B8A65C] hover:to-[#D4C37D] text-slate-900 border-0">
@@ -60,8 +54,8 @@ const Game2 = () => {
             <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50">
               <div className="relative w-full h-full flex items-center justify-center">
                 <img
-                  src="/HopJamGif.gif"
-                  alt="Hop Jam Game Preview"
+                  src="/GauchaHeroesGIF.gif"
+                  alt="Gaucha Hero Game Preview"
                   className="rounded-lg shadow-2xl w-full h-auto object-contain"
                 />
               </div>
@@ -75,7 +69,7 @@ const Game2 = () => {
                 Gameplay
               </h2>
               <p className="text-gray-300">
-                Hop to the beat, collect musical notes, and overcome obstacles in this rhythm-based platformer. With its unique blend of music and gameplay, Hop Jam offers an engaging experience for players of all skill levels.
+                Ride your trusty horse, wield traditional weapons like lassos and bolos, and engage in thrilling combats across diverse landscapes. With an engaging storyline and challenging quests, Gaucha Hero provides hours of immersive entertainment for adventure enthusiasts.
               </p>
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-slate-700/50 p-4 rounded-lg">
@@ -101,19 +95,19 @@ const Game2 = () => {
                   <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
                     <span className="text-slate-900 font-bold">✓</span>
                   </div>
-                  <p className="text-gray-300">Rhythm-based platforming gameplay</p>
+                  <p className="text-gray-300">Dynamic horse-riding and combat mechanics</p>
                 </li>
                 <li className="flex items-start gap-3">
                   <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
                     <span className="text-slate-900 font-bold">✓</span>
                   </div>
-                  <p className="text-gray-300">Original soundtrack with multiple genres</p>
+                  <p className="text-gray-300">Rich storyline with multiple quests</p>
                 </li>
                 <li className="flex items-start gap-3">
                   <div className="w-6 h-6 rounded-full bg-[#D4C37D] flex items-center justify-center mt-1">
                     <span className="text-slate-900 font-bold">✓</span>
                   </div>
-                  <p className="text-gray-300">Challenging levels with unique mechanics</p>
+                  <p className="text-gray-300">Customizable characters and upgrades</p>
                 </li>
               </ul>
             </div>
@@ -171,4 +165,4 @@ const Game2 = () => {
   );
 };
 
-export default Game2; 
+export default Game2;

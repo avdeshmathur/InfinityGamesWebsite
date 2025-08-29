@@ -141,35 +141,35 @@ const NeonText = ({ children, className = "", delay = 0 }: any) => (
   </motion.div>
 );
 
-// Game images for cycling display
+// Game images for cycling display (use GIFs from public folder)
 const gameImages = [
   {
     id: 1,
-    name: "Epic Quest",
-    image: "https://images.pexels.com/photos/1293269/pexels-photo-1293269.jpeg", // Fantasy game scene
-    category: "RPG",
-    color: "from-purple-600 to-blue-600",
+    name: "Chaos in Clouds",
+    image: "/ChaosInCloudsGIF.gif",
+    category: "Arcade",
+    color: "from-indigo-600 to-purple-600",
   },
   {
     id: 2,
-    name: "Speed Rush",
-    image: "https://images.pexels.com/photos/1637861/pexels-photo-1637861.jpeg", // Racing/sports scene
-    category: "Racing",
+    name: "Smash N Collect",
+    image: "/SmashNCollectGIF.gif",
+    category: "Arcade",
     color: "from-red-600 to-orange-600",
   },
   {
     id: 3,
-    name: "Puzzle Master",
-    image: "https://images.pexels.com/photos/1040157/pexels-photo-1040157.jpeg", // Puzzle/strategy
-    category: "Puzzle",
-    color: "from-green-600 to-teal-600",
+    name: "Battle Mania",
+    image: "/BattleManiaGIF.gif",
+    category: "Action",
+    color: "from-yellow-500 to-orange-500",
   },
   {
     id: 4,
-    name: "Space Wars",
-    image: "https://images.pexels.com/photos/586063/pexels-photo-586063.jpeg", // Space/sci-fi
-    category: "Action",
-    color: "from-indigo-600 to-purple-600",
+    name: "Gaucha Heroes",
+    image: "/GauchaHeroesGIF.gif",
+    category: "RPG",
+    color: "from-green-600 to-teal-600",
   },
 ];
 
@@ -180,7 +180,7 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % gameImages.length);
-    }, 3000); // Change image every 3 seconds
+    }, 8000); // Change image every 8 seconds
 
     return () => clearInterval(interval);
   }, []);
@@ -192,9 +192,9 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
       initial={{ opacity: 0, y: 100, rotateX: 20 }}
       animate={{ opacity: 1, y: 0, rotateX: 0 }}
       transition={{ duration: 1, delay }}
-      className="relative hidden md:block" // Hide on mobile (screens < 768px)
+      className="relative block pb-6 md:pb-0"
     >
-      <div className="relative w-64 h-[500px] mx-auto">
+      <div className="relative w-56 h-[420px] md:w-64 md:h-[500px] mx-auto">
         {/* Phone frame with minimal bezel */}
         <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-black rounded-[3rem] p-1.5 shadow-2xl">
           {/* Inner frame with subtle bezel */}
@@ -217,17 +217,13 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
                       transition={{ duration: 0.5 }}
                       className="absolute inset-0"
                     >
-                      {/* Game image full screen */}
+                      {/* Game image full screen (no overlay tint) */}
                       <div className="absolute inset-0">
                         <img
                           src={currentGame.image}
                           alt={currentGame.name}
                           className="w-full h-full object-cover"
                         />
-                        {/* Game overlay */}
-                        <div
-                          className={`absolute inset-0 bg-gradient-to-t ${currentGame.color}/30 to-transparent`}
-                        ></div>
                       </div>
 
                       {/* Game title overlay */}
@@ -245,8 +241,7 @@ const PhoneMockup = ({ delay = 0 }: { delay?: number }) => {
               </div>
             </div>
 
-            {/* Screen glow effect */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#D4C37D]/5 to-[#F5E6A3]/5 pointer-events-none rounded-[2.5rem]"></div>
+            {/* Screen glow effect removed for clarity */}
           </div>
         </div>
 
@@ -369,7 +364,8 @@ export const HeroSection = () => {
             {/* Animated subheading with word cycling */}
             <AnimatedWordCycling />
 
-            {/* Achievement stats */}
+            {/* Achievement stats (temporarily commented out) */}
+            {/**
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -402,6 +398,7 @@ export const HeroSection = () => {
                 </motion.div>
               ))}
             </motion.div>
+            **/}
           </div>
 
           {/* Right side - Phone mockups */}

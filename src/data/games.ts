@@ -20,20 +20,20 @@ export const featuredGames: Game[] = [
     platform: ["Mobile", "Android", "iOS"],
     status: "released",
     image:
-      "/SmashNCollectGif.gif",
+      "/SmashNCollectGIF.gif",
     releaseDate: "2024",
     features: ["Addictive Gameplay", "Power-ups", "Daily Rewards", "Leaderboards"],
   },
   {
     id: "2",
-    title: "Gacha Heroes",
+    title: "Gaucha Heroes",
     description:
       "Collect, upgrade, and battle with unique heroes in this vibrant gacha RPG adventure. Summon rare characters, build your dream team, and conquer challenging quests!",
     genre: "Gacha RPG",
     platform: ["Mobile", "Android", "iOS"],
     status: "released",
     image:
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&h=600&fit=crop",
+      "/GauchaHeroesGIF.gif",
     releaseDate: "2024",
     features: [
       "Hero Collection",
@@ -44,38 +44,38 @@ export const featuredGames: Game[] = [
   },
   {
     id: "3",
-    title: "Neon City Racers",
+    title: "Chaos in Clouds",
     description:
-      "High-speed racing through cyberpunk cityscapes with customizable vehicles, dynamic weather, and an immersive futuristic world.",
-    genre: "Racing",
-    platform: ["PC", "PlayStation 5", "Xbox Series X"],
-    status: "coming-soon",
+      "Dodge obstacles and master the skies in a fast-paced arcade adventure above the clouds.",
+    genre: "Arcade",
+    platform: ["Mobile", "Android", "iOS"],
+    status: "released",
     image:
-      "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=800&h=600&fit=crop",
-    releaseDate: "2025",
+      "/ChaosInCloudsGIF.gif",
+    releaseDate: "2024",
     features: [
-      "60+ Vehicles",
-      "Dynamic Weather",
-      "Online Multiplayer",
-      "Track Editor",
+      "Endless Runner",
+      "Power-ups",
+      "Leaderboards",
+      "Daily Challenges",
     ],
   },
   {
     id: "4",
-    title: "Mystic Legends",
+    title: "Battle Mania",
     description:
-      "A turn-based strategy game with deep lore, tactical combat, and magical creatures in a beautifully crafted fantasy universe.",
-    genre: "Strategy RPG",
-    platform: ["PC", "Mobile", "Nintendo Switch"],
+      "Fast, over-the-top action where every second counts. Smash through waves and chase high scores!",
+    genre: "Action",
+    platform: ["Mobile", "Android", "iOS"],
     status: "released",
     image:
-      "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop",
-    releaseDate: "2023",
+      "/BattleManiaGIF.gif",
+    releaseDate: "2024",
     features: [
-      "Turn-based Combat",
-      "Creature Collection",
-      "Story Campaign",
-      "PvP Arena",
+      "Combo System",
+      "Power-ups",
+      "Boss Fights",
+      "Arcade Leaderboards",
     ],
   },
 ];

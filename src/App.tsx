@@ -29,9 +29,9 @@ const App = () => (
           <Route path="/cookies" element={<Cookies />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/games/smash-n-collect" element={<Game1 />} />
-          <Route path="/games/hop-jam" element={<Game2 />} />
-          <Route path="/games/game3" element={<Game3 />} />
-          <Route path="/games/game4" element={<Game4 />} />
+          <Route path="/games/gaucha-heroes" element={<Game2 />} />
+          <Route path="/games/chaos-in-clouds" element={<Game3 />} />
+          <Route path="/games/battle-mania" element={<Game4 />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

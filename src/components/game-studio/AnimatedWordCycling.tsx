@@ -18,7 +18,7 @@ export const AnimatedWordCycling = () => {
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.3 }}
-      className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl text-gray-300 pt-20 lg:pt-8 mb-16 lg:mb-8 max-w-3xl mx-auto lg:mx-0 font-bold flex flex-col items-center lg:items-start gap-2"
+      className="text-6xl sm:text-7xl md:text-7xl lg:text-8xl xl:text-9xl text-gray-300 pt-24 lg:pt-8 mb-16 lg:mb-8 max-w-3xl mx-auto lg:mx-0 font-bold flex flex-col items-center lg:items-start gap-2"
     >
       <span className="block">We Make</span>
       <span className="relative inline-block">

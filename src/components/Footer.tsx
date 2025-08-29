@@ -6,14 +6,14 @@ import { staggerContainer, staggerItem } from "@/lib/animations";
 const footerLinks = {
   Games: [
     { name: "Smash N Collect", href: "/games/smash-n-collect" },
-    { name: "Hop Jam", href: "/games/hop-jam" },
-    { name: "Game 3", href: "/games/game3" },
-    { name: "Game 4", href: "/games/game4" },
+    { name: "Gaucha Heroes", href: "/games/gaucha-heroes" },
+    { name: "Chaos in Clouds", href: "/games/chaos-in-clouds" },
+    { name: "Battle Mania", href: "/games/battle-mania" },
   ],
   Company: [
     { name: "About Us", href: "#about", isScroll: true },
     { name: "Team", href: "#team", isScroll: true },
-    { name: "Careers", href: "/careers", isExternal: true },
+    { name: "Careers", href: "/careers" },
     { name: "Press Kit", href: "#" },
   ],
   Support: [
@@ -22,9 +22,9 @@ const footerLinks = {
     { name: "Bug Reports", href: "https://discord.com/channels/1381878410690691103/1381880142086803466", isExternal: true },
   ],
   Legal: [
-    { name: "Privacy Policy", href: "/privacy-policy", isExternal: true },
-    { name: "Terms of Service", href: "/terms-of-service", isExternal: true },
-    { name: "Cookie Policy", href: "/cookies", isExternal: true },
+    { name: "Privacy Policy", href: "/privacy-policy" },
+    { name: "Terms of Service", href: "/terms-of-service" },
+    { name: "Cookie Policy", href: "/cookies" },
   ],
 };
 
