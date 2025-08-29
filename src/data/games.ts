@@ -20,7 +20,7 @@ export const featuredGames: Game[] = [
     platform: ["Mobile", "Android", "iOS"],
     status: "released",
     image:
-      "/SmashNCollectGIF.gif",
+      "/SmashNCollectGif.gif",
     releaseDate: "2024",
     features: ["Addictive Gameplay", "Power-ups", "Daily Rewards", "Leaderboards"],
   },

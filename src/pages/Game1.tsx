@@ -54,7 +54,7 @@ const Game1 = () => {
             <div className="bg-slate-800/50 rounded-xl p-8 shadow-xl border border-slate-700/50">
               <div className="relative w-full h-full flex items-center justify-center">
                 <img
-                  src="/SmashNCollectGIF.gif"
+                  src="/SmashNCollectGif.gif"
                   alt="Smash N Collect Game Preview"
                   className="rounded-lg shadow-2xl w-full h-auto object-contain"
                 />

@@ -153,7 +153,7 @@ const gameImages = [
   {
     id: 2,
     name: "Smash N Collect",
-    image: "/SmashNCollectGIF.gif",
+    image: "/SmashNCollectGif.gif",
     category: "Arcade",
     color: "from-red-600 to-orange-600",
   },
