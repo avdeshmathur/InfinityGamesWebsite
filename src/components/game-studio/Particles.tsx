@@ -130,12 +130,14 @@ const Particles = ({
     resize();
 
     const handleMouseMove = (e: MouseEvent) => {
+      if (!moveParticlesOnHover) return;
       const rect = container.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
       mouseRef.current = { x, y };
     };
 
+    // Only add mouse event listener if moveParticlesOnHover is true
     if (moveParticlesOnHover) {
       container.addEventListener("mousemove", handleMouseMove);
     }
@@ -195,10 +197,12 @@ const Particles = ({
 
       program.uniforms.uTime.value = elapsed * 0.001;
 
+      // Only move particles based on mouse if moveParticlesOnHover is enabled
       if (moveParticlesOnHover) {
         particles.position.x = -mouseRef.current.x * particleHoverFactor;
         particles.position.y = -mouseRef.current.y * particleHoverFactor;
       } else {
+        // Reset particle position to center when mouse interaction is disabled
         particles.position.x = 0;
         particles.position.y = 0;
       }
