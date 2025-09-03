@@ -350,15 +350,12 @@ export const HeroSection = () => {
           </div>
 
           {/* Right side - Phone mockups */}
-          <motion.div
-            className="relative"
-            style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-          >
+          <div className="relative">
             <div className="relative flex justify-center items-center">
               {/* Main phone */}
               <PhoneMockup delay={0.2} />
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
