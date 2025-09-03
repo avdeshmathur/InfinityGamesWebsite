@@ -252,8 +252,67 @@ export const HeroSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
           {/* Left side - Main content */}
           <div className="text-center lg:text-left">
-            {/* Animated subheading with word cycling */}
-            <AnimatedWordCycling />
+            
+            {/* Animated subheading with word cycling */}  
+            // Tagline component
+const Tagline = () => {
+  const words = [
+    "Experienced",
+    "Loved",
+    "Lived",
+    "Mastered",
+    "Remembered",
+    "Discovered",
+  ];
+
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % words.length);
+    }, 2000); // change every 2s
+    return () => clearInterval(interval);
+  }, [words.length]);
+
+  return (
+    <div className="text-center lg:text-left font-extrabold leading-tight">
+      {/* Line 1 */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="text-3xl md:text-5xl text-white"
+      >
+        Built to Be
+      </motion.div>
+
+      {/* Line 2 with cycling words */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={index}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          transition={{ duration: 0.5 }}
+          className="text-5xl md:text-7xl text-[#D4C37D]"
+        >
+          {words[index]}
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Line 3 */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className="text-3xl md:text-5xl text-white"
+      >
+        Games
+      </motion.div>
+    </div>
+  );
+};
+
 
             {/* Achievement stats (temporarily commented out) */}
             {/**
