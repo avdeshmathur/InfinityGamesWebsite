@@ -1,7 +1,5 @@
 import {
   motion,
-  useMotionValue,
-  useTransform,
   AnimatePresence,
 } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
@@ -243,40 +241,7 @@ const Tagline = () => {
 };
 
 export const HeroSection = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
-
-  // Mouse tracking for interactive effects
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (heroRef.current) {
-        const rect = heroRef.current.getBoundingClientRect();
-        setMousePosition({
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
-        });
-      }
-    };
-
-    const heroElement = heroRef.current;
-    if (heroElement) {
-      heroElement.addEventListener("mousemove", handleMouseMove);
-      return () =>
-        heroElement.removeEventListener("mousemove", handleMouseMove);
-    }
-  }, []);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const rotateX = useTransform(mouseY, [0, 400], [5, -5]);
-  const rotateY = useTransform(mouseX, [0, 400], [-5, 5]);
-
-  useEffect(() => {
-    mouseX.set(mousePosition.x);
-    mouseY.set(mousePosition.y);
-  }, [mousePosition, mouseX, mouseY]);
 
   return (
     <section
