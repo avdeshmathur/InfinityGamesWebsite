@@ -204,18 +204,28 @@ const Tagline = () => {
   }, [words.length]);
 
   return (
-    <div className="text-center lg:text-left font-extrabold leading-tight">
-      {/* Line 1 */}
+    <div className="text-center lg:text-left font-extrabold leading-tight pt-8 md:pt-0 pl-0 lg:pl-8">
+      {/* Line 1 - Built */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="text-3xl md:text-5xl text-white"
+        className="text-5xl md:text-7xl lg:text-8xl text-white"
       >
-        Built to Be
+        Built
       </motion.div>
 
-      {/* Line 2 with cycling words */}
+      {/* Line 2 - to Be */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.1 }}
+        className="text-5xl md:text-7xl lg:text-8xl text-white"
+      >
+        to be
+      </motion.div>
+
+      {/* Line 3 - Cycling words */}
       <AnimatePresence mode="wait">
         <motion.div
           key={index}
@@ -223,21 +233,11 @@ const Tagline = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.5 }}
-          className="text-5xl md:text-7xl text-[#D4C37D]"
+          className="text-5xl md:text-7xl lg:text-8xl text-[#D4C37D]"
         >
           {words[index]}
         </motion.div>
       </AnimatePresence>
-
-      {/* Line 3 */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className="text-3xl md:text-5xl text-white"
-      >
-        Games
-      </motion.div>
     </div>
   );
 };
