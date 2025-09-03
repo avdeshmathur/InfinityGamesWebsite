@@ -179,15 +179,15 @@ const Particles = ({
 
       program.uniforms.uTime.value = elapsed * 0.001;
 
-      // Keep particles centered (no mouse interaction)
+      // Keep particles completely static - no mouse interaction
       particles.position.x = 0;
       particles.position.y = 0;
+      particles.position.z = 0;
 
-      if (!disableRotation) {
-        particles.rotation.x = Math.sin(elapsed * 0.0002) * 0.1;
-        particles.rotation.y = Math.cos(elapsed * 0.0005) * 0.15;
-        particles.rotation.z += 0.01 * speed;
-      }
+      // Keep particles rotation static - no automatic rotation
+      particles.rotation.x = 0;
+      particles.rotation.y = 0;
+      particles.rotation.z = 0;
 
       renderer.render({ scene: particles, camera });
     };
@@ -217,6 +217,7 @@ const Particles = ({
     <div
       ref={containerRef}
       className={`particles-container ${className || ''}`}
+      style={{ pointerEvents: 'none' }} // Disable all mouse interactions
     />
   );
 };
