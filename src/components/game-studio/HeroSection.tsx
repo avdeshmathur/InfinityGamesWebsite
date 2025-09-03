@@ -222,7 +222,7 @@ const Tagline = () => {
         transition={{ duration: 0.6, delay: 0.1 }}
         className="text-5xl md:text-7xl lg:text-8xl text-white"
       >
-        to be
+        to Be
       </motion.div>
 
       {/* Line 3 - Cycling words */}
@@ -309,8 +309,8 @@ export const HeroSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
           {/* Left side - Main content */}
           <div className="text-center lg:text-left">
-            {/* Use the Tagline component instead of AnimatedWordCycling */}
-            <Tagline />
+            {/* Use the updated AnimatedWordCycling component */}
+            <AnimatedWordCycling />
 
             {/* Achievement stats (temporarily commented out) */}
             {/*
