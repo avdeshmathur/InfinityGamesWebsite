@@ -9,16 +9,6 @@ import { BackToHomeButton } from "@/components/BackToHomeButton";
 
 const sections = [
   {
-    id: "live-games",
-    title: "Our Live Games",
-    icon: Gamepad2,
-    content: [
-      "Currently, the following games are live and covered by this privacy policy:",
-      "• Smash N Collect",
-      "• Gacha Heroes"
-    ],
-  },
-  {
     id: "data-controller",
     title: "Data Controller",
     icon: UserCheck,
