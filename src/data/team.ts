@@ -57,23 +57,6 @@ export const teamMembers: TeamMember[] = [
       "Quality Assurance",
     ],
   },
-  {
-    id: "4",
-    name: "Emily Park",
-    role: "Game Designer",
-    bio: "Gameplay designer focused on creating engaging mechanics and memorable player experiences through innovative game design principles.",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face",
-    social: {
-      twitter: "https://twitter.com/emily_gamedesign",
-      linkedin: "https://www.linkedin.com/in/emily-park-gamedesign",
-    },
-    specialties: [
-      "Gameplay Mechanics",
-      "Level Design",
-      "Player Experience",
-      "Game Balance",
-    ],
-  },
 ];
 
 export const getTeamMemberById = (id: string) => {
