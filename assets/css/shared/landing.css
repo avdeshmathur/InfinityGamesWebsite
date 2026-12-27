@@ -848,3 +848,66 @@ h1.hex-title-gradient + p {
     grid-template-columns: 1fr;
   }
 }
+
+/* Stacking cards */
+.stackcards {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.stackcards .tile {
+  position: sticky;
+  top: calc(96px + var(--n) * 22px);
+  height: 380px;
+  min-height: 0;
+  margin-bottom: 14vh;
+  transform-origin: 50% 0;
+  box-shadow: 0 -8px 40px rgba(11, 18, 32, 0.1);
+}
+.stackcards .tile:last-child {
+  margin-bottom: 0;
+}
+.stackcards .tile:hover {
+  translate: none;
+}
+.sgrid.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 860px) {
+  .sgrid.four {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 500px) {
+  .sgrid.four {
+    grid-template-columns: 1fr;
+  }
+  .stackcards .tile {
+    height: 340px;
+  }
+}
+.studio-hero,
+.stackcards .tile {
+  box-sizing: border-box;
+}
+.stackcards .tile:nth-child(1) {
+  background: linear-gradient(135deg, #dbeafe, #eff6ff 50%, #fff);
+}
+.stackcards .tile:nth-child(2) {
+  background: linear-gradient(135deg, #f4eece, #fcf9ec 50%, #fff);
+}
+.stackcards .tile:nth-child(3) {
+  background: linear-gradient(135deg, #ffe4e6, #fff1f2 50%, #fff);
+}
+.stackcards .tile:nth-child(4) {
+  background: linear-gradient(135deg, #e0e7ff, #eef2ff 50%, #fff);
+}
+.stackcards .tile:nth-child(5) {
+  background: linear-gradient(135deg, #dcfce7, #f0fdf4 50%, #fff);
+}
+
+/* Buttons inside the hexagon panels must stay clickable */
+.cbox .gicon,
+.cbox .dl-row,
+.cbox .explore {
+  pointer-events: auto !important;
+}

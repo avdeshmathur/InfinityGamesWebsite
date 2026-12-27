@@ -12,7 +12,11 @@
         const start = performance.now();
         const tick = (now) => {
           const t = Math.min(1, (now - start) / 1800);
-          target.textContent = format.format(Math.round(total * (1 - (1 - t) ** 3))) + "+";
+          const value = total * (1 - (1 - t) ** 3);
+          target.textContent =
+            total < 10
+              ? value.toFixed(Number.isInteger(total) ? 0 : 1)
+              : format.format(Math.round(value)) + "+";
           if (t < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);

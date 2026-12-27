@@ -239,6 +239,39 @@ function sampleArc(t) {
   return pos;
 }
 
+// Place the two bases in opposite corners (top and bottom on phones) so they never cover the hero text
+function placeBases() {
+  const tall = camera.aspect < 1;
+  const view = camera.clone();
+  view.position.set(0, 17.5, 22.5);
+  view.lookAt(0, 0.3, 0);
+  view.updateMatrixWorld();
+  const ray = new THREE.Raycaster();
+  const put = (origin, x, y) => {
+    ray.setFromCamera({ x, y }, view);
+    const distance = (origin.y - ray.ray.origin.y) / ray.ray.direction.y;
+    const height = origin.y;
+    ray.ray.at(distance, origin);
+    origin.y = height;
+  };
+  const close = !tall && document.getElementById("battle").dataset.layout === "close";
+  if (close) {
+    blueOrigin.set(-5.8, 0.2, 3.6);
+    redOrigin.set(5.8, 1.0, -3.8);
+  } else {
+    put(blueOrigin, tall ? 0 : -0.7, tall ? -0.7 : -0.55);
+    put(redOrigin, tall ? 0 : 0.7, tall ? 0.6 : 0.4);
+  }
+  const scale = close ? 0.88 : tall ? 0.5 : Math.min(0.72, 0.42 * camera.aspect);
+  [blueBase, redBase].forEach((base) => base.scale.setScalar(scale));
+  blueBase.position.copy(blueOrigin);
+  redBase.position.copy(redOrigin);
+  arcStart.set(blueOrigin.x, blueOrigin.y + 2.2, blueOrigin.z);
+  arcEnd.set(redOrigin.x, redOrigin.y + 1.1, redOrigin.z);
+  shockRing.position.set(redOrigin.x, redOrigin.y + 0.5, redOrigin.z);
+}
+placeBases();
+
 // Scroll progress mapping (0..1 across document, with hero runway occupying 0..0.62)
 const heroCopy = document.getElementById("hero-copy");
 const battleLabel = document.getElementById("battle-label");
@@ -264,6 +297,7 @@ window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  placeBases();
 });
 
 const clock = new THREE.Clock();
@@ -274,9 +308,8 @@ function renderLoop() {
   smoothProgress = lerp(smoothProgress, targetProgress, 0.085);
 
   // Normalize hero runway progress (0..1 over first ~2400px of scroll)
-  const heroSection = document.querySelector("section.h-\\[400vh\\]");
-  const heroHeight = heroSection ? heroSection.offsetHeight - window.innerHeight : 1;
-  let battleT = Math.min(1, Math.max(0, window.scrollY / Math.max(1, heroHeight)));
+  const battle = document.getElementById("battle").getBoundingClientRect();
+  let battleT = Math.min(1, Math.max(0, -battle.top / Math.max(1, battle.height - window.innerHeight)));
 
   if (replayOverride) {
     const elapsed = performance.now() - replayOverride.startTime;

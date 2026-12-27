@@ -1,0 +1,44 @@
+/* Stacking cards with artwork: home page and game pages */
+.stackcards .tile {
+  height: 280px;
+  min-height: 0;
+  margin-bottom: 10vh;
+  justify-content: center;
+  padding-right: 250px;
+}
+.stackcards .tile:last-child {
+  margin-bottom: 0;
+}
+.stackcards .tile::after {
+  display: none;
+}
+.stackcards .tile h3 {
+  font-size: clamp(30px, 3.4vw, 42px);
+}
+.art {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  width: 210px;
+  transform: translateY(-50%);
+  transition: transform 0.5s;
+}
+.tile:hover .art {
+  transform: translateY(-50%) scale(1.08) rotate(-4deg);
+}
+@media (max-width: 600px) {
+  .stackcards .tile {
+    height: 390px;
+    justify-content: flex-end;
+    padding-right: 28px;
+  }
+  .art {
+    top: 90px;
+    right: 50%;
+    width: 170px;
+    transform: translate(50%, -50%);
+  }
+  .tile:hover .art {
+    transform: translate(50%, -50%) scale(1.08);
+  }
+}

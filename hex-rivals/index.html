@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hex Rivals — Infinity Games Studio</title>
+
+    <!-- Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap"
+    />
+    <script src="/assets/js/core/tailwind-config.js"></script>
+    <link rel="stylesheet" href="/assets/css/shared/footer.css" />
+    <link rel="stylesheet" href="/assets/css/shared/landing.css" />
+    <link rel="stylesheet" href="/assets/css/shared/cards.css" />
+  </head>
+  <body class="selection:bg-gold/30 selection:text-ink">
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Fixed Full-Viewport 3D Battle Canvas -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Sticky Glassmorphism Navbar -->
+    <header class="glass-nav fixed top-0 inset-x-0 z-50">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2.5 focus:outline-none">
+          <img
+            src="/assets/images/brand/logo.png"
+            alt="Infinity Games Studio logo"
+            width="32"
+            height="32"
+            class="block"
+          />
+          <span class="font-display font-bold text-sm sm:text-[15px] tracking-tight text-ink">
+            Infinity Games Studio
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-xs font-medium text-muted">
+          <a href="/" class="hover:text-ink transition-colors">Studio</a
+          ><a href="#bento" class="hover:text-ink transition-colors">Gameplay</a
+          ><a href="#reviews" class="hover:text-ink transition-colors">Reviews</a
+          ><a href="#download" class="hover:text-ink transition-colors">Download</a>
+        </nav>
+
+        <button
+          onclick="openStoreModal('Hex Rivals')"
+          class="store-btn px-4 py-2 rounded-full text-white text-xs font-semibold"
+        >
+          Get the Game
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- =========================================================
+         1. 400vh SCROLL-LINKED 3D HERO BATTLE RUNWAY
+         ========================================================= -->
+      <section id="battle" class="relative h-[400vh] w-full">
+        <!-- Sticky Hero Overlay (fades out cleanly as you scroll) -->
+        <div
+          class="sticky top-0 h-screen w-full flex flex-col items-center justify-between px-5 pt-24 pb-10 pointer-events-none"
+        >
+          <div
+            id="hero-copy"
+            class="my-auto flex flex-col items-center text-center max-w-3xl mx-auto transition-transform duration-75"
+          >
+            <h1
+              class="font-display font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-[-0.04em] hex-title-gradient leading-[1.02] pb-2"
+            >
+              Hex Rivals
+            </h1>
+
+            <p class="mt-4 text-base sm:text-xl text-slate-700 font-medium max-w-lg">
+              Build your hex base. Aim across the gap. Shatter rivals.
+            </p>
+            <div class="dl-row mt-7 mb-6 pointer-events-auto">
+              <button type="button" class="dl" onclick="getStore('App Store')">
+                <i class="fa-brands fa-apple" aria-hidden="true"></i
+                ><span><small>Download on the</small><b>App Store</b></span></button
+              ><button type="button" class="dl" onclick="getStore('Google Play')">
+                <i class="fa-brands fa-google-play" aria-hidden="true"></i
+                ><span><small>Get it on</small><b>Google Play</b></span>
+              </button>
+            </div>
+            <!-- Subtle Battle Phase Pill + Replay Trigger -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pointer-events-auto">
+              <div
+                id="battle-status"
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/80 text-[11px] font-semibold tracking-[0.18em] uppercase text-muted shadow-sm"
+              >
+                <span id="battle-dot" class="w-2 h-2 rounded-full bg-sky-500"></span>
+                <span id="battle-label">Scroll to fire</span>
+              </div>
+              <button
+                id="replay-shot-btn"
+                type="button"
+                onclick="triggerReplayShot()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ink text-white text-[11px] font-semibold tracking-wide shadow-sm hover:bg-blue-700 transition-colors"
+              >
+                <span>Fire Shot</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="bento" class="sheet white">
+        <div class="wrap">
+          <h2 class="head" data-anim="up">Built for quick duels.<span> Made to be replayed.</span></h2>
+          <div class="stackcards">
+            <article class="tile bg-gradient-to-br from-[#DBEAFE] via-[#EFF6FF] to-white" style="--n: 0">
+              <svg class="art" data-art="aim" viewBox="0 0 200 180" aria-hidden="true"></svg>
+              <p class="tag text-blue-600">PvP</p>
+              <h3>Duel with one thumb.</h3>
+              <p class="desc">Portrait hexagon battles. Aim, launch, shatter.</p>
+            </article>
+            <article class="tile bg-gradient-to-br from-[#F4EECE] via-[#FCF9EC] to-white" style="--n: 1">
+              <svg class="art" data-art="build" viewBox="0 0 200 180" aria-hidden="true"></svg>
+              <p class="tag text-gold-deep">Base</p>
+              <h3>Build your base.</h3>
+              <p class="desc">Unlock units and place them on your hex grid.</p>
+            </article>
+            <article class="tile bg-gradient-to-br from-[#FFE4E6] via-[#FFF1F2] to-white" style="--n: 2">
+              <svg class="art" data-art="unlock" viewBox="0 0 200 180" aria-hidden="true"></svg>
+              <p class="tag text-rose-600">Arsenal</p>
+              <h3>Unlock new weapons and units.</h3>
+              <p class="desc">Upgrade them and make your base stronger.</p>
+            </article>
+            <article class="tile bg-gradient-to-br from-[#E0E7FF] via-[#EEF2FF] to-white" style="--n: 3">
+              <svg class="art" data-art="ranked" viewBox="0 0 200 180" aria-hidden="true"></svg>
+              <p class="tag text-indigo-600">Ranked</p>
+              <h3>Collect more trophies.</h3>
+              <p class="desc">Win matches and unlock new arenas.</p>
+            </article>
+            <article class="tile bg-gradient-to-br from-[#DCFCE7] via-[#F0FDF4] to-white" style="--n: 4">
+              <svg class="art" data-art="missions" viewBox="0 0 200 180" aria-hidden="true"></svg>
+              <p class="tag text-emerald-600">Missions</p>
+              <h3>New missions daily and weekly.</h3>
+              <p class="desc">Fresh tasks every day and bigger goals every week.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sample quotes: replace with real player reviews before launch -->
+      <section id="stats" class="sheet stats">
+        <div class="wrap">
+          <h2 class="head" data-anim="up">Every match counts.</h2>
+          <div class="sgrid">
+            <article class="stat matches" data-anim="up" style="--d: 0ms">
+              <span class="shex" aria-hidden="true">⬢</span>
+              <p class="num" data-stat="matches">0</p>
+              <p class="slabel">Matches played</p>
+            </article>
+            <article class="stat trophies" data-anim="up" style="--d: 130ms">
+              <span class="shex" aria-hidden="true">⬢</span>
+              <p class="num" data-stat="trophies">0</p>
+              <p class="slabel">Trophies won</p>
+            </article>
+            <article class="stat units" data-anim="up" style="--d: 260ms">
+              <span class="shex" aria-hidden="true">⬢</span>
+              <p class="num" data-stat="units">0</p>
+              <p class="slabel">Units destroyed</p>
+            </article>
+          </div>
+          <p id="stats-note" class="snote" hidden>Sample numbers, not live game data.</p>
+        </div>
+      </section>
+
+      <section id="reviews" class="sheet grey">
+        <div class="wrap">
+          <h2 class="head" data-anim="up">What players say.</h2>
+          <div class="quotes">
+            <figure class="quote" data-anim="left" style="--d: 0ms">
+              <blockquote>
+                “One-thumb hex duels feel super crisp. Shattering a red base never gets old.”
+              </blockquote>
+              <figcaption><b>@kai_hex</b><span>App Store</span></figcaption>
+            </figure>
+            <figure class="quote" data-anim="right" style="--d: 120ms">
+              <blockquote>
+                “Placing units on my grid and unlocking new arenas keeps every match fresh.”
+              </blockquote>
+              <figcaption><b>@maya_plays</b><span>Google Play</span></figcaption>
+            </figure>
+            <figure class="quote" data-anim="left" style="--d: 0ms">
+              <blockquote>
+                “Clean portrait layout, fast upgrades, and zero clutter between rounds.”
+              </blockquote>
+              <figcaption><b>@rohan_g</b><span>App Store</span></figcaption>
+            </figure>
+            <figure class="quote" data-anim="right" style="--d: 120ms">
+              <blockquote>
+                “Best casual PvP game on my phone right now. Missions and weapons scale great.”
+              </blockquote>
+              <figcaption><b>@zoe_arena</b><span>Google Play</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="download" class="cta">
+        <div class="cbox" data-anim="up">
+          <canvas id="hexfx" aria-hidden="true"></canvas
+          ><button type="button" class="gicon" onclick="getStore('Google Play')" aria-label="Get Hex Rivals">
+            <img src="/assets/images/brand/hex-icon.png" alt="Hex Rivals icon" />
+          </button>
+          <p class="cname">Hex Rivals</p>
+          <p class="hint">Tap the hexes</p>
+          <h2>Your next rival <em>is waiting.</em></h2>
+          <p class="csub">Build your base, aim across the gap and conquer the arenas.</p>
+          <div class="dl-row mt-10">
+            <button type="button" class="dl" onclick="getStore('App Store')">
+              <i class="fa-brands fa-apple" aria-hidden="true"></i
+              ><span><small>Download on the</small><b>App Store</b></span></button
+            ><button type="button" class="dl" onclick="getStore('Google Play')">
+              <i class="fa-brands fa-google-play" aria-hidden="true"></i
+              ><span><small>Get it on</small><b>Google Play</b></span>
+            </button>
+          </div>
+          <ul class="chips">
+            <li>Turn-based PvP</li>
+            <li>Hexagon grid</li>
+            <li>Portrait mode</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+       5. STUDIO FOOTER
+       ========================================================= -->
+    <footer class="sf">
+      <div>
+        <p class="sf-brand">
+          <img src="/assets/images/brand/logo.png" alt="" width="34" height="34" />Infinity Games Studio
+        </p>
+        <nav>
+          <a href="/">Home</a><a href="/hex-rivals">Hex Rivals</a><a href="/privacy-policy">Privacy Policy</a
+          ><a href="/terms-of-service">Terms of Service</a><a href="/cookies">Cookie Policy</a
+          ><a href="/careers">Careers</a>
+        </nav>
+        <p class="sf-small">
+          © 2027 Infinity Games Studio ·
+          <a href="mailto:contactinfinitygamesstudio@gmail.com">contactinfinitygamesstudio@gmail.com</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Store Modal -->
+    <div
+      id="store-modal"
+      class="is-hidden fixed inset-0 z-[100] flex items-center justify-center p-5 bg-ink/45 backdrop-blur-sm"
+    >
+      <div class="bg-white rounded-3xl max-w-sm w-full p-7 text-center shadow-2xl border border-slate-100">
+        <img
+          src="/assets/images/brand/logo.png"
+          alt="Infinity Games Studio logo"
+          width="44"
+          height="44"
+          class="block mx-auto mb-4"
+        />
+        <h3 id="modal-title" class="font-display font-bold text-xl text-ink">Hex Rivals</h3>
+        <p id="modal-sub" class="text-sm text-muted mt-1.5">Portrait hexagon PvP by Infinity Games Studio.</p>
+        <button
+          onclick="closeStoreModal()"
+          class="mt-6 w-full py-2.5 rounded-full bg-ink text-white text-sm font-semibold hover:opacity-90 transition-opacity"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+       THREE.JS SCROLL-LINKED HEX BATTLE & UI OBSERVERS
+       ========================================================= -->
+    <script src="/assets/js/core/config.js"></script>
+    <script src="/assets/js/components/store.js"></script>
+    <script src="/assets/js/core/animations.js"></script>
+    <script src="/assets/js/scenes/hero-scene.js"></script>
+
+    <script src="/assets/js/components/stats.js"></script>
+    <script src="/assets/js/components/hex-panel.js"></script>
+    <script src="/assets/js/components/stack.js"></script>
+    <script src="/assets/js/components/card-art.js"></script>
+    <script src="/assets/js/core/click-effects.js"></script>
+  </body>
+</html>

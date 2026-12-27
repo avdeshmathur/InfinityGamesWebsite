@@ -1,11 +1,15 @@
 # Infinity Games Studio website
 
-- index.html: home page
-- privacy-policy/, terms-of-service/, cookies/, careers/: one folder per page
-- 404.html, app-ads.txt, favicon.ico, vercel.json: must stay at the top level
-- assets/css: home.css (home), page.css (other pages), footer.css (all pages)
-- assets/js: config.js (store links), one file per feature
-- assets/images: logo, game icon, team photos
+    index.html             studio home page
+    hex-rivals/            Hex Rivals game page
+    privacy-policy/ terms-of-service/ cookies/ careers/
+    404.html app-ads.txt favicon.ico vercel.json   (must stay at the top level)
+    assets/css/shared/     styles used by several pages
+    assets/css/home/       home page only
+    assets/js/core/        config.js, click effects, scroll animations
+    assets/js/components/  team slider, cards, stats, hexagon panel, store popup
+    assets/js/scenes/      3D scenes
+    assets/images/         brand/ and team/
 
-New page: copy a page folder, edit its index.html, add the link to the footer in every page.
+Store links, stats and the click delay are in assets/js/core/config.js.
 The footer is repeated in each HTML file.

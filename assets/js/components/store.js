@@ -13,10 +13,12 @@ storeModal.addEventListener("click", (e) => {
 });
 
 function getStore(name) {
-  if (STORE_URLS[name]) {
-    window.open(STORE_URLS[name], "_blank", "noopener");
-    return;
-  }
-  openStoreModal(name);
-  document.getElementById("modal-sub").textContent = `Hex Rivals is coming soon to ${name}.`;
+  setTimeout(() => {
+    if (STORE_URLS[name]) {
+      window.location.href = STORE_URLS[name];
+      return;
+    }
+    openStoreModal(name);
+    document.getElementById("modal-sub").textContent = `Hex Rivals is coming soon to ${name}.`;
+  }, OPEN_DELAY_MS);
 }
