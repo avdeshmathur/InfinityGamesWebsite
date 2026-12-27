@@ -1,10 +1,27 @@
-/* Stacking cards with artwork: home page and game pages */
+/* Stacking panels: text and artwork on one side, phone on the other, alternating */
+.stackcards {
+  max-width: 940px;
+  margin: 0 auto;
+}
 .stackcards .tile {
-  height: 280px;
-  min-height: 0;
-  margin-bottom: 10vh;
-  justify-content: center;
-  padding-right: 250px;
+  position: sticky;
+  top: calc(88px + var(--n) * 14px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 24px;
+  box-sizing: border-box;
+  height: min(500px, calc(100vh - 170px));
+  height: min(500px, calc(100svh - 170px));
+  min-height: 320px;
+  margin-bottom: 12vh;
+  padding: 28px 40px;
+}
+.stackcards .tile:nth-child(even) {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+}
+.stackcards .tile:nth-child(even) .tile-body {
+  order: 2;
 }
 .stackcards .tile:last-child {
   margin-bottom: 0;
@@ -12,33 +29,133 @@
 .stackcards .tile::after {
   display: none;
 }
+.tile-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
 .stackcards .tile h3 {
-  font-size: clamp(30px, 3.4vw, 42px);
+  font-size: clamp(26px, 3vw, 38px);
 }
-.art {
+.stackcards .tile .desc {
+  font-size: 16px;
+}
+.tile-body .art {
+  flex: 0 1 150px;
+  width: 180px;
+  min-height: 0;
+  margin-top: 16px;
+}
+
+.tile-phone {
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+  will-change: transform, opacity;
+}
+.phone {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  aspect-ratio: 9 / 18.5;
+  max-width: 100%;
+  padding: 6px;
+  border-radius: 30px;
+  background: #0b1220;
+  box-shadow: 0 20px 44px rgba(11, 18, 32, 0.22);
+}
+.screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.shot {
   position: absolute;
-  right: 24px;
-  top: 50%;
-  width: 210px;
-  transform: translateY(-50%);
-  transition: transform 0.5s;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(160deg, var(--c), #0b1220 90%);
 }
-.tile:hover .art {
-  transform: translateY(-50%) scale(1.08) rotate(-4deg);
+.shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-@media (max-width: 600px) {
-  .stackcards .tile {
-    height: 390px;
+.shot-hex {
+  font-size: 48px;
+  line-height: 1;
+  animation: hex-spin 7s linear infinite;
+}
+.shot b {
+  font-size: 13px;
+  line-height: 1.3;
+}
+.shot small {
+  font-size: 10px;
+  opacity: 0.65;
+}
+@keyframes hex-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Narrow screens: text on top, the whole phone underneath with the artwork beside it */
+/* Artwork stays readable on short windows */
+@media (min-width: 701px) {
+  .tile-body .art { flex: none; width: 200px; height: clamp(104px, 22vh, 170px); margin-top: 12px; }
+}
+
+@media (max-width: 700px) {
+  .stackcards .tile,
+  .stackcards .tile:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 16px;
+    top: calc(80px + var(--n) * 12px);
+    height: min(560px, calc(100vh - 150px));
+    height: min(560px, calc(100svh - 150px));
+    padding: 22px 22px 20px;
+  }
+  .stackcards .tile:nth-child(even) .tile-body {
+    order: 0;
+  }
+  .tile-body {
+    display: block;
+  }
+  .stackcards .tile h3 {
+    font-size: 24px;
+    margin: 4px 0 6px;
+  }
+  .stackcards .tile .desc {
+    font-size: 14px;
+  }
+  .tile-body .art {
+    position: absolute;
+    left: 14px;
+    bottom: 36px;
+    width: 36%;
+    margin: 0;
+  }
+  .tile:nth-child(even) .tile-body .art {
+    left: auto;
+    right: 14px;
+  }
+  .tile-phone {
     justify-content: flex-end;
-    padding-right: 28px;
   }
-  .art {
-    top: 90px;
-    right: 50%;
-    width: 170px;
-    transform: translate(50%, -50%);
-  }
-  .tile:hover .art {
-    transform: translate(50%, -50%) scale(1.08);
+  .tile:nth-child(even) .tile-phone {
+    justify-content: flex-start;
   }
 }

@@ -239,7 +239,11 @@ function sampleArc(t) {
   return pos;
 }
 
-// Place the two bases in opposite corners (top and bottom on phones) so they never cover the hero text
+// The islands start far apart (beside the hero text) and close in as the text fades
+const far = { blue: new THREE.Vector3(), red: new THREE.Vector3(), scale: 1 };
+const near = { blue: new THREE.Vector3(), red: new THREE.Vector3(), scale: 1 };
+let closeness = 0;
+
 function placeBases() {
   const tall = camera.aspect < 1;
   const view = camera.clone();
@@ -247,22 +251,34 @@ function placeBases() {
   view.lookAt(0, 0.3, 0);
   view.updateMatrixWorld();
   const ray = new THREE.Raycaster();
-  const put = (origin, x, y) => {
+  // world position that appears at screen point (x, y), at the given height
+  const at = (target, x, y, height) => {
     ray.setFromCamera({ x, y }, view);
-    const distance = (origin.y - ray.ray.origin.y) / ray.ray.direction.y;
-    const height = origin.y;
-    ray.ray.at(distance, origin);
-    origin.y = height;
+    ray.ray.at((height - ray.ray.origin.y) / ray.ray.direction.y, target);
+    target.y = height;
   };
-  const close = !tall && document.getElementById("battle").dataset.layout === "close";
-  if (close) {
-    blueOrigin.set(-5.8, 0.2, 3.6);
-    redOrigin.set(5.8, 1.0, -3.8);
+  at(far.blue, tall ? 0 : -0.7, tall ? -0.7 : -0.55, 0.2);
+  at(far.red, tall ? 0 : 0.7, tall ? 0.6 : 0.4, 1.0);
+  far.scale = tall ? 0.5 : Math.min(0.72, 0.42 * camera.aspect);
+  if (tall) {
+    at(near.blue, 0, -0.38, 0.2);
+    at(near.red, 0, 0.32, 1.0);
+    near.scale = 0.5;
   } else {
-    put(blueOrigin, tall ? 0 : -0.7, tall ? -0.7 : -0.55);
-    put(redOrigin, tall ? 0 : 0.7, tall ? 0.6 : 0.4);
+    near.blue.set(-5.8, 0.2, 3.6);
+    near.red.set(5.8, 1.0, -3.8);
+    near.scale = 0.88;
   }
-  const scale = close ? 0.88 : tall ? 0.5 : Math.min(0.72, 0.42 * camera.aspect);
+  setCloseness(closeness);
+}
+
+// amount: 0 = far apart, 1 = battle distance
+function setCloseness(amount) {
+  closeness = amount;
+  const eased = amount * amount * (3 - 2 * amount);
+  blueOrigin.lerpVectors(far.blue, near.blue, eased);
+  redOrigin.lerpVectors(far.red, near.red, eased);
+  const scale = far.scale + (near.scale - far.scale) * eased;
   [blueBase, redBase].forEach((base) => base.scale.setScalar(scale));
   blueBase.position.copy(blueOrigin);
   redBase.position.copy(redOrigin);
@@ -281,6 +297,10 @@ const scrollProgress = document.getElementById("scroll-progress");
 let targetProgress = 0;
 let smoothProgress = 0;
 let replayOverride = null; // { startTime, duration } when user clicks Fire Shot
+const APPROACH_END = 0.26; // the islands finish closing here
+const SHOT_START = 0.34; // the shot starts after a short pause
+const SHOT_SPEED = 0.012; // most the shot can advance in one frame
+let shotT = 0;
 const lerp = (a, b, t) => a + (b - a) * t;
 
 function triggerReplayShot() {
@@ -314,9 +334,24 @@ function renderLoop() {
   if (replayOverride) {
     const elapsed = performance.now() - replayOverride.startTime;
     const p = Math.min(1, elapsed / replayOverride.duration);
-    battleT = Math.max(battleT, 0.14 + p * 0.72);
+    battleT = Math.max(battleT, SHOT_START + p * 0.6);
     if (p >= 1) replayOverride = null;
   }
+
+  // Step 1: close the gap. Step 2: fire. The two never run at the same time,
+  // and scrolling back rewinds the shot before the islands separate again.
+  const closeTarget = shotT > 0 ? 1 : Math.min(1, Math.max(0, (battleT - 0.03) / (APPROACH_END - 0.03)));
+  let nextCloseness = lerp(closeness, closeTarget, 0.12);
+  if (Math.abs(closeTarget - nextCloseness) < 0.004) nextCloseness = closeTarget;
+  setCloseness(nextCloseness);
+
+  const shotTarget = battleT < SHOT_START ? 0 : 0.14 + ((battleT - SHOT_START) / (1 - SHOT_START)) * 0.86;
+  if (closeness === 1) {
+    shotT += Math.max(-SHOT_SPEED * 2, Math.min(SHOT_SPEED, shotTarget - shotT));
+    if (shotTarget === 0 && shotT <= 0.14) shotT = 0;
+  }
+
+  if (shotT >= 0.92) window.battleFinished = true;
 
   // Subtle idle hover
   blueBase.position.y = blueOrigin.y + Math.sin(t * 1.3) * 0.14;
@@ -329,10 +364,10 @@ function renderLoop() {
   heroCopy.style.pointerEvents = textFade > 0.75 ? "none" : "auto";
 
   // Status pill text
-  if (battleT < 0.14) {
+  if (shotT < 0.14) {
     battleLabel.textContent = "Scroll to fire";
     battleDot.className = "w-2 h-2 rounded-full bg-sky-500";
-  } else if (battleT < 0.56) {
+  } else if (shotT < 0.56) {
     battleLabel.textContent = "Projectile in flight";
     battleDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping";
   } else {
@@ -341,8 +376,8 @@ function renderLoop() {
   }
 
   // 2. Projectile flight along high arc (0.14 .. 0.56)
-  if (battleT >= 0.14 && battleT <= 0.58) {
-    const flight = Math.min(1, Math.max(0, (battleT - 0.14) / 0.42));
+  if (shotT >= 0.14 && shotT <= 0.58) {
+    const flight = Math.min(1, Math.max(0, (shotT - 0.14) / 0.42));
     projectile.visible = true;
     projectile.position.copy(sampleArc(flight));
     projectile.rotation.x += 0.14;
@@ -363,8 +398,8 @@ function renderLoop() {
   }
 
   // 3. Impact flash, shockwave, and persistent tumbling debris (0.56 .. 1.0)
-  const shatter = Math.min(1, Math.max(0, (battleT - 0.56) / 0.34));
-  const flashPulse = battleT > 0.54 && battleT < 0.65 ? Math.max(0, 1 - Math.abs(battleT - 0.58) / 0.05) : 0;
+  const shatter = Math.min(1, Math.max(0, (shotT - 0.56) / 0.34));
+  const flashPulse = shotT > 0.54 && shotT < 0.65 ? Math.max(0, 1 - Math.abs(shotT - 0.58) / 0.05) : 0;
 
   enemyMaterials.forEach((mat) => {
     if (mat.emissive) {

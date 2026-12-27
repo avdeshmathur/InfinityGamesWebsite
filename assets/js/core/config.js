@@ -14,3 +14,6 @@ const GAME_STATS = {
 
 // Pause after a click so the effect can be seen
 const OPEN_DELAY_MS = 1000;
+
+// Phone screens, one per card, in order. Put the files in assets/images/screens and list their paths here.
+const PHONE_SCREENSHOTS = { home: [], game: [] };
